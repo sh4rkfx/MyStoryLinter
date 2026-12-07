@@ -1,0 +1,40 @@
+name: release
+
+# Tags every new version of package.json on main and publishes a GitHub release (#12).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout cannot fetch SHA-256 repositories; fetch main's history with plain git.
+      - name: Checkout (git fetch, SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git config http.extraheader "AUTHORIZATION: basic $AUTH"
+          git fetch -q --depth 1000 origin main
+          git checkout -q -B main FETCH_HEAD
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Tag and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: node scripts/release.mjs --apply
