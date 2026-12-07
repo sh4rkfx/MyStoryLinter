@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.6.2] – 2026-12-07
+
+Story: [#12 Tag and release every new version on main automatically](https://github.com/sh4rkfx/MyStoryLinter/issues/12)
+
+### Added
+- Workflow `release`: on every push to `main` it tags each version of `package.json` that has no tag yet (on the first commit of `main` that carries it) and publishes a GitHub release with the matching CHANGELOG section. Existing tags are never moved; only the highest version is marked as latest. Missing earlier tags (`v0.1.0`, `v0.6.0`, `v0.6.1`) are added on the first run.
+- `scripts/release.mjs` with the pure planning functions and `npm run test:scripts` (also run by `ci`).
+
 ## [0.6.1] – 2026-12-07
 
 Story: [#10 Embedding in johannesvollmer.de: CI, asset prefix, noindex, release tags](https://github.com/sh4rkfx/MyStoryLinter/issues/10)

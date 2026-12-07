@@ -29,6 +29,7 @@ npm run dev        # http://localhost:3000/lintmystory/
 | `npm run typecheck` | TypeScript |
 | `npm run build` | Static export to `out/` |
 | `npm run build:embed` | Static export for the website: assets under `/lintmystory/_next/`; `NOINDEX=1` adds `noindex, nofollow` |
+| `npm run test:scripts` | Unit tests for the release planning (`scripts/release.mjs`) |
 | `npm run test:build` | Builds both exports and checks them (leaves the standalone build in `out/`) |
 | `npm run e2e` | Playwright tests against `out/` (run `npm run build` first) |
 | `npm run og` | Re-render `public/og/lintmystory-{de,en}.png` after changing teaser texts |
@@ -76,8 +77,8 @@ docs/reference/           the prototype – binding source for rules, word lists
 
 The website does not copy the tool's code. Its deploy workflow clones a **tagged release** of this repository, runs
 `npm run build:embed` and copies `out/lintmystory/` (the page) and `out/_next/` (as `/lintmystory/_next/`) plus
-`out/og/` into its own upload. To ship a new version: merge, tag (`git tag v0.x.y && git push origin v0.x.y`), then raise the
-pinned tag in the website repository.
+`out/og/` into its own upload. To ship a new version: raise `version` in `package.json` (and the CHANGELOG), merge – the workflow `release`
+tags `v<version>` and publishes a GitHub release – then raise the pinned tag in the website repository.
 
 Every push and pull request runs the workflow `ci` (lint, typecheck, unit tests, both builds, E2E). It checks the
 code out with plain `git fetch`, because `actions/checkout` cannot fetch repositories with SHA-256 object IDs.
