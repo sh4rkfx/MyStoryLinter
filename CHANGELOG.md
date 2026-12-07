@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.6.3] – 2026-12-07
+
+Story: [#14 Derived criterion for a German want without a verb](https://github.com/sh4rkfx/MyStoryLinter/issues/14)
+
+### Fixed
+- A German want without a verb („Ich will einen roten Button!“) no longer derives the broken criterion „Gegeben [Ausgangslage], wenn ich einen roten Button, dann …“. It now names the goal: „Gegeben [Ausgangslage], wenn [Auslöser], dann [beobachtbares Ergebnis] – Ziel: „einen roten Button“.“
+- With own criteria entered, that goal line is left out, because the own criteria are already rewritten as Given/When/Then templates (no near-duplicate line in the improved version).
+- Wants ending in a verb, English stories, formats, channels, speed, ease, correctness and rule criteria are unchanged.
+
+### Changed
+- Documented deviation **D2** from the prototype (README); the oracle applies it as `D2a`/`D2b`, and the differential corpus covers it.
+
 ## [0.6.2] – 2026-12-07
 
 Story: [#12 Tag and release every new version on main automatically](https://github.com/sh4rkfx/MyStoryLinter/issues/12)

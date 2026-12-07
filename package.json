@@ -1,6 +1,6 @@
 {
   "name": "lintmystory",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "private": true,
   "description": "LintMyStory – a second opinion on your user story. Rule-based, deterministic, runs entirely in the browser.",
   "license": "UNLICENSED",
