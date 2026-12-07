@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.5.1] – 2026-12-07
+
+Stories: [#4](https://github.com/sh4rkfx/MyStoryLinter/issues/4), [#5](https://github.com/sh4rkfx/MyStoryLinter/issues/5) – closing test gaps.
+
+### Added
+- `e2e/layout.spec.ts`: two columns on desktop, stacked on mobile; the story overlay stays congruent with the textarea and grows with it.
+- `principles.test.ts`: 12 principle cards per language; every unverified source (ISO 5.2.5, 5.2.7, INVEST link) carries `TODO: verify`.
+
 ## [0.5.0] – 2026-12-07
 
 Story: [#6 Accessibility WCAG 2.2 AA](https://github.com/sh4rkfx/MyStoryLinter/issues/6)
