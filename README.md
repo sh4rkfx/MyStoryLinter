@@ -42,8 +42,23 @@ src/lib/lintmystory/      engine – pure TypeScript, no UI, no I/O
   wordlists.ts            all word lists DE + EN
   messages/de.ts, en.ts   all finding texts
   sources.ts              source and code per principle
+  rules/                  one pure function per rule (template, independent, negotiable, valuable, estimable,
+                          small, testable, gwd, iso, language)
   __tests__/              unit, golden and differential tests
 docs/reference/           the prototype – binding source for rules, word lists and texts
+```
+
+## Usage of the engine
+
+```ts
+import { analyze } from "@/lib/lintmystory";
+
+const result = analyze(
+  "Als User möchte ich Rechnungen schnell als PDF und Excel exportieren, damit es einfacher ist.",
+  "",
+);
+result.findings.map((f) => f.title);
+// ["Zu groß", "Keine Akzeptanzkriterien", "Nutzen ist leer", "Rolle zu allgemein", "Vages Wort", "Vergleich ohne Bezug"]
 ```
 
 ## Reference and tests
@@ -54,4 +69,6 @@ result by result.
 
 Deviations from the original brief:
 
+- **D1** – unclear pronoun after a sentence end: the prototype marks „. Es“, LintMyStory marks „Es“. The oracle applies
+  the same fix (see `DEVIATIONS` in `oracle.ts`) so that the comparison stays exact.
 - The prototype contains 45 generic roles and 50 want formulas (the brief mentions 40 and 43). The prototype wins.
