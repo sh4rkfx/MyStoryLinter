@@ -25,7 +25,20 @@ export interface Oracle {
   PRESETS: Record<string, { story: string; crit: string }>;
 }
 
-const engine = slice('var LB = "', "/* ===== UI-Hilfen");
+/** Deliberate, documented deviations from the prototype, applied to the oracle so the comparison stays exact. */
+export const DEVIATIONS: [string, string, string][] = [
+  [
+    "D1: pronoun span after a sentence end excluded „. “",
+    "var lead = /^(\\s*(?:[-*•]\\s*)?|[.!?]\\s+)/u.exec(m.text)[0].length;",
+    "var lead = /^([.!?]\\s+|\\s*(?:[-*•]\\s*)?)/u.exec(m.text)[0].length;",
+  ],
+];
+
+const original = slice('var LB = "', "/* ===== UI-Hilfen");
+const engine = DEVIATIONS.reduce((code, [name, from, to]) => {
+  if (!code.includes(from)) throw new Error("Deviation not applicable: " + name);
+  return code.replace(from, to);
+}, original);
 const presets = slice("var PRESETS = {", "var CHIP_KEYS");
 
 export const oracle: Oracle = new Function(

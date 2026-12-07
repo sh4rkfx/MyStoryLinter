@@ -1,0 +1,78 @@
+import { ofRule, findings, GOOD_DE, GOOD_EN, GOOD_CRIT_DE, GOOD_CRIT_EN } from "../../__tests__/run";
+import type { RuleId } from "../../types";
+
+const DE = (want: string) => `Als Sachbearbeiterin möchte ich ${want}, damit ich Rückfragen beantworte.`;
+const EN = (want: string) => `As a clerk, I want to ${want}, so that I can answer questions.`;
+
+describe("rule: language criteria", () => {
+  it.each<[RuleId, string, string, string]>([
+    ["vague", "Rechnungen schnell exportieren", "schnell", "Vages Wort"],
+    ["superl", "immer alle Rechnungen exportieren", "immer", "Superlativ oder Pauschalaussage"],
+    ["comp", "Rechnungen einfacher exportieren", "einfacher", "Vergleich ohne Bezug"],
+    ["loop", "Rechnungen wenn möglich exportieren", "wenn möglich", "Schlupfloch"],
+    ["open", "Rechnungen, Gutschriften usw. exportieren", "usw.", "Offenes Ende"],
+    ["neg", "Rechnungen nicht doppelt exportieren", "nicht", "Verneinung"],
+    ["buzz", "Rechnungen nahtlos exportieren", "nahtlos", "Floskel ohne Aussage"],
+    ["incref", "Rechnungen siehe Konzept exportieren", "siehe Konzept", "Unvollständiger Verweis"],
+  ])("%s → finding (DE)", (rule, want, word, title) => {
+    const f = ofRule(DE(want), "", rule);
+    expect(f.length).toBeGreaterThan(0);
+    expect(f[0].spans[0].text).toBe(word);
+    expect(f[0].title).toBe(title);
+    expect(f[0].principle).toBe("sprache");
+  });
+
+  it.each<[RuleId, string, string, string]>([
+    ["vague", "export invoices quickly", "quickly", "Vague word"],
+    ["superl", "export every invoice", "every", "Superlative or sweeping claim"],
+    ["comp", "export invoices faster", "faster", "Comparison without reference"],
+    ["loop", "export invoices if possible", "if possible", "Loophole"],
+    ["open", "export invoices, credits etc.", "etc.", "Open-ended list"],
+    ["neg", "never export invoices twice", "never", "Negation"],
+    ["buzz", "seamlessly export invoices", "seamlessly", "Buzzword without content"],
+    ["incref", "export invoices as agreed", "as agreed", "Incomplete reference"],
+  ])("%s → finding (EN)", (rule, want, word, title) => {
+    const f = ofRule(EN(want), "", rule);
+    expect(f.length).toBeGreaterThan(0);
+    expect(f[0].spans[0].text).toBe(word);
+    expect(f[0].title).toBe(title);
+  });
+
+  it("vague words get a type-specific suggestion", () => {
+    expect(ofRule(DE("Rechnungen schnell exportieren"), "", "vague")[0].suggestion).toContain("in höchstens [n] Sekunden");
+    expect(ofRule(DE("Rechnungen intuitiv exportieren"), "", "vague")[0].suggestion).toContain("ohne Anleitung");
+    expect(ofRule(DE("Rechnungen flexibel exportieren"), "", "vague")[0].suggestion).toContain("für [A, B, C]");
+    expect(ofRule(DE("Rechnungen korrekt exportieren"), "", "vague")[0].suggestion).toContain("Referenzwert");
+    expect(ofRule(DE("Rechnungen robust exportieren"), "", "vague")[0].suggestion).toContain("messbar");
+  });
+
+  it("comparison with reference („als …“, „than …“) → no finding", () => {
+    expect(ofRule(DE("Rechnungen schneller als heute exportieren"), "", "comp")).toEqual([]);
+    expect(ofRule(EN("export invoices faster than today"), "", "comp")).toEqual([]);
+  });
+
+  it("unclear pronoun at the start of a sentence → finding (DE, EN)", () => {
+    const f = ofRule(GOOD_DE + " Es soll gehen.", "", "pron");
+    expect(f).toHaveLength(1);
+    expect(f[0].spans[0].text).toBe("Es");
+    expect(ofRule(GOOD_EN, "This is shown with 3 rows", "pron")[0].field).toBe("criteria");
+  });
+
+  it("pronoun inside a sentence → no finding", () => {
+    expect(ofRule(DE("Rechnungen exportieren, wenn es geht"), "", "pron")).toEqual([]);
+  });
+
+  it("smells are found in the criteria field too", () => {
+    expect(ofRule(GOOD_DE, "Gegeben 3 Rechnungen, wenn ich exportiere, dann sehe ich alles usw.", "open")[0].field).toBe("criteria");
+  });
+
+  it("umlauts do not break word boundaries", () => {
+    expect(ofRule(DE("Rechnungen übersichtlich anzeigen"), "", "vague")[0].spans[0].text).toBe("übersichtlich");
+    expect(ofRule(DE("unübersichtliche Rechnungen bereinigen"), "", "vague")).toEqual([]);
+  });
+
+  it("clean text → no language finding (DE, EN)", () => {
+    expect(findings(GOOD_DE, GOOD_CRIT_DE).filter((f) => f.principle === "sprache")).toEqual([]);
+    expect(findings(GOOD_EN, GOOD_CRIT_EN).filter((f) => f.principle === "sprache")).toEqual([]);
+  });
+});

@@ -1,7 +1,29 @@
+import type { Metadata } from "next";
+import { LintMyStory } from "@/components/lintmystory/LintMyStory";
+import { SITE_URL } from "../site";
+
+const TITLE = "LintMyStory – die zweite Meinung zu deiner User Story";
+const DESCRIPTION =
+  "Die zweite Meinung zu deiner User Story: prüft Story und Akzeptanzkriterien gegen INVEST, ISO 29148 und Gegeben/Wenn/Dann. Regelbasiert, nachvollziehbar, privat – läuft nur in deinem Browser.";
+const IMAGE = "/og/lintmystory-de.png";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  // No hreflang: there is no English route yet (open question, brief section 8).
+  alternates: { canonical: "/lintmystory/" },
+  openGraph: {
+    type: "website",
+    url: "/lintmystory/",
+    locale: "de_DE",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: IMAGE, width: 1200, height: 630, alt: "LintMyStory – Ausschnitt einer Prüfung: 4 von 6 Hinweisen" }],
+  },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [IMAGE] },
+};
+
 export default function LintMyStoryPage() {
-  return (
-    <main>
-      <h1>LintMyStory</h1>
-    </main>
-  );
+  return <LintMyStory defaultLang="de" />;
 }

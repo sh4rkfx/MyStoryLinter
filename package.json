@@ -1,6 +1,6 @@
 {
   "name": "lintmystory",
-  "version": "0.1.0",
+  "version": "0.6.0",
   "private": true,
   "description": "LintMyStory – a second opinion on your user story. Rule-based, deterministic, runs entirely in the browser.",
   "license": "UNLICENSED",
@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "e2e": "playwright test --trace off"
+    "e2e": "playwright test --trace off",
+    "og": "node --experimental-strip-types scripts/og.ts"
   },
   "engines": {
     "node": ">=22.12"
@@ -39,5 +40,8 @@
     "typescript": "5.9.3",
     "vitest": "5.1.2"
   },
-  "type": "module"
+  "type": "module",
+  "overrides": {
+    "playwright-core": "1.63.0"
+  }
 }

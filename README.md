@@ -29,6 +29,7 @@ npm run dev        # http://localhost:3000/lintmystory/
 | `npm run typecheck` | TypeScript |
 | `npm run build` | Static export to `out/` |
 | `npm run e2e` | Playwright tests against `out/` (run `npm run build` first) |
+| `npm run og` | Re-render `public/og/lintmystory-{de,en}.png` after changing teaser texts |
 
 ## Structure
 
@@ -39,12 +40,76 @@ src/lib/lintmystory/      engine – pure TypeScript, no UI, no I/O
   lang.ts                 detectLang()
   parse.ts                parseStory(), parseCriteria(), splitBlock(), ticketType(), verb3sg()
   helpers.ts              observable(), isGwd(), steps() …
+  spidr.ts                split suggestions (SPIDR)
+  implicit.ts             implicit acceptance criteria
+  improve.ts              improved version
   wordlists.ts            all word lists DE + EN
   messages/de.ts, en.ts   all finding texts
   sources.ts              source and code per principle
+  rules/                  one pure function per rule (template, independent, negotiable, valuable, estimable,
+                          small, testable, gwd, iso, language)
   __tests__/              unit, golden and differential tests
+  principles.ts           contents of „Die Prinzipien“ (sources marked `TODO: verify` where unchecked)
+src/components/lintmystory/
+  LintMyStory.tsx         the page as client component (state, check, result)
+  Editors.tsx             text fields with marking overlay
+  FindingCard.tsx, SpidrPanel.tsx, Improved.tsx, Principles.tsx, Tooltip.tsx, Icons.tsx
+  view.ts, marks.ts       pure view logic (chips, summary, overlays) – unit tested
+  i18n/de.ts, en.ts       all UI texts
+  config.ts               REMEMBER_INPUT (localStorage, default off)
+src/components/lintmystory-teaser/
+  Teaser.tsx              homepage teaser (DE/EN), server component, no client JS
+  texts.ts                teaser texts and the excerpt of a real check (guarded by a test against analyze())
+src/app/page.tsx          preview of the teaser (DE + EN)
+src/app/lintmystory/      route /lintmystory with metadata (canonical, Open Graph, Twitter card)
+src/app/site.ts           SITE_URL for canonical and Open Graph links
+public/og/                preview images 1200 × 630, DE and EN (generated, checked in)
+scripts/og.ts             renders the preview images with Playwright (`npm run og`)
+e2e/                      Playwright: axe, keyboard, layout, teaser, metadata
+src/app/fonts/            IBM Plex (woff2, SIL OFL) – self-hosted, no external requests
 docs/reference/           the prototype – binding source for rules, word lists and texts
 ```
+
+## Moving the teaser into the website
+
+`src/components/lintmystory-teaser/` imports nothing outside its folder (a test enforces this). Copy the folder and use
+
+```tsx
+<LintMyStoryTeaser lang="de" href="/lintmystory/" />
+```
+
+It uses the font variables `--font-plex-sans`, `--font-plex-condensed` and `--font-plex-mono` if the site defines them.
+„Die Prinzipien ansehen“ links to `#prinzipien`; the tool page opens that section when it is loaded with this hash.
+The preview images are static PNGs (no `next/og`, no server). Copy `public/og/` and the `metadata` in
+`src/app/lintmystory/page.tsx`; check `SITE_URL` and the trailing slash against the website's settings.
+
+## Privacy
+
+The check runs entirely in the browser. The page makes no network request with user text, loads no external scripts or
+fonts and stores nothing unless `REMEMBER_INPUT` in `src/components/lintmystory/config.ts` is set to `true` (then only in
+this browser's `localStorage`, key `lintmystory:v1`).
+
+## Usage of the engine
+
+```ts
+import { analyze } from "@/lib/lintmystory";
+
+const result = analyze(
+  "Als User möchte ich Rechnungen schnell als PDF und Excel exportieren, damit es einfacher ist.",
+  "",
+);
+result.findings.map((f) => f.title);
+// ["Zu groß", "Keine Akzeptanzkriterien", "Nutzen ist leer", "Rolle zu allgemein", "Vages Wort", "Vergleich ohne Bezug"]
+```
+
+## Accessibility
+
+Target: WCAG 2.2 AA. `npm run build && npm run e2e` runs axe (all A + AA tags up to 2.2) in four states on desktop and mobile,
+plus tests for target sizes, status shapes, focus visibility, reduced motion, colour use and the keyboard flow.
+Automated checks do not cover everything WCAG asks for; a manual screen-reader pass is still advisable.
+
+One deliberate deviation from the prototype: the „Sprache“ chip's accessible name is „Sprache – Sprachkriterien“
+(WCAG 2.5.3 Label in Name).
 
 ## Reference and tests
 
@@ -54,4 +119,6 @@ result by result.
 
 Deviations from the original brief:
 
+- **D1** – unclear pronoun after a sentence end: the prototype marks „. Es“, LintMyStory marks „Es“. The oracle applies
+  the same fix (see `DEVIATIONS` in `oracle.ts`) so that the comparison stays exact.
 - The prototype contains 45 generic roles and 50 want formulas (the brief mentions 40 and 43). The prototype wins.

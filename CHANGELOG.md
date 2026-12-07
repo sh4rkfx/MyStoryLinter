@@ -2,6 +2,85 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.6.0] – 2026-12-07
+
+Story: [#7 Teaser, preview image, metadata](https://github.com/sh4rkfx/MyStoryLinter/issues/7)
+
+### Added
+- Teaser component `LintMyStoryTeaser` (DE/EN): eyebrow, name, core sentence, sentence on the principles, three promises with symbols, „Story prüfen“, „Die Prinzipien ansehen“, excerpt of a real check („4 von 6 Hinweisen“). Self-contained, no client JS; text first and excerpt below on narrow screens.
+- Static preview images `public/og/lintmystory-de.png` and `-en.png` (1200 × 630), rendered by `npm run og` from the teaser texts with the self-hosted fonts.
+- Metadata for `/lintmystory`: title, description with the core sentence, canonical, Open Graph and Twitter card (`summary_large_image`); `SITE_URL` in `src/app/site.ts`.
+- The tool page opens „Die Prinzipien“ when loaded with `#prinzipien`.
+- The homepage of this project shows the teaser in both languages.
+
+### Changed
+- `tsconfig.json`: `allowImportingTsExtensions` (with `noEmit`) so that `scripts/og.ts` can import the teaser texts directly.
+
+## [0.5.2] – 2026-12-07
+
+Story: [#5](https://github.com/sh4rkfx/MyStoryLinter/issues/5) – closing a test gap.
+
+### Added
+- `storage.test.tsx`: with `REMEMBER_INPUT` switched on (mocked for this file only), the input is stored under `lintmystory:v1` and restored; a throwing or corrupt `localStorage` does not break the page.
+
+## [0.5.1] – 2026-12-07
+
+Stories: [#4](https://github.com/sh4rkfx/MyStoryLinter/issues/4), [#5](https://github.com/sh4rkfx/MyStoryLinter/issues/5) – closing test gaps.
+
+### Added
+- `e2e/layout.spec.ts`: two columns on desktop, stacked on mobile; the story overlay stays congruent with the textarea and grows with it.
+- `principles.test.ts`: 12 principle cards per language; every unverified source (ISO 5.2.5, 5.2.7, INVEST link) carries `TODO: verify`.
+
+## [0.5.0] – 2026-12-07
+
+Story: [#6 Accessibility WCAG 2.2 AA](https://github.com/sh4rkfx/MyStoryLinter/issues/6)
+
+### Added
+- Playwright E2E suite (`e2e/`) against the static export, desktop (Chrome) and mobile (Pixel 7): axe checks for WCAG 2.0/2.1/2.2 A + AA in empty state, after a check with all cards and SPIDR open, with open principles in English with an open tooltip, and in the non-story state.
+- E2E tests for target sizes (≥ 44 px primary controls, ≥ 24 px every button), status shapes, border styles, terracotta never as text colour, `prefers-reduced-motion` and privacy (no request leaves the origin).
+- Keyboard E2E (desktop): enter story, Ctrl + Enter, open a finding, jump to its location; chip filter with Space; tooltip on focus with Escape; visible 2 px petrol focus.
+
+### Fixed
+- WCAG 2.5.3 Label in Name: the „Sprache“ / „Language“ chip was announced as „Sprachkriterien“ / „Language criteria“, which does not contain the visible label. The accessible name is now „Sprache – Sprachkriterien“ / „Language – Language criteria“ (found by axe `label-content-name-mismatch`).
+
+### Changed
+- `overrides` pins `playwright-core` to 1.63.0 so that `@axe-core/playwright` uses the same copy as `@playwright/test` (matches the pre-installed Chromium; no new dependency).
+
+## [0.4.0] – 2026-12-07
+
+Stories: [#4 Page /lintmystory](https://github.com/sh4rkfx/MyStoryLinter/issues/4) and [#5 Collapsing, tooltips, language switch, improved version, principles](https://github.com/sh4rkfx/MyStoryLinter/issues/5) – built together, released as one version.
+
+### Added
+- Page `/lintmystory` (client component, static export): two columns on desktop, stacked on mobile; starts empty.
+- Story field with marking overlay (finding solid terracotta, question dotted petrol, active location thicker with background); criteria field with numbered stripes, rule lines and zebra background without layout effect.
+- „Prüfen“ button (disabled for an empty story), Ctrl/⌘ + Enter, no live check, counter; pasting a block splits it with undo.
+- Result: empty/ready state with ten „nicht prüfbar“ chips, summary in words (`aria-live`), lead sentence, chips with distinct shapes that filter, finding cards (collapsed when > 3), jump to location, stale banner with „Erneut prüfen“, non-story block with „Trotzdem als Story prüfen“, SPIDR panel.
+- Collapsible input/result, ⓘ tooltips (hover, focus, tap, Escape, hoverable), language switch Auto · DE · EN, improved version with before/after and copy, „Die Prinzipien“ with 12 cards.
+- All UI texts from the prototype in `src/components/lintmystory/i18n/`; IBM Plex Sans, Sans Condensed and Mono self-hosted via `next/font/local`.
+- `localStorage` behind `REMEMBER_INPUT` (default off, key `lintmystory:v1`).
+
+## [0.3.0] – 2026-12-07
+
+Story: [#3 SPIDR, implicit criteria, improved version, block split, ticket detection](https://github.com/sh4rkfx/MyStoryLinter/issues/3)
+
+### Added
+- SPIDR split suggestions (Spike, Paths, Interfaces, Data, Rules) with signals and slices from the own story – only when the story is „too big“.
+- Implicit acceptance criteria from formats, channels, work steps, speed, usability, correctness and rule words and free wants; nothing already covered by an observable criterion.
+- Improved version with safe rewrites only, placeholders in square brackets and the original benefit keyword; plain text for copying.
+- Tests for SPIDR, implicit criteria, improved version, `splitBlock()` and ticket detection; the differential test now compares the complete result with the prototype.
+
+## [0.2.0] – 2026-12-07
+
+Story: [#2 All check rules + golden tests](https://github.com/sh4rkfx/MyStoryLinter/issues/2)
+
+### Added
+- `analyze(story, criteria, opts?)` with all check rules, one file per rule in `src/lib/lintmystory/rules/`: story template, INVEST I/N/V/E/S/T, ISO 29148 (singular, appropriate), language criteria incl. „Floskel ohne Aussage“, Given/When/Then.
+- Sorting (findings before questions, then weight), stable ids, texts in the language of the story.
+- Tests per rule with positive and negative examples in DE and EN, golden tests with the prototype presets, differential test against the prototype for the presets and an edge-case corpus.
+
+### Changed (deliberate deviation from the prototype)
+- D1: An unclear pronoun after a sentence end („… kann. Es soll …“) is now marked as „Es“; the prototype marked „. Es“ including the full stop.
+
 ## [0.1.0] – 2026-12-07
 
 Story: [#1 Engine skeleton, types, word lists, language detection, parser](https://github.com/sh4rkfx/MyStoryLinter/issues/1)
