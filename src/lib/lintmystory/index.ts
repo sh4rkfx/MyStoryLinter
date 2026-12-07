@@ -15,6 +15,9 @@ import { testable } from "./rules/testable";
 import { gwd } from "./rules/gwd";
 import { iso } from "./rules/iso";
 import { language } from "./rules/language";
+import { spidr } from "./spidr";
+import { implicit } from "./implicit";
+import { improve } from "./improve";
 
 /** Hints before questions, then descending weight; stable for equal keys. */
 export function sortFindings(f: Finding[]): Finding[] {
@@ -44,6 +47,9 @@ export function analyze(story: string, criteria: string, opts?: AnalyzeOptions):
   ];
   const f: Finding[] = drafts.map((x, i) => ({ ...x, id: x.rule + "-" + x.field + "-" + (x.spans[0] ? x.spans[0].start : "x") + "-" + i }));
   res.findings = sortFindings(f);
+  if (f.some((x) => x.rule === "big")) res.spidr = spidr(lang, s, c, p, f);
+  res.implicit = implicit(lang, s, p, crit);
+  res.improved = improve(lang, s, p, crit, f, res.implicit);
   return res;
 }
 

@@ -39,6 +39,9 @@ src/lib/lintmystory/      engine – pure TypeScript, no UI, no I/O
   lang.ts                 detectLang()
   parse.ts                parseStory(), parseCriteria(), splitBlock(), ticketType(), verb3sg()
   helpers.ts              observable(), isGwd(), steps() …
+  spidr.ts                split suggestions (SPIDR)
+  implicit.ts             implicit acceptance criteria
+  improve.ts              improved version
   wordlists.ts            all word lists DE + EN
   messages/de.ts, en.ts   all finding texts
   sources.ts              source and code per principle

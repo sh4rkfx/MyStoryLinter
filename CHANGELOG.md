@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] – 2026-12-07
+
+Story: [#3 SPIDR, implicit criteria, improved version, block split, ticket detection](https://github.com/sh4rkfx/MyStoryLinter/issues/3)
+
+### Added
+- SPIDR split suggestions (Spike, Paths, Interfaces, Data, Rules) with signals and slices from the own story – only when the story is „too big“.
+- Implicit acceptance criteria from formats, channels, work steps, speed, usability, correctness and rule words and free wants; nothing already covered by an observable criterion.
+- Improved version with safe rewrites only, placeholders in square brackets and the original benefit keyword; plain text for copying.
+- Tests for SPIDR, implicit criteria, improved version, `splitBlock()` and ticket detection; the differential test now compares the complete result with the prototype.
+
 ## [0.2.0] – 2026-12-07
 
 Story: [#2 All check rules + golden tests](https://github.com/sh4rkfx/MyStoryLinter/issues/2)
