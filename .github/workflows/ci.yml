@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout cannot fetch repositories with SHA-256 object IDs, so fetch the ref with plain git.
+      - name: Checkout (git fetch, SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q --detach FETCH_HEAD
+          git log -1 --format='%H %s'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      # Builds the embedded and the standalone export and checks both; leaves the standalone build in out/.
+      - run: npm run test:build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e

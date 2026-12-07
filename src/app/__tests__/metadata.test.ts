@@ -40,3 +40,23 @@ describe("metadata /lintmystory", () => {
     expect(pngSize("/og/lintmystory-en.png")).toEqual([1200, 630]);
   });
 });
+
+describe("metadata /lintmystory – NOINDEX (#10)", () => {
+  afterEach(() => {
+    delete process.env.NOINDEX;
+    vi.resetModules();
+  });
+
+  it("without NOINDEX: no robots entry", async () => {
+    vi.resetModules();
+    const { metadata: m } = await import("../lintmystory/page");
+    expect(m.robots).toBeUndefined();
+  });
+
+  it("with NOINDEX=1: noindex, nofollow", async () => {
+    process.env.NOINDEX = "1";
+    vi.resetModules();
+    const { metadata: m } = await import("../lintmystory/page");
+    expect(m.robots).toEqual({ index: false, follow: false });
+  });
+});

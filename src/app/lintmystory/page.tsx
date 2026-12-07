@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,
   description: DESCRIPTION,
+  // NOINDEX=1 at build time, e.g. for the website's test environment.
+  ...(process.env.NOINDEX === "1" ? { robots: { index: false, follow: false } } : {}),
   // No hreflang: there is no English route yet (open question, brief section 8).
   alternates: { canonical: "/lintmystory/" },
   openGraph: {
