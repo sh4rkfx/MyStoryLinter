@@ -32,6 +32,16 @@ export const DEVIATIONS: [string, string, string][] = [
     "var lead = /^(\\s*(?:[-*•]\\s*)?|[.!?]\\s+)/u.exec(m.text)[0].length;",
     "var lead = /^([.!?]\\s+|\\s*(?:[-*•]\\s*)?)/u.exec(m.text)[0].length;",
   ],
+  [
+    "D2a: German goal message for a want without a verb",
+    'clause: function (c) { return "Gegeben [Ausgangslage], wenn [Auslöser], dann ist nachweisbar, " + c + "."; },',
+    'clause: function (c) { return "Gegeben [Ausgangslage], wenn [Auslöser], dann ist nachweisbar, " + c + "."; }, goal: function (w) { return "Gegeben [Ausgangslage], wenn [Auslöser], dann [beobachtbares Ergebnis] – Ziel: „" + w + "“."; },',
+  ],
+  [
+    "D2b: German want without a verb → goal form, none when own criteria exist",
+    "out.push({ text: L.imp.action(conj(lang, clean)), from: clean });",
+    "{ if (lang === \"de\" && !isVerbDe(clean.split(/\\s+/).pop())) { if (!crit.length) out.push({ text: L.imp.goal(clean), from: clean }); } else out.push({ text: L.imp.action(conj(lang, clean)), from: clean }); }",
+  ],
 ];
 
 const original = slice('var LB = "', "/* ===== UI-Hilfen");

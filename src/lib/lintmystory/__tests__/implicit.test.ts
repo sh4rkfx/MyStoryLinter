@@ -67,3 +67,41 @@ describe("implicit acceptance criteria", () => {
     expect(imp("Rechnungen als PDF")).toEqual([]);
   });
 });
+
+describe("D2 – German want without a verb (#14)", () => {
+  const GOAL = (w: string) => `Gegeben [Ausgangslage], wenn [Auslöser], dann [beobachtbares Ergebnis] – Ziel: „${w}“.`;
+
+  it("noun-phrase want → goal form, never „wenn ich <noun phrase>“", () => {
+    expect(imp("Ich will einen roten Button!")).toEqual([{ text: GOAL("einen roten Button"), from: "einen roten Button" }]);
+    expect(imp("Als Kundin möchte ich einen Export, damit ich Zeit spare.")).toEqual([{ text: GOAL("einen Export"), from: "einen Export" }]);
+  });
+
+  it("want ending in a verb is unchanged", () => {
+    expect(imp("Als Kundin möchte ich Rechnungen exportieren, damit ich Zeit spare.")).toEqual([
+      { text: "Gegeben [Ausgangslage], wenn ich Rechnungen exportiere, dann [beobachtbares Ergebnis].", from: "Rechnungen exportieren" },
+    ]);
+  });
+
+  it("own criteria entered → no derived goal line (they are rewritten already)", () => {
+    expect(imp("Ich will einen roten Button!", "Der Button soll rot sein")).toEqual([]);
+    const r = analyze("Ich will einen roten Button!", "Der Button soll rot sein");
+    expect(r.improved!.implicit).toEqual([]);
+    expect(r.improved!.plain).not.toMatch(/wenn ich einen roten Button/);
+  });
+
+  it("verb want with own criteria still derives its action criterion", () => {
+    expect(imp("Als Disponent möchte ich Touren planen, damit Leerfahrten sinken.", "Touren werden geplant")).toEqual([
+      { text: "Gegeben [Ausgangslage], wenn ich Touren plane, dann [beobachtbares Ergebnis].", from: "Touren planen" },
+    ]);
+  });
+
+  it("formats and speed words without a verb are unaffected", () => {
+    expect(imp("Als Kundin möchte ich Rechnungen als PDF, damit ich sie ablegen kann.").map((x) => x.from)).toEqual(["PDF"]);
+  });
+
+  it("English is unchanged (goal form already exists)", () => {
+    expect(imp("I want a red button!")).toEqual([
+      { text: "Given [starting point], when [trigger], then [observable result] – goal: “a red button”.", from: "a red button" },
+    ]);
+  });
+});

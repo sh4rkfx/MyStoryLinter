@@ -53,4 +53,8 @@ export const CORPUS: { story: string; crit: string }[] = [
   { story: "Als Sachbearbeiterin in der Buchhaltung", crit: "" },
   { story: "As a / an admin and editor, I want to export stuff in json/xml & csv, so that", crit: "Given, when, then\n\n\n  * etc." },
   { story: "Als Kundin möchte ich Bestellungen ansehen\n\nDas ist wichtig. Es soll gehen.", crit: "Gegeben\r\nWenn\r\nDann" },
+  // D2 (#14): German want without a verb, with and without own criteria
+  { story: "Ich will einen roten Button!", crit: "" },
+  { story: "Ich will einen roten Button!", crit: "Der Button soll rot sein" },
+  { story: "Als Kundin möchte ich einen Export, damit ich Zeit spare.", crit: "" },
 ];

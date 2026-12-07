@@ -134,4 +134,9 @@ Deviations from the original brief:
 
 - **D1** – unclear pronoun after a sentence end: the prototype marks „. Es“, LintMyStory marks „Es“. The oracle applies
   the same fix (see `DEVIATIONS` in `oracle.ts`) so that the comparison stays exact.
+- **D2** – German want without a verb („Ich will einen roten Button!“): the prototype derives „Gegeben [Ausgangslage],
+  wenn ich einen roten Button, dann …“. LintMyStory derives „Gegeben [Ausgangslage], wenn [Auslöser], dann [beobachtbares
+  Ergebnis] – Ziel: „einen roten Button“.“ (as English already does), and nothing when own criteria are entered, because
+  those are already rewritten as Given/When/Then templates. Wants ending in a verb are unchanged. Applied to the oracle as
+  `D2a`/`D2b` ([#14](https://github.com/sh4rkfx/MyStoryLinter/issues/14)).
 - The prototype contains 45 generic roles and 50 want formulas (the brief mentions 40 and 43). The prototype wins.
