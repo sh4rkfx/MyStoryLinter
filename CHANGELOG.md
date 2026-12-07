@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.5.2] – 2026-12-07
+
+Story: [#5](https://github.com/sh4rkfx/MyStoryLinter/issues/5) – closing a test gap.
+
+### Added
+- `storage.test.tsx`: with `REMEMBER_INPUT` switched on (mocked for this file only), the input is stored under `lintmystory:v1` and restored; a throwing or corrupt `localStorage` does not break the page.
+
 ## [0.5.1] – 2026-12-07
 
 Stories: [#4](https://github.com/sh4rkfx/MyStoryLinter/issues/4), [#5](https://github.com/sh4rkfx/MyStoryLinter/issues/5) – closing test gaps.
