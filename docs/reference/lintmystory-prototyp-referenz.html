@@ -1,0 +1,1385 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>LintMyStory – Beispiel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans+Condensed:wght@500;600&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4A6B70}a:hover{color:#22383C}
+.sw-btn:focus-visible,.sw-chip:focus-visible,.sw-link:focus-visible{outline:2px solid #4A6B70;outline-offset:3px}
+.sw-editor:focus-within{border-color:#4A6B70 !important;box-shadow:0 0 0 1px #4A6B70}
+.sw-ta::placeholder{color:#6B7378}
+.sw-ta:focus{outline:none}
+.sw-card{transition:border-color 150ms ease-out}
+.sw-card:hover{border-color:#4A6B70 !important}
+.sw-chip:hover{border-color:#4A6B70 !important}
+@media (prefers-reduced-motion: reduce){.sw-card{transition:none}}
+.sw-tip{position:relative;display:inline-flex;vertical-align:middle;flex:none}
+.sw-tipbtn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:none;cursor:help}
+.sw-tipbtn:hover{background:#E8EFF0}
+.sw-tipbtn:focus-visible{outline:2px solid #4A6B70;outline-offset:1px}
+.sw-tipbox{display:none;position:absolute;top:100%;left:0;z-index:30;width:max-content;max-width:min(340px,80vw);padding:10px 12px;border-radius:4px;background:#22383C;color:#FFFFFF;font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:400;font-style:normal;line-height:1.5;letter-spacing:0;text-transform:none;white-space:normal;text-align:left;box-shadow:0 4px 12px rgba(26,26,26,0.18)}
+.sw-tip-r .sw-tipbox{left:auto;right:0}
+.sw-tip:hover .sw-tipbox,.sw-tip:focus-within .sw-tipbox{display:block}
+</style>
+</helmet>
+<div lang="{{ ui.lang }}" style="min-height: 100%; background: #FFFFFF; color: #1A1A1A; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.55; font-variant-numeric: tabular-nums">
+
+<header style="border-bottom: 1px solid #D0D7E0">
+<div style="max-width: 1360px; margin: 0 auto; padding: 16px clamp(16px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between">
+<a href="https://johannesvollmer.de" style="font-family: 'IBM Plex Sans Condensed', sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 0.08em; color: #22383C; text-decoration: none">JOHANNES VOLLMER</a>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center">
+<nav aria-label="{{ ui.pathAria }}" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #555555">johannesvollmer.de / lintmystory</nav>
+<div role="group" aria-label="{{ ui.langAria }}" style="display: inline-flex; border: 1px solid #D0D7E0; border-radius: 4px; overflow: hidden">
+<sc-for list="{{ langOpts }}" as="o" hint-placeholder-count="3"><button class="sw-btn" type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.pressed }}" style="min-height: 36px; min-width: 52px; padding: 0 10px; border: 0; background: {{ o.bg }}; color: {{ o.color }}; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 500; cursor: pointer">{{ o.label }}</button></sc-for>
+</div>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1360px; margin: 0 auto; padding: 40px clamp(16px, 4vw, 48px) 64px; display: flex; flex-direction: column; gap: 40px">
+
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<div style="display: flex; align-items: center; gap: 6px">
+<h1 style="margin: 0; font-family: 'IBM Plex Sans Condensed', sans-serif; font-weight: 600; font-size: 40px; line-height: 1.15; color: #22383C">{{ ui.h1 }}</h1>
+<span class="sw-tip"><button class="sw-tipbtn" type="button" aria-label="{{ ui.h1Tip }}" onKeyDown="{{ tipKey }}" onClick="{{ tipClick }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#4A6B70" stroke-width="1.5"><circle cx="10" cy="10" r="8.25"></circle><path d="M10 9v5" stroke-linecap="round"></path><circle cx="10" cy="6.3" r="1" fill="#4A6B70" stroke="none"></circle></svg></button><span class="sw-tipbox" role="tooltip" aria-hidden="true"><strong style="font-weight: 600">{{ ui.tagline }}</strong><br><br><strong style="font-weight: 600">{{ ui.privStrong }}</strong> {{ ui.privRest }}<br><br>{{ ui.intro }}</span></span>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+
+<section aria-labelledby="eingabe-h" style="flex: {{ inputFlex }}; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h2 id="eingabe-h" style="margin: 0"><button class="sw-btn" type="button" onClick="{{ toggleInput }}" aria-expanded="{{ inputOpenStr }}" aria-controls="sw-eingabe" style="display: inline-flex; gap: 10px; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: #22383C; font-family: 'IBM Plex Sans Condensed', sans-serif; font-weight: 600; font-size: 20px; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#4A6B70" stroke-width="1.5"><rect x="1" y="1" width="18" height="18" rx="2"></rect><path d="M6 10h8"></path><sc-if value="{{ inputClosed }}"><path d="M10 6v8"></path></sc-if></svg>{{ ui.input }}</button></h2>
+<sc-if value="{{ inputClosed }}"><p style="margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; color: #555555">{{ inputSummary }}</p></sc-if>
+<sc-if value="{{ inputOpen }}" hint-placeholder-val="{{ true }}">
+<div id="sw-eingabe" style="display: flex; flex-direction: column; gap: 16px; padding-top: 8px">
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<label for="sw-story" style="font-weight: 600; font-size: 14px; color: #22383C">{{ ui.storyLabel }}</label>
+<span class="sw-tip sw-tip-r"><button class="sw-tipbtn" type="button" aria-label="{{ ui.tipStory }}" onKeyDown="{{ tipKey }}" onClick="{{ tipClick }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#4A6B70" stroke-width="1.5"><circle cx="10" cy="10" r="8.25"></circle><path d="M10 9v5" stroke-linecap="round"></path><circle cx="10" cy="6.3" r="1" fill="#4A6B70" stroke="none"></circle></svg></button><span class="sw-tipbox" role="tooltip" aria-hidden="true">{{ ui.tipStory }}</span></span>
+</div>
+<div class="sw-editor" style="position: relative; border: 1px solid #D0D7E0; border-radius: 4px; background: #FFFFFF">
+<div aria-hidden="true" style="position: relative; pointer-events: none; min-height: 132px; box-sizing: border-box; padding: 14px 16px; font-family: 'IBM Plex Sans', sans-serif; font-size: 16px; line-height: 26px; white-space: pre-wrap; overflow-wrap: break-word; word-break: normal; color: transparent"><sc-for list="{{ storySegs }}" as="seg" hint-placeholder-count="1"><sc-if value="{{ seg.plain }}" hint-placeholder-val="{{ true }}">{{ seg.text }}</sc-if><sc-if value="{{ seg.hin }}"><span style="text-decoration-line: underline; text-decoration-style: solid; text-decoration-color: #C97B4A; text-decoration-thickness: 2px; text-underline-offset: 5px">{{ seg.text }}</span></sc-if><sc-if value="{{ seg.fra }}"><span style="text-decoration-line: underline; text-decoration-style: dotted; text-decoration-color: #4A6B70; text-decoration-thickness: 2px; text-underline-offset: 5px">{{ seg.text }}</span></sc-if><sc-if value="{{ seg.act }}"><span style="background-color: rgba(201, 123, 74, 0.18); border-radius: 2px; text-decoration-line: underline; text-decoration-color: #C97B4A; text-decoration-thickness: 3px; text-underline-offset: 5px">{{ seg.text }}</span></sc-if></sc-for></div>
+<textarea id="sw-story" class="sw-ta" ref="{{ storyRef }}" value="{{ story }}" onChange="{{ onStory }}" onKeyDown="{{ onKey }}" onPaste="{{ onPaste }}" spellcheck="true" placeholder="{{ ui.storyPh }}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; box-sizing: border-box; margin: 0; padding: 14px 16px; border: 0; background: transparent; resize: none; overflow: hidden; font-family: 'IBM Plex Sans', sans-serif; font-size: 16px; line-height: 26px; white-space: pre-wrap; overflow-wrap: break-word; word-break: normal; color: #1A1A1A"></textarea>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<label for="sw-crit" style="font-weight: 600; font-size: 14px; color: #22383C">{{ ui.critLabel }}</label>
+<span class="sw-tip sw-tip-r"><button class="sw-tipbtn" type="button" aria-label="{{ ui.tipCrit }}" onKeyDown="{{ tipKey }}" onClick="{{ tipClick }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#4A6B70" stroke-width="1.5"><circle cx="10" cy="10" r="8.25"></circle><path d="M10 9v5" stroke-linecap="round"></path><circle cx="10" cy="6.3" r="1" fill="#4A6B70" stroke="none"></circle></svg></button><span class="sw-tipbox" role="tooltip" aria-hidden="true">{{ ui.tipCrit }}</span></span>
+</div>
+<div class="sw-editor" style="position: relative; border: 1px solid #D0D7E0; border-radius: 4px; background: #FFFFFF">
+<div aria-hidden="true" style="position: relative; pointer-events: none; min-height: 158px; box-sizing: border-box; padding: 14px 16px 14px 48px; font-family: 'IBM Plex Sans', sans-serif; font-size: 16px; line-height: 26px; white-space: pre-wrap; overflow-wrap: break-word; word-break: normal; color: transparent"><sc-for list="{{ critLines }}" as="ln" hint-placeholder-count="1"><div style="position: relative; margin: 0 -16px 0 -48px; padding: 0 16px 0 48px; background: {{ ln.bg }}; box-shadow: {{ ln.rule }}"><span style="position: absolute; top: 0; left: 0; width: 34px; text-align: right; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 26px; color: #4A6B70">{{ ln.num }}</span><sc-for list="{{ ln.segs }}" as="seg" hint-placeholder-count="1"><sc-if value="{{ seg.plain }}" hint-placeholder-val="{{ true }}">{{ seg.text }}</sc-if><sc-if value="{{ seg.hin }}"><span style="text-decoration-line: underline; text-decoration-style: solid; text-decoration-color: #C97B4A; text-decoration-thickness: 2px; text-underline-offset: 5px">{{ seg.text }}</span></sc-if><sc-if value="{{ seg.fra }}"><span style="text-decoration-line: underline; text-decoration-style: dotted; text-decoration-color: #4A6B70; text-decoration-thickness: 2px; text-underline-offset: 5px">{{ seg.text }}</span></sc-if><sc-if value="{{ seg.act }}"><span style="background-color: rgba(201, 123, 74, 0.18); border-radius: 2px; text-decoration-line: underline; text-decoration-color: #C97B4A; text-decoration-thickness: 3px; text-underline-offset: 5px">{{ seg.text }}</span></sc-if></sc-for></div></sc-for></div>
+<textarea id="sw-crit" class="sw-ta" ref="{{ critRef }}" value="{{ crit }}" onChange="{{ onCrit }}" onKeyDown="{{ onKey }}" spellcheck="true" placeholder="{{ ui.critPh }}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; box-sizing: border-box; margin: 0; padding: 14px 16px 14px 48px; border: 0; background: transparent; resize: none; overflow: hidden; font-family: 'IBM Plex Sans', sans-serif; font-size: 16px; line-height: 26px; white-space: pre-wrap; overflow-wrap: break-word; word-break: normal; color: #1A1A1A"></textarea>
+</div>
+</div>
+
+<sc-if value="{{ hasSplit }}">
+<div role="status" style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 10px 14px; border: 1px solid #4A6B70; border-radius: 4px; background: #F5F7FA">
+<span style="font-size: 14px; color: #22383C">{{ splitText }}</span>
+<button class="sw-link" type="button" onClick="{{ undoSplit }}" style="min-height: 36px; padding: 0; border: 0; background: none; color: #4A6B70; font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{ ui.undo }}</button>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center">
+<button class="sw-btn" type="button" onClick="{{ check }}" disabled="{{ checkDisabled }}" style="min-height: 48px; padding: 0 28px; border: 0; border-radius: 4px; background: {{ checkBg }}; color: #FFFFFF; font-family: 'IBM Plex Sans', sans-serif; font-size: 16px; font-weight: 600; cursor: {{ checkCursor }}">{{ ui.check }}</button>
+<span class="sw-tip"><button class="sw-tipbtn" type="button" aria-label="{{ ui.tipCheck }}" onKeyDown="{{ tipKey }}" onClick="{{ tipClick }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#4A6B70" stroke-width="1.5"><circle cx="10" cy="10" r="8.25"></circle><path d="M10 9v5" stroke-linecap="round"></path><circle cx="10" cy="6.3" r="1" fill="#4A6B70" stroke="none"></circle></svg></button><span class="sw-tipbox" role="tooltip" aria-hidden="true">{{ ui.tipCheck }}</span></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<span style="margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #555555">{{ counter }}</span>
+</div>
+</div>
+</sc-if>
+</section>
+
+<section aria-labelledby="ergebnis-h" ref="{{ resultRef }}" style="flex: {{ resultFlex }}; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h2 id="ergebnis-h" style="margin: 0"><button class="sw-btn" type="button" onClick="{{ toggleResult }}" aria-expanded="{{ resultOpenStr }}" aria-controls="sw-ergebnis" style="display: inline-flex; gap: 10px; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: #22383C; font-family: 'IBM Plex Sans Condensed', sans-serif; font-weight: 600; font-size: 20px; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#4A6B70" stroke-width="1.5"><rect x="1" y="1" width="18" height="18" rx="2"></rect><path d="M6 10h8"></path><sc-if value="{{ resultClosed }}"><path d="M10 6v8"></path></sc-if></svg>{{ ui.result }}</button></h2>
+<sc-if value="{{ resultClosed }}"><p style="margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; color: #555555">{{ resultSummary }}</p></sc-if>
+<sc-if value="{{ resultOpen }}" hint-placeholder-val="{{ true }}">
+<div id="sw-ergebnis" style="display: flex; flex-direction: column; gap: 24px; padding-top: 8px">
+<sc-if value="{{ stale }}">
+<div role="status" style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 12px 16px; border: 1px solid #C97B4A; border-radius: 4px; background: #FFFFFF">
+<span style="font-size: 14px; color: #22383C">{{ ui.stale }}</span>
+<button class="sw-btn" type="button" onClick="{{ check }}" style="min-height: 40px; padding: 0 16px; border: 1px solid #4A6B70; border-radius: 4px; background: #FFFFFF; color: #22383C; font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">{{ ui.recheck }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isEmpty }}">
+<div style="border: 1px dashed #B9C3CC; border-radius: 4px; padding: 40px 32px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; background: #F5F7FA">
+<div style="display: flex; align-items: center; gap: 4px">
+<p style="margin: 0; font-family: 'IBM Plex Sans Condensed', sans-serif; font-weight: 600; font-size: 28px; line-height: 1.2; color: #22383C">{{ emptyH }}</p>
+<span class="sw-tip"><button class="sw-tipbtn" type="button" aria-label="{{ emptyP }}" onKeyDown="{{ tipKey }}" onClick="{{ tipClick }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#4A6B70" stroke-width="1.5"><circle cx="10" cy="10" r="8.25"></circle><path d="M10 9v5" stroke-linecap="round"></path><circle cx="10" cy="6.3" r="1" fill="#4A6B70" stroke="none"></circle></svg></button><span class="sw-tipbox" role="tooltip" aria-hidden="true">{{ emptyP }}</span></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 8px">
+<span style="display: inline-flex; align-items: center; gap: 2px; font-size: 13px; font-weight: 600; color: #22383C">{{ ui.checkedAgainst }}<span class="sw-tip"><button class="sw-tipbtn" type="button" aria-label="{{ ui.emptyStatus }}" onKeyDown="{{ tipKey }}" onClick="{{ tipClick }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#4A6B70" stroke-width="1.5"><circle cx="10" cy="10" r="8.25"></circle><path d="M10 9v5" stroke-linecap="round"></path><circle cx="10" cy="6.3" r="1" fill="#4A6B70" stroke="none"></circle></svg></button><span class="sw-tipbox" role="tooltip" aria-hidden="true">{{ ui.emptyStatus }}</span></span></span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="10"><span aria-label="{{ c.aria }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px 0 10px; border: 1px solid #D0D7E0; border-radius: 999px; background: #FFFFFF; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #22383C"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.8" fill="none" stroke="#8A949C" stroke-width="1.5" stroke-dasharray="2.4 2"></circle><path d="M5 8h6" stroke="#8A949C" stroke-width="1.5" stroke-linecap="round"></path></svg>{{ c.label }}</span></sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasStory }}">
+<div style="display: flex; flex-direction: column; gap: 24px">
+
+<div aria-live="polite" style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 20px; border-bottom: 1px solid #D0D7E0">
+<div style="display: flex; align-items: center; gap: 4px">
+<p style="margin: 0; font-family: 'IBM Plex Sans Condensed', sans-serif; font-weight: 600; font-size: 28px; line-height: 1.2; color: #22383C">{{ summary }}</p>
+<span class="sw-tip"><button class="sw-tipbtn" type="button" aria-label="{{ langLabel }}" onKeyDown="{{ tipKey }}" onClick="{{ tipClick }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#4A6B70" stroke-width="1.5"><circle cx="10" cy="10" r="8.25"></circle><path d="M10 9v5" stroke-linecap="round"></path><circle cx="10" cy="6.3" r="1" fill="#4A6B70" stroke="none"></circle></svg></button><span class="sw-tipbox" role="tooltip" aria-hidden="true">{{ langLabel }}</span></span>
+</div>
+<p style="margin: 0; color: #333333">{{ lead }}</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div role="group" aria-label="{{ ui.chipsAria }}" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="10"><button class="sw-chip" type="button" onClick="{{ c.toggle }}" aria-pressed="{{ c.pressed }}" aria-label="{{ c.aria }}" title="{{ c.aria }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px 0 10px; border: 1px solid {{ c.border }}; border-radius: 999px; background: {{ c.bg }}; color: #22383C; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 500; cursor: pointer"><sc-if value="{{ c.ok }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#5FA38F"></circle><path d="M4.8 8.2l2.1 2.1 4.3-4.6" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{ c.hin }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="2" fill="#C97B4A"></rect><path d="M8 4.2v4.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path><circle cx="8" cy="11.6" r="1.1" fill="#FFFFFF"></circle></svg></sc-if><sc-if value="{{ c.fra }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.8" fill="none" stroke="#4A6B70" stroke-width="1.5"></circle><path d="M6.1 6.3a1.95 1.95 0 1 1 2.7 1.8c-.5.2-.8.6-.8 1.1v.4" fill="none" stroke="#4A6B70" stroke-width="1.5" stroke-linecap="round"></path><circle cx="8" cy="11.7" r=".9" fill="#4A6B70"></circle></svg></sc-if><sc-if value="{{ c.na }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.8" fill="none" stroke="#8A949C" stroke-width="1.5" stroke-dasharray="2.4 2"></circle><path d="M5 8h6" stroke="#8A949C" stroke-width="1.5" stroke-linecap="round"></path></svg></sc-if>{{ c.label }}</button></sc-for>
+<span class="sw-tip sw-tip-r"><button class="sw-tipbtn" type="button" aria-label="{{ ui.legendAria }}" onKeyDown="{{ tipKey }}" onClick="{{ tipClick }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#4A6B70" stroke-width="1.5"><circle cx="10" cy="10" r="8.25"></circle><path d="M10 9v5" stroke-linecap="round"></path><circle cx="10" cy="6.3" r="1" fill="#4A6B70" stroke="none"></circle></svg></button><span class="sw-tipbox" role="tooltip" aria-hidden="true"><span style="display: flex; flex-direction: column; gap: 6px">
+<span style="display: inline-flex; gap: 6px; align-items: center"><svg width="12" height="12" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#5FA38F"></circle><path d="M4.8 8.2l2.1 2.1 4.3-4.6" fill="none" stroke="#FFFFFF" stroke-width="1.8"></path></svg>{{ ui.stOk }}</span>
+<span style="display: inline-flex; gap: 6px; align-items: center"><svg width="12" height="12" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="2" fill="#C97B4A"></rect><path d="M8 4.2v4.8" stroke="#FFFFFF" stroke-width="2"></path><circle cx="8" cy="11.6" r="1.2" fill="#FFFFFF"></circle></svg>{{ ui.stHin }}</span>
+<span style="display: inline-flex; gap: 6px; align-items: center"><svg width="12" height="12" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.8" fill="none" stroke="#FFFFFF" stroke-width="1.8"></circle><circle cx="8" cy="8" r="1.6" fill="#FFFFFF"></circle></svg>{{ ui.stFra }}</span>
+<span style="display: inline-flex; gap: 6px; align-items: center"><svg width="12" height="12" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.8" fill="none" stroke="#C9D1D6" stroke-width="1.8" stroke-dasharray="2.4 2"></circle></svg>{{ ui.stNa }}</span>
+<span>{{ ui.tapFilters2 }}</span></span></span></span>
+</div>
+
+<sc-if value="{{ filtered }}">
+<p style="margin: 0; font-size: 14px; color: #22383C">{{ ui.filteredBy }} <span style="font-family: 'IBM Plex Mono', monospace">{{ filterLabel }}</span> · <button class="sw-link" type="button" onClick="{{ clearFilter }}" style="padding: 0; border: 0; background: none; color: #4A6B70; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{ ui.showAll }}</button></p>
+</sc-if>
+</div>
+
+<sc-if value="{{ isNonStory }}">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 20px; border: 1px dashed #8A9DA0; border-radius: 4px; background: #F5F7FA">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #22383C">{{ nonStorySignal }}</p>
+<p style="margin: 0; color: #1A1A1A">{{ nonStoryText }}</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; color: #1A1A1A">
+<sc-for list="{{ nonStoryList }}" as="x" hint-placeholder-count="4"><li>{{ x.text }}</li></sc-for>
+</ul>
+<button class="sw-btn" type="button" onClick="{{ forceStory }}" style="align-self: flex-start; min-height: 44px; padding: 0 18px; border: 1px solid #4A6B70; border-radius: 4px; background: #FFFFFF; color: #22383C; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; font-weight: 600; cursor: pointer">{{ ui.forceStory }}</button>
+</div>
+</sc-if>
+<sc-if value="{{ showCards }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between">
+<h3 style="margin: 0; font-family: 'IBM Plex Sans Condensed', sans-serif; font-weight: 600; font-size: 20px; color: #22383C">{{ ui.findingsH }}</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center">
+<button class="sw-link" type="button" onClick="{{ toggleAll }}" aria-expanded="{{ allOpenStr }}" style="display: inline-flex; gap: 6px; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: #4A6B70; font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#4A6B70" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><sc-if value="{{ allOpen }}"><path d="M4 10l4-4 4 4"></path></sc-if><sc-if value="{{ allClosed }}"><path d="M4 6l4 4 4-4"></path></sc-if></svg>{{ toggleAllLabel }}</button>
+<sc-if value="{{ hasImproved }}"><a class="sw-link" href="#besser-h" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; color: #4A6B70; text-underline-offset: 3px">{{ ui.toImproved }}</a></sc-if>
+</div>
+</div>
+<sc-for list="{{ cards }}" as="f" hint-placeholder-count="3">
+<article class="sw-card" onClick="{{ f.jump }}" style="display: flex; flex-direction: column; gap: {{ f.gap }}; padding: {{ f.pad }}; border: {{ f.borderW }} {{ f.borderStyle }} {{ f.borderColor }}; border-radius: 4px; background: {{ f.bg }}; box-shadow: 0 1px 2px rgba(26, 26, 26, 0.06); cursor: pointer">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center">
+<span style="display: inline-flex; gap: 8px; align-items: center; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #22383C"><sc-if value="{{ f.isHinweis }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="2" fill="#C97B4A"></rect><path d="M8 4.2v4.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"></path><circle cx="8" cy="11.6" r="1.1" fill="#FFFFFF"></circle></svg></sc-if><sc-if value="{{ f.isFrage }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.8" fill="none" stroke="#4A6B70" stroke-width="1.5"></circle><path d="M6.1 6.3a1.95 1.95 0 1 1 2.7 1.8c-.5.2-.8.6-.8 1.1v.4" fill="none" stroke="#4A6B70" stroke-width="1.5" stroke-linecap="round"></path><circle cx="8" cy="11.7" r=".9" fill="#4A6B70"></circle></svg></sc-if>{{ f.kindLabel }}</span>
+<span style="display: inline-flex; gap: 8px; align-items: center"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4A6B70">{{ f.code }}</span><button class="sw-btn" type="button" onClick="{{ f.toggle }}" aria-expanded="{{ f.openStr }}" aria-label="{{ f.toggleAria }}" title="{{ f.toggleAria }}" style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: -6px -8px -6px 0; padding: 0; border: 0; border-radius: 4px; background: none; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#4A6B70" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><sc-if value="{{ f.open }}"><path d="M4 10l4-4 4 4"></path></sc-if><sc-if value="{{ f.closed }}"><path d="M4 6l4 4 4-4"></path></sc-if></svg></button></span>
+</div>
+<h3 style="margin: 0; font-family: 'IBM Plex Sans Condensed', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.25; color: #1A1A1A"><button class="sw-btn" type="button" onClick="{{ f.jump }}" aria-label="{{ f.aria }}" style="padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer">{{ f.title }}</button></h3>
+<sc-if value="{{ f.closed }}">
+<p style="margin: 0; font-size: 14px; color: #555555"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #1A1A1A; text-decoration-line: {{ f.decoLine }}; text-decoration-style: {{ f.decoStyle }}; text-decoration-color: {{ f.decoColor }}; text-decoration-thickness: 2px; text-underline-offset: 4px">{{ f.excerpt }}</span> {{ f.where }}</p>
+</sc-if>
+<sc-if value="{{ f.open }}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #555555">{{ f.principle }}</p>
+<div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 12px; font-size: 15px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: #555555; padding-top: 2px">{{ ui.lblWhere }}</span>
+<span style="color: #1A1A1A"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; text-decoration-line: {{ f.decoLine }}; text-decoration-style: {{ f.decoStyle }}; text-decoration-color: {{ f.decoColor }}; text-decoration-thickness: 2px; text-underline-offset: 4px">{{ f.excerpt }}</span> <span style="font-size: 13px; color: #555555">{{ f.where }}</span></span>
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: #555555; padding-top: 2px">{{ ui.lblWhy }}</span>
+<span style="color: #333333">{{ f.why }}</span>
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: #555555; padding-top: 2px">{{ ui.lblSug }}</span>
+<span style="color: #1A1A1A">{{ f.suggestion }}</span>
+</div>
+</sc-if>
+</article>
+</sc-for>
+<sc-if value="{{ noCards }}">
+<p style="margin: 0; padding: 16px 20px; border: 1px solid #D0D7E0; border-radius: 4px; color: #333333">{{ noCardsText }}</p>
+</sc-if>
+</div>
+
+</sc-if>
+<sc-if value="{{ showSpidr }}">
+<section aria-labelledby="spidr-h" style="display: flex; flex-direction: column; gap: 16px; padding: 24px; border: 1px solid #4A6B70; border-radius: 4px; background: #FFFFFF">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<h3 id="spidr-h" style="margin: 0; display: flex; align-items: center; gap: 4px"><button class="sw-btn" type="button" onClick="{{ toggleSpidr }}" aria-expanded="{{ spidrOpenStr }}" style="display: inline-flex; gap: 10px; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: #22383C; font-family: 'IBM Plex Sans Condensed', sans-serif; font-weight: 600; font-size: 24px; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#4A6B70" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><sc-if value="{{ spidrOpen }}"><path d="M4 10l4-4 4 4"></path></sc-if><sc-if value="{{ spidrClosed }}"><path d="M4 6l4 4 4-4"></path></sc-if></svg>{{ ui.spidrH }}</button><span class="sw-tip"><button class="sw-tipbtn" type="button" aria-label="{{ ui.spidrP }}" onKeyDown="{{ tipKey }}" onClick="{{ tipClick }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#4A6B70" stroke-width="1.5"><circle cx="10" cy="10" r="8.25"></circle><path d="M10 9v5" stroke-linecap="round"></path><circle cx="10" cy="6.3" r="1" fill="#4A6B70" stroke="none"></circle></svg></button><span class="sw-tipbox" role="tooltip" aria-hidden="true">{{ ui.spidrP }}</span></span></h3>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #555555">SPIDR – Mike Cohn</span>
+</div>
+<sc-if value="{{ spidrClosed }}"><p style="margin: 0; color: #333333">{{ spidrSummary }}</p></sc-if>
+<sc-if value="{{ spidrOpen }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ spidr }}" as="t" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border: {{ t.borderW }} solid {{ t.borderColor }}; border-radius: 4px; background: {{ t.bg }}">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<span aria-hidden="true" style="display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 4px; background: {{ t.letterBg }}; color: {{ t.letterColor }}; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 14px">{{ t.letter }}</span>
+<strong style="font-family: 'IBM Plex Sans Condensed', sans-serif; font-weight: 600; font-size: 18px; color: #22383C">{{ t.name }}</strong>
+<sc-if value="{{ t.hit }}"><span style="padding: 2px 8px; border: 1px solid #C97B4A; border-radius: 999px; font-size: 12px; font-weight: 600; color: #22383C">{{ ui.signal }}</span></sc-if>
+</div>
+<p style="margin: 0; color: #1A1A1A">{{ t.idea }}</p>
+<p style="margin: 0; font-size: 14px; color: #555555">{{ ui.example }} {{ t.example }}</p>
+<sc-if value="{{ t.hit }}">
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 8px; border-top: 1px solid #D0D7E0">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #22383C">{{ t.signal }}</p>
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: #22383C">{{ ui.sliceH }}</p>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 4px; font-size: 15px">
+<sc-for list="{{ t.slices }}" as="s" hint-placeholder-count="2"><li>{{ s.text }}</li></sc-for>
+</ol>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+</div>
+</sc-if>
+</div>
+</sc-if>
+</section>
+</div>
+
+<sc-if value="{{ hasStory }}">
+<section aria-labelledby="besser-h" style="display: flex; flex-direction: column; gap: 16px; padding-top: 32px; border-top: 1px solid #D0D7E0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 id="besser-h" style="margin: 0; font-family: 'IBM Plex Sans Condensed', sans-serif; font-weight: 600; font-size: 28px; color: #22383C; display: flex; align-items: center; gap: 4px">{{ ui.impH }}<span class="sw-tip"><button class="sw-tipbtn" type="button" aria-label="{{ ui.impNote }}" onKeyDown="{{ tipKey }}" onClick="{{ tipClick }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#4A6B70" stroke-width="1.5"><circle cx="10" cy="10" r="8.25"></circle><path d="M10 9v5" stroke-linecap="round"></path><circle cx="10" cy="6.3" r="1" fill="#4A6B70" stroke="none"></circle></svg></button><span class="sw-tipbox" role="tooltip" aria-hidden="true">{{ ui.impNote }}</span></span></h2>
+</div>
+<sc-if value="{{ hasImproved }}"><button class="sw-btn" type="button" onClick="{{ copy }}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 4px; background: #4A6B70; color: #FFFFFF; font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; font-weight: 600; cursor: pointer">{{ copyLabel }}</button></sc-if>
+</div>
+<sc-if value="{{ hasImproved }}">
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid #D0D7E0; border-radius: 4px; background: #F5F7FA">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #555555">{{ ui.before }}</span>
+<p style="margin: 0; white-space: pre-wrap; color: #333333">{{ beforeStory }}</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; color: #333333">
+<sc-for list="{{ beforeCrit }}" as="b" hint-placeholder-count="3"><li>{{ b.text }}</li></sc-for>
+</ul>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid #4A6B70; border-radius: 4px; background: #FFFFFF">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #22383C">{{ ui.after }}</span>
+<p style="margin: 0; color: #1A1A1A"><sc-for list="{{ afterStory }}" as="p" hint-placeholder-count="3"><sc-if value="{{ p.plain }}" hint-placeholder-val="{{ true }}">{{ p.text }}</sc-if><sc-if value="{{ p.ph }}"><span style="padding: 1px 5px; border-radius: 2px; background: #E8EFF0; color: #22383C; font-family: 'IBM Plex Mono', monospace; font-size: 14px">{{ p.text }}</span></sc-if></sc-for></p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: #1A1A1A">
+<sc-for list="{{ afterCrit }}" as="line" hint-placeholder-count="3"><li><sc-for list="{{ line.segs }}" as="p" hint-placeholder-count="2"><sc-if value="{{ p.plain }}" hint-placeholder-val="{{ true }}">{{ p.text }}</sc-if><sc-if value="{{ p.ph }}"><span style="padding: 1px 5px; border-radius: 2px; background: #E8EFF0; color: #22383C; font-family: 'IBM Plex Mono', monospace; font-size: 14px">{{ p.text }}</span></sc-if></sc-for></li></sc-for>
+</ul>
+<sc-if value="{{ hasImplicit }}">
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 6px; padding-top: 14px; border-top: 1px dashed #B9C3CC">
+<span style="display: inline-flex; align-items: center; gap: 2px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #22383C">{{ ui.derivedH }}<span class="sw-tip"><button class="sw-tipbtn" type="button" aria-label="{{ ui.derivedP }}" onKeyDown="{{ tipKey }}" onClick="{{ tipClick }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#4A6B70" stroke-width="1.5"><circle cx="10" cy="10" r="8.25"></circle><path d="M10 9v5" stroke-linecap="round"></path><circle cx="10" cy="6.3" r="1" fill="#4A6B70" stroke="none"></circle></svg></button><span class="sw-tipbox" role="tooltip" aria-hidden="true">{{ ui.derivedP }}</span></span></span>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; color: #1A1A1A">
+<sc-for list="{{ implicitCrit }}" as="line" hint-placeholder-count="3"><li><span><sc-for list="{{ line.segs }}" as="p" hint-placeholder-count="2"><sc-if value="{{ p.plain }}" hint-placeholder-val="{{ true }}">{{ p.text }}</sc-if><sc-if value="{{ p.ph }}"><span style="padding: 1px 5px; border-radius: 2px; background: #E8EFF0; color: #22383C; font-family: 'IBM Plex Mono', monospace; font-size: 14px">{{ p.text }}</span></sc-if></sc-for></span> <span style="display: inline-block; margin-top: 2px; padding: 0 6px; border: 1px solid #C97B4A; border-radius: 2px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #22383C">{{ line.from }}</span></li></sc-for>
+</ul>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ noImproved }}">
+<p style="margin: 0; padding: 16px 20px; border: 1px solid #D0D7E0; border-radius: 4px; color: #333333">{{ ui.noImp }}</p>
+</sc-if>
+</section>
+</sc-if>
+
+<section aria-labelledby="prinz-h" style="display: flex; flex-direction: column; gap: 16px; padding-top: 32px; border-top: 1px solid #D0D7E0">
+<h2 id="prinz-h" style="margin: 0; display: flex; align-items: center; gap: 4px"><button class="sw-btn" type="button" onClick="{{ togglePrinciples }}" aria-expanded="{{ principlesOpen }}" aria-controls="prinz-liste" style="display: inline-flex; gap: 12px; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: #22383C; font-family: 'IBM Plex Sans Condensed', sans-serif; font-weight: 600; font-size: 28px; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#4A6B70" stroke-width="1.5"><rect x="1" y="1" width="18" height="18" rx="2"></rect><path d="M6 10h8"></path><sc-if value="{{ principlesClosed }}"><path d="M10 6v8"></path></sc-if></svg>{{ ui.prinH }}</button><span class="sw-tip"><button class="sw-tipbtn" type="button" aria-label="{{ ui.prinIntro }}" onKeyDown="{{ tipKey }}" onClick="{{ tipClick }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#4A6B70" stroke-width="1.5"><circle cx="10" cy="10" r="8.25"></circle><path d="M10 9v5" stroke-linecap="round"></path><circle cx="10" cy="6.3" r="1" fill="#4A6B70" stroke="none"></circle></svg></button><span class="sw-tipbox" role="tooltip" aria-hidden="true">{{ ui.prinIntro }}</span></span></h2>
+<sc-if value="{{ principlesOpen }}">
+<div id="prinz-liste" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px">
+<sc-for list="{{ principles }}" as="p" hint-placeholder-count="6">
+<article style="display: flex; flex-direction: column; gap: 12px; padding: 20px; border: 1px solid #D0D7E0; border-radius: 4px; background: #FFFFFF">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4A6B70">{{ p.code }}</span>
+<h3 style="margin: 0; font-family: 'IBM Plex Sans Condensed', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.25; color: #1A1A1A">{{ p.name }}</h3>
+<p style="margin: 0; color: #333333">{{ p.text }}</p>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 4px; background: #F5F7FA">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #22383C">{{ ui.prinChecks }}</span>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: #1A1A1A">
+<sc-for list="{{ p.checkItems }}" as="c" hint-placeholder-count="2"><li>{{ c.text }}</li></sc-for>
+</ul>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border: 1px dashed #8A9DA0; border-radius: 4px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #22383C">{{ ui.prinHuman }}</span>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: #1A1A1A">
+<sc-for list="{{ p.humanItems }}" as="c" hint-placeholder-count="1"><li>{{ c.text }}</li></sc-for>
+</ul>
+</div>
+<p style="margin: auto 0 0; font-size: 13px; color: #555555">{{ ui.source }} {{ p.source }}<sc-if value="{{ p.hasUrl }}"> · <a class="sw-link" href="{{ p.url }}" target="_blank" rel="noopener noreferrer">{{ ui.prinLink }}</a></sc-if></p>
+</article>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</section>
+
+</main>
+
+<footer style="border-top: 1px solid #D0D7E0">
+<div style="max-width: 1360px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 13px; color: #555555">
+<span>{{ ui.foot1 }}</span>
+<span>{{ ui.foot2 }}</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"preset":{"editor":"enum","options":["leer","beispiel","gut","ohneKriterien","beispielEn","gutEn","keineStory"],"default":"beispiel"},"principlesOpen":{"editor":"boolean","default":false},"merken":{"editor":"boolean","default":false},"uiLang":{"editor":"enum","options":["de","en"],"default":"de"},"hinweiseOffen":{"editor":"enum","options":["auto","true","false"],"default":"auto"},"$preview":{"width":1440,"height":3900}}'>
+/* ===== Prüfregeln: reine Funktionen (Text -> Befunde). In Next.js als eigenes Modul mit Tests. ===== */
+var LB = "(?<![\\p{L}\\p{N}])", LA = "(?![\\p{L}\\p{N}])";
+function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+function wre(list) {
+  var l = list.slice().sort(function (a, b) { return b.length - a.length; });
+  return new RegExp(LB + "(" + l.map(esc).join("|") + ")" + LA, "giu");
+}
+function all(text, re) {
+  var out = [], m; re.lastIndex = 0;
+  while ((m = re.exec(text)) !== null) { out.push({ start: m.index, end: m.index + m[0].length, text: m[0] }); if (!m[0].length) re.lastIndex++; }
+  return out;
+}
+function first(text, re) { var r = all(text, re); return r[0] || null; }
+function trimSpan(s, a, b) {
+  while (a < b && /[\s,;:.]/.test(s[a])) a++;
+  while (b > a && /[\s,;:.!]/.test(s[b - 1])) b--;
+  return a < b ? { start: a, end: b, text: s.slice(a, b) } : null;
+}
+function uniq(a) { var seen = {}; return a.filter(function (x) { var k = x.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; }); }
+
+/* Wortlisten Deutsch + Englisch */
+var W = {
+  /* Wunsch-Formeln nach der Rolle. DE: Verb am Ende oder „dass …“. EN: ohne „to“ wird geprüft, ob „to“ folgt. */
+  want: [
+    "möchte ich gerne", "möchte ich gern", "möchte ich", "will ich", "wünsche ich mir", "wünsche ich", "brauche ich", "benötige ich", "muss ich", "kann ich", "hätte ich gerne", "hätte ich gern", "würde ich gerne", "würde ich gern",
+    "möchten wir", "wollen wir", "wünschen wir uns", "brauchen wir", "benötigen wir", "müssen wir", "können wir", "hätten wir gerne", "hätten wir gern",
+    "i want to be able to", "i want to", "i want", "i would like to", "i would like", "i'd like to", "i'd like", "i need to be able to", "i need to", "i need", "i have to", "i must", "i can", "i should be able to", "i wish to", "i wish", "i expect to", "i'm able to", "i am able to",
+    "we want to", "we want", "we need to", "we need", "we would like to", "we'd like to", "we must", "we can"],
+  wantNeedsTo: ["i want", "i would like", "i'd like", "i need", "i wish", "we want", "we need"],
+  benefit: ["damit", "sodass", "so dass", "auf dass", "weil", "mit dem ziel", "zu dem zweck", "so that", "in order to", "in order that", "because", "which lets me", "which allows me to"],
+  roleIntro: /^\s*(als|as|in der rolle (?:als|der|des)|in meiner rolle als|in my role as|in the role of)\s+/iu,
+  generic: ["user", "users", "nutzer", "nutzerin", "nutzende", "benutzer", "benutzerin", "benutzende", "anwender", "anwenderin", "anwendende", "endnutzer", "endbenutzer", "endanwender", "end user", "end-user", "kunde", "kundin", "kunden", "customer", "customers", "client", "person", "personen", "jemand", "someone", "somebody", "mensch", "mitarbeiter", "mitarbeiterin", "mitarbeitende", "employee", "besucher", "besucherin", "visitor", "stakeholder", "team", "rolle", "role", "nutzer:in", "benutzer:in", "user:in", "nutzer*in", "benutzer*in", "kund:in"],
+  empty: ["es", "das", "dies", "ist", "sind", "wird", "werden", "alles", "einfacher", "besser", "leichter", "schneller", "funktioniert", "geht", "klappt", "läuft", "ich", "man", "wir", "kann", "können", "soll", "it", "is", "works", "easier", "better", "faster", "things", "everything", "i", "can", "we", "be", "to", "so", "that", "will", "would", "more", "simpler"],
+  refs: ["wie oben", "siehe oben", "wie in story", "nach story", "siehe story", "abhängig von", "hängt ab von", "as above", "see above", "after story", "depends on", "blocked by", "blockiert durch"],
+  ui: ["button", "buttons", "knopf", "schaltfläche", "dropdown", "drop-down", "popup", "pop-up", "modal", "dialog", "checkbox", "radiobutton", "slider", "tab", "tabs", "tabelle", "menü", "menu", "icon", "textfeld", "eingabefeld", "text field", "table"],
+  impl: ["datenbank", "database", "sql", "api", "json", "css", "html", "endpoint", "cache"],
+  unclear: ["noch zu klären", "zu klären", "noch offen", "tbd", "tbc", "todo", "unklar", "to be defined", "to be decided", "unclear"],
+  conj: ["und", "oder", "sowie", "and", "or", "as well as"],
+  singConj: ["und", "oder", "sowie", "auch", "außerdem", "zusätzlich", "and", "or", "also", "too", "as well as"],
+  formats: ["pdf", "excel", "xlsx", "xls", "csv", "json", "xml", "word", "docx", "txt"],
+  channels: ["web", "browser", "app", "ios", "android", "mobil", "mobile", "desktop", "tablet", "e-mail", "email", "mail", "sms", "push", "drucker", "printer"],
+  mail: ["e-mail", "email", "mail"],
+  vague: ["richtig", "korrekt", "ordnungsgemäß", "correct", "correctly", "properly", "schnell", "zügig", "einfach", "leicht", "intuitiv", "benutzerfreundlich", "nutzerfreundlich", "flexibel", "performant", "effizient", "modern", "ansprechend", "übersichtlich", "robust", "angemessen", "ausreichend", "optimal", "fast", "quick", "quickly", "easy", "easily", "simple", "intuitive", "user-friendly", "flexible", "efficient", "appropriate", "adequate", "sufficient"],
+  correct: ["richtig", "korrekt", "ordnungsgemäß", "correct", "correctly", "properly"],
+  speed: ["schnell", "zügig", "performant", "fast", "quick", "quickly"],
+  superl: ["beste", "besten", "bester", "bestes", "schnellste", "schnellsten", "einfachste", "einfachsten", "höchste", "maximal", "minimal", "immer", "alle", "sämtliche", "jede", "jeder", "jedes", "best", "fastest", "easiest", "always", "every", "maximum", "minimum"],
+  comp: ["effizienter", "produktiver", "zuverlässiger", "sicherer", "schneller", "einfacher", "leichter", "besser", "mehr", "weniger", "größer", "kleiner", "übersichtlicher", "faster", "easier", "better", "more", "less", "larger", "smaller", "simpler"],
+  loop: ["wenn möglich", "falls möglich", "soweit möglich", "falls nötig", "wenn nötig", "falls erforderlich", "wenn erforderlich", "gegebenenfalls", "ggf.", "bei Bedarf", "nach Möglichkeit", "if possible", "if needed", "if necessary", "as appropriate", "where applicable", "as needed"],
+  open: ["usw.", "usw", "etc.", "etc", "u. a.", "u.a.", "und so weiter", "and so on", "among others", "o. ä.", "o.ä."],
+  neg: ["nicht", "kein", "keine", "keinen", "keiner", "keines", "nie", "niemals", "not", "never", "none"],
+  rules: ["nur wenn", "außer", "ausser", "mindestens", "höchstens", "sofern", "berechtigt", "freigabe", "grenze", "limit", "unless", "only if", "at least", "at most"],
+  buzz: ["nahtlos", "nahtlose", "nahtlosen", "ganzheitlich", "ganzheitliche", "innovativ", "innovative", "zukunftssicher", "zukunftssichere", "mühelos", "reibungslos", "reibungslose", "optimiert", "optimierte", "umfassend", "umfassende", "maßgeschneidert", "maßgeschneiderte", "state of the art", "state-of-the-art", "best practice", "best practices", "next level", "smart", "smarte", "nachhaltig verbessert", "seamless", "seamlessly", "leverage", "leverages", "leveraging", "streamline", "streamlined", "streamlines", "cutting-edge", "holistic", "effortless", "effortlessly", "comprehensive", "empower", "empowers", "enhance", "enhanced", "enhances", "delightful", "frictionless", "best-in-class", "world-class", "user-centric", "future-proof", "game-changing", "next-generation", "robustly", "elevate", "elevates", "unlock", "unlocks"],
+  incref: ["siehe dokument", "siehe anhang", "siehe konzept", "siehe spezifikation", "siehe wiki", "siehe confluence", "gemäß spezifikation", "gemäß konzept", "laut konzept", "laut spezifikation", "wie besprochen", "wie vereinbart", "wie abgestimmt", "wie im meeting", "see document", "see attachment", "see the spec", "see spec", "according to the spec", "per the spec", "as discussed", "as agreed", "see wiki", "see confluence"],
+  spike: ["evaluieren", "recherchieren", "prüfen ob", "herausfinden", "proof of concept", "investigate", "research"]
+};
+
+/* Alle Texte der Befunde je Sprache – Logik bleibt sprachneutral. */
+var SRCS = {
+  de: { vorlage: "Story-Vorlage – Connextra, 2001; Mike Cohn, 2004",
+    I: "INVEST: Independent – Bill Wake, 2003", N: "INVEST: Negotiable – Bill Wake, 2003", V: "INVEST: Valuable – Bill Wake, 2003",
+    E: "INVEST: Estimable – Bill Wake, 2003", S: "INVEST: Small – Bill Wake, 2003", T: "INVEST: Testable – Bill Wake, 2003",
+    iso: "ISO/IEC/IEEE 29148 – Merkmale einzelner Anforderungen", sprache: "ISO/IEC/IEEE 29148 – Sprachkriterien (Requirements Smells)", gwd: "Gegeben/Wenn/Dann – Dan North, BDD, 2006" },
+  en: { vorlage: "Story template – Connextra, 2001; Mike Cohn, 2004",
+    I: "INVEST: Independent – Bill Wake, 2003", N: "INVEST: Negotiable – Bill Wake, 2003", V: "INVEST: Valuable – Bill Wake, 2003",
+    E: "INVEST: Estimable – Bill Wake, 2003", S: "INVEST: Small – Bill Wake, 2003", T: "INVEST: Testable – Bill Wake, 2003",
+    iso: "ISO/IEC/IEEE 29148 – characteristics of individual requirements", sprache: "ISO/IEC/IEEE 29148 – language criteria (requirements smells)", gwd: "Given/When/Then – Dan North, BDD, 2006" }
+};
+var CODES = {
+  de: { vorlage: "VORLAGE", I: "INVEST · I", N: "INVEST · N", V: "INVEST · V", E: "INVEST · E", S: "INVEST · S", T: "INVEST · T", iso: "ISO 29148", sprache: "SPRACHE", gwd: "G/W/D" },
+  en: { vorlage: "TEMPLATE", I: "INVEST · I", N: "INVEST · N", V: "INVEST · V", E: "INVEST · E", S: "INVEST · S", T: "INVEST · T", iso: "ISO 29148", sprache: "LANGUAGE", gwd: "G/W/T" }
+};
+var MSG = {
+  de: {
+    q: function (t) { return "„" + t + "“"; },
+    parts: { role: "Rolle", want: "Wunsch", benefit: "Nutzen" },
+    tpl: { t: "Vorlage unvollständig", w: "Rolle, Wunsch und Nutzen gehören zusammen: Wer will was – und wozu? Fehlt ein Teil, fehlt die Grundlage fürs Gespräch.",
+      s: function (miss, pat) { return "Es fehlt: " + miss.join(", ") + ". Muster: „" + pat + "“"; } },
+    role: { t: "Rolle zu allgemein", w: function (r) { return "„" + r + "“ sagt nicht, wer den Nutzen hat. Eine konkrete Rolle macht Bedürfnis und Kontext prüfbar."; },
+      s: "Nenne die Rolle mit dem Problem, z. B. „Als Sachbearbeiterin in der Buchhaltung …“." },
+    vmiss: { t: "Nutzen fehlt", w: "Ohne Nutzen lässt sich nicht priorisieren und nicht verhandeln, wie viel Lösung genügt.", s: "Ergänze „damit [konkretes Ergebnis für die Rolle]“." },
+    vempty: { t: "Nutzen ist leer", w: function (b) { return (b ? "„" + b + "“" : "Der Teil nach „damit“") + " beschreibt keinen Wert. Ohne echten Nutzen fehlt der Maßstab für Priorität und Umfang."; },
+      s: "Beschreibe, was die Rolle danach erreichen kann, z. B. „damit ich Rückfragen von Kunden am selben Tag beantworten kann“." },
+    vq: { t: "Ist der Nutzen echt?", w: "Ob ein Nutzen trägt, kann keine Regel entscheiden. Das weiß nur, wer die Rolle kennt.",
+      s: function (b) { return "Frag dich: Würde die Rolle für „" + b + "“ auf etwas anderes verzichten?"; } },
+    ref: { t: "Abhängigkeit erwähnt", w: "Verweise auf andere Stories deuten auf eine Reihenfolge hin. Abhängige Stories lassen sich schwer einzeln planen und liefern.",
+      s: function (m) { return "Prüfe: Lässt sich die Story ohne „" + m + "“ liefern? Sonst zusammenlegen oder anders schneiden."; } },
+    ui: { t: "Lösung statt Bedürfnis", w: "Ein Bedienelement im Wunsch legt die Lösung fest, bevor das Team darüber sprechen konnte.",
+      s: function (m) { return "Beschreibe das Ziel statt „" + m + "“, z. B. „… das Format wählen“."; } },
+    unclear: { t: "Noch offen", w: "Offene Punkte machen eine Schätzung zur Wette. Das Team kann den Aufwand nicht verlässlich einschätzen.",
+      s: function (m) { return "Kläre „" + m + "“ vor der Schätzung – oder plane einen Spike."; } },
+    big: { t: "Zu groß", w: "Kleine Stories passen in einen Sprint, lassen sich schätzen und liefern früh Rückmeldung.",
+      s: function (r) { return "Signale: " + r.join(" · ") + ". Schneide die Story – siehe „Schneiden mit SPIDR“."; },
+      conj: function (n) { return n + "× „und/oder“ im Wunsch"; }, fmts: function (n, l) { return n + " Formate (" + l + ")"; },
+      chans: function (n, l) { return n + " Kanäle (" + l + ")"; }, roles: "mehrere Rollen", crits: function (n) { return n + " Kriterien"; } },
+    nocrit: { t: "Keine Akzeptanzkriterien", w: "Ohne Kriterien weiß niemand, wann die Story fertig ist – und es gibt nichts, wogegen getestet werden kann.",
+      s: "Ergänze zwei bis vier Kriterien nach dem Muster „Gegeben …, wenn …, dann …“ mit beobachtbarem Ergebnis. Abgeleitete Vorschläge stehen in der verbesserten Fassung." },
+    obs: { t: "Kriterien nicht prüfbar", w: function (n, m) { return n + " von " + m + " Kriterien beschreiben kein beobachtbares Ergebnis. Ein Test braucht etwas, das man sehen oder messen kann."; },
+      s: function (c) { return "Statt „" + c + "“: „Gegeben [Ausgangslage], wenn [Auslöser], dann [beobachtbares Ergebnis]“."; } },
+    gwd: { t: "Ohne Ausgangslage, Auslöser, Ergebnis", w: function (n, m) { return n + " von " + m + " Kriterien nennen nicht alle drei Teile. Erst zusammen werden sie zu einem eindeutigen Testfall."; },
+      s: "Schreibe jedes Kriterium als „Gegeben [Ausgangslage], wenn [Auslöser], dann [messbares Ergebnis]“." },
+    sing: { t: "Mehrere Aussagen in einem Kriterium", w: "Ein Kriterium soll genau eine Aussage treffen (singulär). Sonst ist es halb erfüllt und halb nicht.",
+      s: function (l) { return "Teile das Kriterium an " + l + " in einzelne Zeilen."; } },
+    impl: { t: "Implementierungsdetail", w: function (m) { return "„" + m + "“ beschreibt die Umsetzung, nicht die Anforderung. Das engt die Lösung ein (ISO 29148: angemessen)."; },
+      s: function (m) { return "Beschreibe, was erreicht werden soll, z. B. „Ich kann das Format wählen“ statt „" + m + "“."; } },
+    vague: { t: "Vages Wort", w: "Vage Wörter lassen jede Person etwas anderes erwarten. Ohne Maß kann niemand prüfen, ob es erfüllt ist.",
+      speed: function (w) { return "Ersetze „" + w + "“ durch eine Messgröße, z. B. „in höchstens [n] Sekunden“."; },
+      ease: function (w) { return "Ersetze „" + w + "“ durch ein beobachtbares Kriterium, z. B. „ohne Anleitung in höchstens [n] Schritten“."; },
+      flex: function (w) { return "Nenne die Fälle, die abgedeckt sein müssen: „für [A, B, C]“."; },
+      correct: function (w) { return "Nenne den Maßstab für „" + w + "“: „entspricht [Rechenregel oder Referenzwert], Abweichung höchstens [n]“."; },
+      other: function (w) { return "Mach „" + w + "“ messbar: Welcher Wert gilt als erfüllt?"; } },
+    superl: { t: "Superlativ oder Pauschalaussage", w: "Superlative und Wörter wie „alle“ oder „immer“ sind nicht prüfbar oder unbegrenzt.", s: function (w) { return "Grenze „" + w + "“ ein: Welche Fälle genau, welcher Höchst- oder Mindestwert?"; } },
+    comp: { t: "Vergleich ohne Bezug", w: "Ein Vergleich braucht einen Bezugspunkt. Sonst ist offen, wann die Anforderung erfüllt ist.", s: function (w) { return "Ergänze den Bezug: „" + w + " als [heute: Wert]“ – oder nenne direkt den Zielwert."; } },
+    loop: { t: "Schlupfloch", w: "Schlupflöcher machen eine Anforderung optional. Was optional ist, wird selten gebaut und nie getestet.", s: function (w) { return "Entscheide jetzt, ob es dazugehört. Dann ohne „" + w + "“ formulieren – oder als eigene Story."; } },
+    open: { t: "Offenes Ende", w: "Offene Aufzählungen lassen den Umfang unbegrenzt. Schätzen und Testen werden unmöglich.", s: function () { return "Zähle alle Fälle auf oder grenze ab, z. B. „nur [A und B]“."; } },
+    neg: { t: "Verneinung", w: "Verneinungen sagen, was nicht passieren soll, aber nicht, was stattdessen gilt.", s: function () { return "Formuliere positiv, was passieren soll."; } },
+    buzz: { t: "Floskel ohne Aussage", w: "Solche Wörter klingen nach Qualität, sagen aber nichts Prüfbares. Sie sind häufig in Marketing- und KI-generierten Texten.", s: function (w) { return "Streiche „" + w + "“ oder ersetze es durch das, was konkret gemeint ist – mit beobachtbarem Ergebnis."; } },
+    incref: { t: "Unvollständiger Verweis", w: "Ein Verweis ohne genaue Fundstelle lässt offen, welcher Inhalt gilt. Nicht alle Leser finden dieselbe Stelle.", s: function () { return "Nenne Dokument, Version und Abschnitt – oder übernimm die entscheidende Aussage direkt in die Story."; } },
+    pron: { t: "Unklares Pronomen", w: function (w) { return "Am Satzanfang ist unklar, worauf sich „" + w + "“ bezieht. Leser ergänzen unterschiedliche Bezüge."; },
+      s: function (w) { return "Nenne das Bezugswort, z. B. „Der Export …“ statt „" + w + " …“."; } },
+    tags: { vague: "[messbar machen]", superl: "[eingrenzen]", comp: "[als was?]", loop: "[entscheiden]", open: "[vollständig aufzählen]", neg: "[positiv formulieren]", pron: "[Bezugswort nennen]", incref: "[Fundstelle nennen]", buzz: "[konkret machen]" },
+    story: function (r, w, b, form, kw) { var k = { um: "um", weil: "weil", "mit dem ziel": "mit dem Ziel", "zu dem zweck": "zu dem Zweck" }[kw] || "damit"; return "Als " + r + " möchte ich" + (form === "dass" ? ", " : " ") + w + ", " + k + " " + b + "."; },
+    ph: { role: "[Rolle]", roleGeneric: "[konkrete Rolle]", want: "[Wunsch]", benefit: "[Nutzen für die Rolle benennen]", benefitShort: "[Nutzen]" },
+    gwdPh: "Gegeben [Ausgangslage], wenn [Auslöser], dann [beobachtbares Ergebnis]",
+    before: function (c) { return " – bisher: „" + c + "“"; },
+    copyCrit: "Akzeptanzkriterien:", copyImplicit: "Aus der Story abgeleitet:",
+    from: function (w) { return "abgeleitet aus „" + w + "“"; },
+    imp: {
+      fmt: function (step, f) { return "Gegeben [Ausgangslage], wenn ich " + step + ", dann erhalte ich eine " + f + "-Datei mit [Inhalt]."; },
+      mail: function (step) { return "Gegeben [Ausgangslage], wenn ich " + step + ", dann erhält [Empfänger] eine E-Mail mit [Inhalt]."; },
+      chan: function (step, ch) { return "Gegeben [Ausgangslage], wenn ich " + step + ", dann [beobachtbares Ergebnis in „" + ch + "“]."; },
+      speed: function (step) { return "Gegeben [Ausgangslage], wenn ich " + step + ", dann ist der Vorgang nach höchstens [n] Sekunden abgeschlossen."; },
+      ease: function (step) { return "Gegeben [Person ohne Einweisung], wenn sie " + step + " will, dann gelingt das in höchstens [n] Schritten ohne Hilfe."; },
+      rule: function (ph) { return "Gegeben „" + ph + "“ trifft nicht zu, wenn [Auslöser], dann [beobachtbare Reaktion des Systems]."; },
+      action: function (step) { return "Gegeben [Ausgangslage], wenn ich " + step + ", dann [beobachtbares Ergebnis]."; },
+      clause: function (c) { return "Gegeben [Ausgangslage], wenn [Auslöser], dann ist nachweisbar, " + c + "."; },
+      correct: function () { return "Gegeben [Referenzfall mit bekanntem Ergebnis], wenn [Auslöser], dann entspricht das Ergebnis [Referenzwert] mit einer Abweichung von höchstens [n]."; }
+    },
+    spidr: {
+      pre: function (r, form) { return "Als " + r + " möchte ich" + (form === "dass" ? ", " : " "); }, end: ".",
+      S: { idea: "Erst Wissen aufbauen, etwa mit Prototyp oder Recherche. Selten die erste Wahl.", ex: "Zwei Tage prüfen, ob der Mailserver Anhänge dieser Größe annimmt.",
+        sl: function (w) { return ["Zeitlich begrenzte Untersuchung: „" + w + "“ klären, Ergebnis dokumentieren.", "Danach die eigentliche Story schätzen und umsetzen."]; } },
+      P: { idea: "Jeden Weg durch den Ablauf als eigene Story liefern.", ex: "Bezahlen per Karte zuerst, per Rechnung später." },
+      I: { idea: "Erst eine einfache Oberfläche, ein Gerät oder einen Kanal, dann die weiteren.", ex: "Zuerst im Browser, die App folgt.",
+        one: function (c) { return ["Zuerst ohne den Kanal „" + c + "“ liefern.", "Der Kanal „" + c + "“ wird eine eigene Story."]; },
+        many: function (c, rest) { return ["Zuerst nur über „" + c + "“.", "Danach " + rest + " als eigene Stories."]; } },
+      D: { idea: "Mit einer Teilmenge der Daten beginnen, etwa einem einzigen Dateiformat.", ex: "Zuerst Inlandsrechnungen, Auslandsrechnungen danach.",
+        rest: function (l) { return "Weitere Formate (" + l + ") als eigene Stories."; }, only: function (x) { return "Zuerst nur " + x + ", die übrigen Formate danach."; } },
+      R: { idea: "Eine Geschäfts- oder Prüfregel vorübergehend zurückstellen und später ergänzen.", ex: "Erst ohne Freigabegrenze, die Grenze als nächste Story.",
+        sl: function (w) { return ["Zuerst der Normalfall ohne die Regel „" + w + "“.", "Die Regel folgt als eigene Story."]; } }
+    }
+  },
+  en: {
+    q: function (t) { return "“" + t + "”"; },
+    parts: { role: "role", want: "want", benefit: "benefit" },
+    tpl: { t: "Template incomplete", w: "Role, want and benefit belong together: who wants what – and why? If one part is missing, the conversation has no basis.",
+      s: function (miss, pat) { return "Missing: " + miss.join(", ") + ". Pattern: “" + pat + "”"; } },
+    role: { t: "Role too generic", w: function (r) { return "“" + r + "” does not say who benefits. A specific role makes the need and its context testable."; },
+      s: "Name the role that has the problem, e.g. “As an accounts receivable clerk …”." },
+    vmiss: { t: "Benefit missing", w: "Without a benefit you cannot prioritise or negotiate how much solution is enough.", s: "Add “so that [concrete outcome for the role]”." },
+    vempty: { t: "Benefit is empty", w: function (b) { return (b ? "“" + b + "”" : "The part after “so that”") + " describes no value. Without a real benefit there is no yardstick for priority and scope."; },
+      s: "Describe what the role can achieve afterwards, e.g. “so that I can answer customer queries on the same day”." },
+    vq: { t: "Is the benefit real?", w: "No rule can decide whether a benefit holds. Only someone who knows the role can.",
+      s: function (b) { return "Ask yourself: would the role give up something else for “" + b + "”?"; } },
+    ref: { t: "Dependency mentioned", w: "References to other stories imply an order. Dependent stories are hard to plan and deliver on their own.",
+      s: function (m) { return "Check: can the story ship without “" + m + "”? Otherwise merge or split differently."; } },
+    ui: { t: "Solution instead of need", w: "A UI element in the want fixes the solution before the team could discuss it.",
+      s: function (m) { return "Describe the goal instead of “" + m + "”, e.g. “… choose the format”."; } },
+    unclear: { t: "Still open", w: "Open points turn an estimate into a bet. The team cannot size the work reliably.",
+      s: function (m) { return "Resolve “" + m + "” before estimating – or plan a spike."; } },
+    big: { t: "Too big", w: "Small stories fit into a sprint, can be estimated and deliver early feedback.",
+      s: function (r) { return "Signals: " + r.join(" · ") + ". Split the story – see “Splitting with SPIDR”."; },
+      conj: function (n) { return n + "× “and/or” in the want"; }, fmts: function (n, l) { return n + " formats (" + l + ")"; },
+      chans: function (n, l) { return n + " channels (" + l + ")"; }, roles: "several roles", crits: function (n) { return n + " criteria"; } },
+    nocrit: { t: "No acceptance criteria", w: "Without criteria nobody knows when the story is done – and there is nothing to test against.",
+      s: "Add two to four criteria using “Given …, when …, then …” with an observable result. Derived suggestions are in the improved version." },
+    obs: { t: "Criteria not testable", w: function (n, m) { return n + " of " + m + " criteria describe no observable result. A test needs something you can see or measure."; },
+      s: function (c) { return "Instead of “" + c + "”: “Given [starting point], when [trigger], then [observable result]”."; } },
+    gwd: { t: "No starting point, trigger, result", w: function (n, m) { return n + " of " + m + " criteria do not name all three parts. Only together do they form an unambiguous test case."; },
+      s: "Write each criterion as “Given [starting point], when [trigger], then [measurable result]”." },
+    sing: { t: "Several statements in one criterion", w: "A criterion should make exactly one statement (singular). Otherwise it is half met and half not.",
+      s: function (l) { return "Split the criterion at " + l + " into separate lines."; } },
+    impl: { t: "Implementation detail", w: function (m) { return "“" + m + "” describes the implementation, not the requirement. It narrows the solution (ISO 29148: appropriate)."; },
+      s: function (m) { return "Describe what should be achieved, e.g. “I can choose the format” instead of “" + m + "”."; } },
+    vague: { t: "Vague word", w: "Vague words make everyone expect something different. Without a measure nobody can check whether it is met.",
+      speed: function (w) { return "Replace “" + w + "” with a measure, e.g. “within [n] seconds”."; },
+      ease: function (w) { return "Replace “" + w + "” with an observable criterion, e.g. “without help in at most [n] steps”."; },
+      flex: function (w) { return "List the cases that must be covered: “for [A, B, C]”."; },
+      correct: function (w) { return "Name the yardstick for “" + w + "”: “matches [calculation rule or reference value], deviation at most [n]”."; },
+      other: function (w) { return "Make “" + w + "” measurable: which value counts as met?"; } },
+    superl: { t: "Superlative or sweeping claim", w: "Superlatives and words like “every” or “always” are untestable or unbounded.", s: function (w) { return "Narrow down “" + w + "”: which cases exactly, which maximum or minimum?"; } },
+    comp: { t: "Comparison without reference", w: "A comparison needs a reference point. Otherwise it is unclear when the requirement is met.", s: function (w) { return "Add the reference: “" + w + " than [today: value]” – or state the target value directly."; } },
+    loop: { t: "Loophole", w: "Loopholes make a requirement optional. What is optional is rarely built and never tested.", s: function (w) { return "Decide now whether it is in scope. Then phrase it without “" + w + "” – or make it a separate story."; } },
+    open: { t: "Open-ended list", w: "Open-ended lists leave the scope unbounded. Estimating and testing become impossible.", s: function () { return "List all cases or set a boundary, e.g. “only [A and B]”."; } },
+    neg: { t: "Negation", w: "Negations say what must not happen, but not what should happen instead.", s: function () { return "State positively what should happen."; } },
+    buzz: { t: "Buzzword without content", w: "Words like this sound like quality but state nothing testable. They are common in marketing and AI-generated text.", s: function (w) { return "Delete “" + w + "” or replace it with what is actually meant – with an observable result."; } },
+    incref: { t: "Incomplete reference", w: "A reference without an exact location leaves open which content applies. Not every reader finds the same place.", s: function () { return "Name document, version and section – or copy the decisive statement into the story."; } },
+    pron: { t: "Unclear pronoun", w: function (w) { return "At the start of a sentence it is unclear what “" + w + "” refers to. Readers fill in different things."; },
+      s: function (w) { return "Name the referent, e.g. “The export …” instead of “" + w + " …”."; } },
+    tags: { vague: "[make measurable]", superl: "[narrow down]", comp: "[than what?]", loop: "[decide]", open: "[list completely]", neg: "[state positively]", pron: "[name the referent]", incref: "[name the exact source]", buzz: "[make concrete]" },
+    story: function (r, w, b, form, kw) { var k = { because: "because", "in order to": "in order to", "which lets me": "so that I can", "which allows me to": "so that I can" }[kw] || "so that"; return "As " + r + ", I want " + (form === "subj" ? "" : "to ") + w + ", " + k + " " + b + "."; },
+    ph: { role: "[role]", roleGeneric: "[specific role]", want: "[goal]", benefit: "[name the benefit for the role]", benefitShort: "[benefit]" },
+    gwdPh: "Given [starting point], when [trigger], then [observable result]",
+    before: function (c) { return " – previously: “" + c + "”"; },
+    copyCrit: "Acceptance criteria:", copyImplicit: "Derived from the story:",
+    from: function (w) { return "derived from “" + w + "”"; },
+    imp: {
+      fmt: function (step, f) { return "Given [starting point], when I " + step + ", then I receive " + (/^[aeiou]/i.test(f) ? "an " : "a ") + f + " file with [content]."; },
+      mail: function (step) { return "Given [starting point], when I " + step + ", then [recipient] receives an email with [content]."; },
+      chan: function (step, ch) { return "Given [starting point], when I " + step + ", then [observable result in “" + ch + "”]."; },
+      speed: function (step) { return "Given [starting point], when I " + step + ", then it completes within [n] seconds."; },
+      ease: function (step) { return "Given [a person without training], when they want to " + step + ", then they succeed in at most [n] steps without help."; },
+      rule: function (ph) { return "Given “" + ph + "” does not apply, when [trigger], then [observable system response]."; },
+      action: function (step) { return "Given [starting point], when I " + step + ", then [observable result]."; },
+      clause: function (c) { return "Given [starting point], when [trigger], then [observable result] – goal: “" + c + "”."; },
+      correct: function () { return "Given [reference case with known result], when [trigger], then the result matches [reference value] with a deviation of at most [n]."; }
+    },
+    spidr: {
+      pre: function (r, form) { return "As " + r + ", I want " + (form === "subj" ? "" : "to "); }, end: ".",
+      S: { idea: "Build knowledge first, e.g. with a prototype or research. Rarely the first choice.", ex: "Spend two days checking whether the mail server accepts attachments of this size.",
+        sl: function (w) { return ["Time-boxed investigation: resolve “" + w + "”, document the result.", "Then estimate and build the actual story."]; } },
+      P: { idea: "Deliver each path through the workflow as its own story.", ex: "Pay by card first, pay by invoice later." },
+      I: { idea: "A simple interface, one device or one channel first, the others later.", ex: "Browser first, the app follows.",
+        one: function (c) { return ["Ship without the “" + c + "” channel first.", "The “" + c + "” channel becomes its own story."]; },
+        many: function (c, rest) { return ["Only via “" + c + "” first.", "Then " + rest + " as separate stories."]; } },
+      D: { idea: "Start with a subset of the data, such as a single file format.", ex: "Domestic invoices first, foreign invoices later.",
+        rest: function (l) { return "Further formats (" + l + ") as separate stories."; }, only: function (x) { return "Only " + x + " first, the other formats later."; } },
+      R: { idea: "Set a business or validation rule aside for now and add it later.", ex: "No approval limit first, the limit as the next story.",
+        sl: function (w) { return ["The normal case first, without the rule “" + w + "”.", "The rule follows as its own story."]; } }
+    }
+  }
+};
+
+function detectLang(t) {
+  var en = (t.match(/(?<![\p{L}])(the|and|i|want|so|that|to|as|an?|of|with|is|it|when|then|given|should)(?![\p{L}])/giu) || []).length;
+  var de = (t.match(/(?<![\p{L}])(der|die|das|und|ich|möchte|damit|mit|ist|nicht|als|zu|eine?|wenn|dann|gegeben|soll)(?![\p{L}])/giu) || []).length;
+  return en > de ? "en" : "de";
+}
+
+function F(o) { return Object.assign({ kind: "hinweis", field: "story", spans: [], weight: 5 }, o); }
+
+var IRR = { werden: "wird", sein: "ist", haben: "hat", "können": "kann", "müssen": "muss", "dürfen": "darf", wissen: "weiß", geben: "gibt", nehmen: "nimmt", sehen: "sieht", lesen: "liest", laden: "lädt", halten: "hält", lassen: "lässt", fahren: "fährt", tragen: "trägt", schlagen: "schlägt", treffen: "trifft", sprechen: "spricht", helfen: "hilft", gelten: "gilt", empfehlen: "empfiehlt", vergessen: "vergisst", messen: "misst", schließen: "schließt", werfen: "wirft", fallen: "fällt", laufen: "läuft", stoßen: "stößt" };
+function verb3sg(w, plural) {
+  if (plural) return w;
+  var keys = Object.keys(IRR).sort(function (a, b) { return b.length - a.length; });
+  for (var i = 0; i < keys.length; i++) if (w === keys[i] || (w.length > keys[i].length + 1 && w.slice(-keys[i].length) === keys[i])) return w.slice(0, -keys[i].length) + IRR[keys[i]];
+  if (/(ern|eln)$/.test(w)) return w.slice(0, -1) + "t";
+  if (/en$/.test(w)) { var st = w.slice(0, -2); return st + (/([td]|(?:ch|[^aeiouäöülrh])[nm])$/.test(st) ? "et" : "t"); }
+  return w;
+}
+function lowerArticle(t) { return t.replace(/^(Der|Die|Das|Ein|Eine|Unser|Unsere|The|Our|A|An|It|Es|Man|Users|Customers|People|Everyone)(?![\p{L}])/u, function (x) { return x.toLowerCase(); }); }
+/* Erkennt die Vorlage und freie Formulierungen. wantOut = Wunsch, so wie er in die Vorlage passt; wantForm: plain | dass | subj */
+/* Nutzen-Formel: Wortliste plus „um … zu“ und „so I can“ */
+function firstBenefit(s) {
+  var c = [first(s, wre(W.benefit))];
+  var um = /(?<![\p{L}])um(?![\p{L}])(?=[^.!?\n]*\szu\s)/iu.exec(s); if (um) c.push({ start: um.index, end: um.index + 2, text: um[0] });
+  var so = /(?<![\p{L}])so(?=\s+(?:i|we|they|you)\s+(?:can|could|will)(?![\p{L}]))/iu.exec(s); if (so) c.push({ start: so.index, end: so.index + 2, text: so[0] });
+  c = c.filter(Boolean).sort(function (a, b) { return a.start - b.start; });
+  return c[0] || null;
+}
+/* Ein Block aus Jira o. Ä.: Story + Überschrift „Akzeptanzkriterien“/„AC“ + Liste */
+var CRIT_HEAD = /^\s*(?:h\d\.\s*|#{1,6}\s*)?(?:\*\*|__)?\s*(akzeptanzkriterien|akzeptanzkriterium|abnahmekriterien|kriterien|acceptance criteria|acceptance criterion|criteria|ac|acs|aks)\s*(?:\*\*|__)?\s*(?::\s*(.*?))?\s*$/iu;
+var STORY_HEAD = /^\s*(?:h\d\.\s*|#{1,6}\s*)?(?:\*\*|__)?\s*(user story|story|beschreibung|description)\s*(?:\*\*|__)?\s*:?\s*(?:\*\*|__)?\s*/iu;
+function splitBlock(t) {
+  var lines = t.replace(/\r\n?/g, "\n").split("\n"), hi = -1, inline = "";
+  for (var i = 0; i < lines.length; i++) { var mm = CRIT_HEAD.exec(lines[i]); if (mm) { hi = i; inline = mm[2] || ""; break; } }
+  if (hi < 0) return null;
+  var crit = [inline].concat(lines.slice(hi + 1)).map(function (l) { return l.replace(/^\s*(?:[-*•#]+|\d+[.)]|\[[ xX]\])\s*/u, "").trim(); }).filter(Boolean);
+  if (!crit.length) return null;
+  var story = lines.slice(0, hi).map(function (l) {
+    var sm = STORY_HEAD.exec(l); return sm && /^\s*(?:h\d\.\s*|#{1,6}\s*)?(?:\*\*|__)?\s*(user story|story|beschreibung|description)\s*(?:\*\*|__)?\s*:?\s*$/iu.test(l) ? "" : (sm && /:/.test(sm[0]) ? l.slice(sm[0].length) : l);
+  }).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  return { story: story, crit: crit.join("\n"), n: crit.length };
+}
+/* Keine Story: Fehlermeldung oder technische Aufgabe */
+function ticketType(s, c) {
+  var t = s + "\n" + c, m;
+  if ((m = /(?:^|\n)\s*(?:\*\*)?(bug|fehler|defekt|incident|störung)(?:\*\*)?\s*[:\-–]/iu.exec(t))) return { type: "bug", signal: m[1] };
+  if ((m = /(steps to reproduce|repro steps|schritte zum (?:nachstellen|reproduzieren)|reproduktionsschritte|erwartetes verhalten|expected (?:result|behaviou?r)|tatsächliches verhalten|actual (?:result|behaviou?r)|ist-verhalten|soll-verhalten|stack ?trace|nullpointer|fehlercode|error code)/iu.exec(t))) return { type: "bug", signal: m[1] };
+  var weak = all(t, /(funktioniert nicht|geht nicht|stürzt ab|kaputt|fehlermeldung|doesn't work|does not work|is broken|crash(?:es|ed)?|error message|exception)/giu);
+  if (weak.length >= 2) return { type: "bug", signal: weak[0].text };
+  if ((m = /(?:^|\n)\s*(?:\*\*)?(task|aufgabe|todo|chore|tech(?:nical)? (?:task|debt)|technische aufgabe|technische schuld)(?:\*\*)?\s*[:\-–]/iu.exec(t))) return { type: "task", signal: m[1] };
+  if ((m = /^\s*(refactor|refaktorieren|refaktorisieren|upgrade|update|aktualisieren|migrate|migrieren|bump|rename|umbenennen|deploy|konfigurieren|configure|set up|einrichten)(?![\p{L}])/iu.exec(s))) return { type: "task", signal: m[1] };
+  return null;
+}
+function parseStory(s) {
+  var r = { role: null, want: null, benefit: null, hasBenefitKw: false, benefitKw: "", wantOut: null, wantForm: "plain", transformed: false, clause: null };
+  var rm = W.roleIntro.exec(s);
+  var wm = first(s, wre(W.want));
+  var bm = firstBenefit(s);
+  var end = function (from) { return (bm && bm.start > from) ? bm.start : s.length; };
+  if (rm) {
+    var re = wm ? wm.start : (s.indexOf(",") > 0 ? s.indexOf(",") : Math.min(s.length, rm[0].length + 40));
+    r.role = trimSpan(s, rm[0].length, re);
+  }
+  if (bm) { r.hasBenefitKw = true; r.benefitKw = bm.text.toLowerCase(); r.benefit = trimSpan(s, bm.end, s.length); }
+  if (wm) {
+    r.want = trimSpan(s, wm.end, end(wm.end));
+    if (r.want) {
+      r.wantOut = r.want.text;
+      if (W.wantNeedsTo.indexOf(wm.text.toLowerCase()) >= 0) {
+        if (/^to\s+/i.test(r.want.text)) { r.want = trimSpan(s, r.want.start + 3, r.want.end); r.wantOut = r.want.text; }
+        else r.wantForm = "subj";
+      } else if (/^dass\s/i.test(r.want.text)) r.wantForm = "dass";
+    }
+    return r;
+  }
+  /* freie Formulierungen ohne Vorlage */
+  var m;
+  if ((m = /^\s*es\s+(?:soll|sollte|muss|müsste)\s+möglich\s+sein\s*,?\s*/iu.exec(s))) {
+    r.want = trimSpan(s, m[0].length, end(m[0].length));
+    if (r.want) { r.wantOut = r.want.text.replace(/\s+zu\s+([\p{L}]+)$/u, " $1").replace(/^zu\s+/u, ""); r.transformed = r.wantOut !== r.want.text; }
+  } else if ((m = /^\s*it\s+should\s+be\s+possible\s+to\s+/iu.exec(s))) {
+    r.want = trimSpan(s, m[0].length, end(m[0].length));
+    if (r.want) r.wantOut = r.want.text;
+  } else if ((m = /^\s*(?:wir|ich)\s+(?:wollen|möchten|möchte|will|brauchen|brauche|benötigen|benötige|wünschen uns|wünsche mir|wünschen|wünsche|hätten gerne|hätten gern|hätte gerne|hätte gern|müssen|muss)(?![\p{L}])\s*,?\s*/iu.exec(s))) {
+    r.want = trimSpan(s, m[0].length, end(m[0].length));
+    if (r.want) { r.wantOut = r.want.text; r.wantForm = /^dass\s/i.test(r.want.text) ? "dass" : "plain"; }
+  } else if ((m = /^\s*((?:der|die|das|ein|eine|unser|unsere)\s+[\p{L}-]+|man|es)\s+(soll|muss|sollte|darf|sollen|müssen|sollten|dürfen)\s+/iu.exec(s))) {
+    r.want = trimSpan(s, m[0].length, end(m[0].length));
+    if (r.want) {
+      var ws = r.want.text.split(/\s+/), plural = /^(sollen|müssen|sollten|dürfen)$/i.test(m[2]);
+      ws[ws.length - 1] = verb3sg(ws[ws.length - 1], plural);
+      r.wantOut = "dass " + lowerArticle(m[1]) + " " + ws.join(" "); r.wantForm = "dass"; r.transformed = true;
+    }
+  } else if ((m = /^\s*(?:we|i)\s+(?:want|need|would like|'d like|wish|have to|must)(?![\p{L}])\s*/iu.exec(s))) {
+    r.want = trimSpan(s, m[0].length, end(m[0].length));
+    if (r.want) {
+      if (/^to\s+/i.test(r.want.text)) { r.want = trimSpan(s, r.want.start + 3, r.want.end); r.wantOut = r.want.text; }
+      else { r.wantOut = r.want.text; r.wantForm = "subj"; }
+    }
+  } else if ((m = /^\s*((?:the|our|a|an)\s+[\p{L}-]+|it|users|customers|people|everyone)\s+(should|must|shall|needs to|has to|have to|need to|will)\s+/iu.exec(s))) {
+    r.want = trimSpan(s, m[0].length, end(m[0].length));
+    if (r.want) { r.wantOut = lowerArticle(m[1]) + " to " + r.want.text; r.wantForm = "subj"; r.transformed = true; r.clause = lowerArticle(m[1]) + " " + m[2].toLowerCase() + " " + r.want.text; }
+  }
+  return r;
+}
+function parseCrit(c) {
+  var out = [], pos = 0;
+  c.split("\n").forEach(function (line) {
+    var a = pos, b = pos + line.length; pos = b + 1;
+    var m = /^\s*([-*•]|\d+[.)])?\s*/.exec(line);
+    var t = trimSpan(c, a + m[0].length, b);
+    if (t) out.push(t);
+  });
+  return out;
+}
+function bareRole(t) { return t.replace(/^(der|die|ein|eine|a|an|the)\s+/iu, ""); }
+function isEmptyBenefit(t) {
+  var words = (t.match(/[\p{L}\p{N}'-]+/gu) || []).map(function (w) { return w.toLowerCase(); });
+  return words.filter(function (w) { return W.empty.indexOf(w) < 0; }).length < 1;
+}
+function isVerbDe(w) { return !!w && w.length > 3 && /^[a-zäöüß]/.test(w) && /(en|ern|eln)$/.test(w); }
+function observable(t) {
+  var obs = /(\d|angezeigt|zeigt|erscheint|enthält|enthalten|erhält|erhalte|erhalten|sehe|sieht|liegt|gespeichert|versendet|gesendet|heruntergeladen|meldet|sichtbar|displays|shows|shown|contains|receive|receives|sees|saved|sent|appears|available|downloaded|returns)/iu;
+  var vague = /(funktioniert|klappt|läuft|works|intuitiv|benutzerfreundlich)/iu;
+  return obs.test(t) && !vague.test(t);
+}
+function isGwd(t) { return /(gegeben|angenommen|given)/iu.test(t) && /(wenn|sobald|when)/iu.test(t) && /(dann|then)/iu.test(t); }
+
+/* Arbeitsschritte im Wunsch: DE über Infinitiv am Ende, EN über neuen Teilsatz mit mehreren Wörtern */
+function steps(lang, want) {
+  var parts = want.split(/\s+(?:und|and)\s+/u), groups = [], cur = [];
+  if (lang === "en") {
+    parts.forEach(function (p) { if (groups.length && p.trim().split(/\s+/).length < 2) groups[groups.length - 1] += " and " + p; else groups.push(p); });
+    return groups;
+  }
+  parts.forEach(function (p) {
+    cur.push(p);
+    if (isVerbDe(p.trim().split(/\s+/).pop())) { groups.push(cur.join(" und ")); cur = []; }
+  });
+  if (cur.length) { if (groups.length) groups[groups.length - 1] += " und " + cur.join(" und "); else groups.push(cur.join(" und ")); }
+  var obj = /^[A-ZÄÖÜ]/.test(want) ? want.split(/\s+/)[0] : "";
+  return groups.map(function (g) { return obj && g.indexOf(obj) < 0 ? obj + " " + g : g; });
+}
+function stripVague(t) { return t.replace(wre(W.vague), "").replace(/\s{2,}/g, " ").trim(); }
+function conj(lang, step) {
+  if (lang === "en") return step;
+  var w = step.split(/\s+/), last = w[w.length - 1];
+  if (isVerbDe(last)) w[w.length - 1] = last.slice(0, -1);
+  return w.join(" ");
+}
+function oneFormat(g, f) {
+  var fm = all(g, wre(W.formats));
+  if (fm.length < 2) return g;
+  return g.slice(0, fm[0].start) + f + g.slice(fm[fm.length - 1].end);
+}
+
+function smells(L, text, field) {
+  var out = [];
+  function add(list, rule, sug, kindW) {
+    all(text, wre(list)).forEach(function (m) {
+      if (rule === "comp" && /\s(als|than)\s/iu.test(text.slice(m.end, m.end + 30))) return;
+      out.push(F({ p: "sprache", rule: rule, field: field, spans: [m], title: L[rule].t, weight: kindW || 3, why: L[rule].w, suggestion: sug(m.text) }));
+    });
+  }
+  add(W.vague, "vague", function (w) {
+    var lw = w.toLowerCase();
+    if (W.speed.indexOf(lw) >= 0) return L.vague.speed(w);
+    if (W.correct.indexOf(lw) >= 0) return L.vague.correct(w);
+    if (/intuitiv|einfach|leicht|freundlich|easy|easily|simple|intuitive|friendly/.test(lw)) return L.vague.ease(w);
+    if (/flexib/.test(lw)) return L.vague.flex(w);
+    return L.vague.other(w);
+  }, 3.2);
+  add(W.superl, "superl", L.superl.s);
+  add(W.comp, "comp", L.comp.s, 3.1);
+  add(W.loop, "loop", L.loop.s, 3.3);
+  add(W.open, "open", L.open.s, 3.3);
+  add(W.neg, "neg", L.neg.s, 2.5);
+  add(W.buzz, "buzz", L.buzz.s, 3.15);
+  add(W.incref, "incref", L.incref.s, 3.4);
+  all(text, /(^\s*(?:[-*•]\s*)?|[.!?]\s+)(es|dies|it|this)(?![\p{L}\p{N}])/gimu).forEach(function (m) {
+    var lead = /^(\s*(?:[-*•]\s*)?|[.!?]\s+)/u.exec(m.text)[0].length;
+    var sp = { start: m.start + lead, end: m.end, text: m.text.slice(lead) };
+    out.push(F({ p: "sprache", rule: "pron", field: field, spans: [sp], title: L.pron.t, weight: 3, why: L.pron.w(sp.text), suggestion: L.pron.s(sp.text) }));
+  });
+  return out;
+}
+
+function analyze(story, critText, opts) {
+  var s = story || "", c = critText || "";
+  var res = { findings: [], parsed: null, crit: [], hasStory: s.trim().length > 0, hasCrit: false, lang: "de" };
+  if (!res.hasStory) return res;
+  var lang = detectLang(s + "\n" + c), L = MSG[lang], q = L.q;
+  var p = parseStory(s), crit = parseCrit(c), f = res.findings;
+  res.lang = lang; res.parsed = p; res.crit = crit; res.hasCrit = crit.length > 0;
+  if (!p.role && !p.want && !(opts && opts.force)) { var tt = ticketType(s, c); if (tt) { res.nonStory = tt; return res; } }
+  var whole = trimSpan(s, 0, s.length);
+
+  /* Story-Vorlage */
+  var missing = [];
+  if (!p.role) missing.push(L.parts.role); if (!p.want) missing.push(L.parts.want); if (!p.hasBenefitKw) missing.push(L.parts.benefit);
+  if (missing.length) f.push(F({ p: "vorlage", rule: "tpl", spans: [whole], title: L.tpl.t, weight: 10, why: L.tpl.w, suggestion: L.tpl.s(missing, L.story(p.role ? p.role.text : L.ph.role, p.wantOut || L.ph.want, L.ph.benefitShort, p.wantForm)) }));
+  if (p.role && W.generic.indexOf(bareRole(p.role.text).toLowerCase()) >= 0)
+    f.push(F({ p: "vorlage", rule: "role", spans: [p.role], title: L.role.t, weight: 6, why: L.role.w(p.role.text), suggestion: L.role.s }));
+  /* V */
+  if (!p.hasBenefitKw) f.push(F({ p: "V", rule: "vmiss", title: L.vmiss.t, weight: 8, why: L.vmiss.w, suggestion: L.vmiss.s }));
+  else if (!p.benefit || isEmptyBenefit(p.benefit.text)) f.push(F({ p: "V", rule: "vempty", spans: p.benefit ? [p.benefit] : [], title: L.vempty.t, weight: 8, why: L.vempty.w(p.benefit && p.benefit.text), suggestion: L.vempty.s }));
+  else f.push(F({ p: "V", rule: "vq", kind: "frage", spans: [p.benefit], title: L.vq.t, weight: 1, why: L.vq.w, suggestion: L.vq.s(p.benefit.text) }));
+  /* I */
+  var refRe = new RegExp(wre(W.refs).source + "|(?:story|ticket|issue)\\s*#?\\d+|#\\d+", "giu");
+  [["story", s], ["criteria", c]].forEach(function (x) {
+    var m = first(x[1], refRe);
+    if (m) f.push(F({ p: "I", rule: "ref", kind: "frage", field: x[0], spans: [m], title: L.ref.t, weight: 2, why: L.ref.w, suggestion: L.ref.s(m.text) }));
+  });
+  /* N */
+  if (p.want) all(p.want.text, wre(W.ui)).forEach(function (m) {
+    f.push(F({ p: "N", rule: "ui", spans: [{ start: p.want.start + m.start, end: p.want.start + m.end, text: m.text }], title: L.ui.t, weight: 7, why: L.ui.w, suggestion: L.ui.s(m.text) }));
+  });
+  /* E */
+  var unRe = new RegExp(wre(W.unclear).source + "|\\?", "giu");
+  [["story", s], ["criteria", c]].forEach(function (x) {
+    var m = first(x[1], unRe);
+    if (m) f.push(F({ p: "E", rule: "unclear", field: x[0], spans: [m], title: L.unclear.t, weight: 7, why: L.unclear.w, suggestion: L.unclear.s(m.text) }));
+  });
+  /* S */
+  var reasons = [], wantT = p.want ? p.want.text : s;
+  var nConj = all(wantT, new RegExp(wre(W.conj).source + "|/|&", "giu")).length;
+  var fmts = uniq(all(s, wre(W.formats)).map(function (m) { return m.text; }));
+  var chans = uniq(all(s, wre(W.channels)).map(function (m) { return m.text; }));
+  if (nConj >= 2) reasons.push(L.big.conj(nConj));
+  if (fmts.length >= 2) reasons.push(L.big.fmts(fmts.length, fmts.join(", ")));
+  if (chans.length >= 2) reasons.push(L.big.chans(chans.length, chans.join(", ")));
+  if (p.role && /(\sund\s|\soder\s|\/|\sand\s|\sor\s)/iu.test(p.role.text)) reasons.push(L.big.roles);
+  if (crit.length > 8) reasons.push(L.big.crits(crit.length));
+  if (reasons.length) f.push(F({ p: "S", rule: "big", spans: [p.want || whole], title: L.big.t, weight: 9.5, why: L.big.w, suggestion: L.big.s(reasons) }));
+  /* T, G/W/D, ISO */
+  if (!crit.length) {
+    f.push(F({ p: "T", rule: "nocrit", field: "criteria", title: L.nocrit.t, weight: 9, why: L.nocrit.w, suggestion: L.nocrit.s }));
+  } else {
+    var notObs = crit.filter(function (k) { return !observable(k.text); });
+    if (notObs.length) f.push(F({ p: "T", rule: "obs", field: "criteria", spans: notObs, title: L.obs.t, weight: 9, why: L.obs.w(notObs.length, crit.length), suggestion: L.obs.s(notObs[0].text) }));
+    var notG = crit.filter(function (k) { return !isGwd(k.text); });
+    if (notG.length) f.push(F({ p: "gwd", rule: "gwd", field: "criteria", spans: notG, title: L.gwd.t, weight: 6, why: L.gwd.w(notG.length, crit.length), suggestion: L.gwd.s }));
+    crit.forEach(function (k) {
+      var cj = all(k.text, wre(W.singConj));
+      if (cj.length >= 2) f.push(F({ p: "iso", rule: "sing", field: "criteria", spans: [k], title: L.sing.t, weight: 5, why: L.sing.w, suggestion: L.sing.s(cj.map(function (x) { return q(x.text); }).join(", ")) }));
+      all(k.text, wre(W.ui.concat(W.impl))).forEach(function (m) {
+        f.push(F({ p: "iso", rule: "impl", field: "criteria", spans: [{ start: k.start + m.start, end: k.start + m.end, text: m.text }], title: L.impl.t, weight: 5, why: L.impl.w(m.text), suggestion: L.impl.s(m.text) }));
+      });
+    });
+  }
+  /* Sprache */
+  f.push.apply(f, smells(L, s, "story"));
+  f.push.apply(f, smells(L, c, "criteria"));
+  f.forEach(function (x, i) { x.id = x.rule + "-" + x.field + "-" + (x.spans[0] ? x.spans[0].start : "x") + "-" + i; });
+  f.sort(function (a, b) { return (a.kind === b.kind ? 0 : a.kind === "hinweis" ? -1 : 1) || b.weight - a.weight; });
+
+  if (f.some(function (x) { return x.rule === "big"; })) res.spidr = spidr(lang, s, c, p, f);
+  res.implicit = implicit(lang, s, p, crit);
+  res.improved = improve(lang, s, p, crit, f, res.implicit);
+  return res;
+}
+
+/* Implizite Kriterien: was die Story verspricht, aber kein Kriterium belegt */
+function implicit(lang, s, p, crit) {
+  if (!p.want) return [];
+  var L = MSG[lang], out = [];
+  var obsCrit = crit.filter(function (k) { return observable(k.text); }).map(function (k) { return k.text.toLowerCase(); });
+  var covered = function (w) { return obsCrit.some(function (t) { return t.indexOf(w.toLowerCase()) >= 0; }); };
+  var wantT = p.want.text, done = {};
+  if (p.wantForm !== "plain" && !obsCrit.length) {
+    out.push({ text: L.imp.clause(lang === "en" ? (p.clause || p.wantOut) : p.wantOut), from: wantT });
+  }
+  all(wantT, wre(W.correct)).forEach(function (v) { if (!done.correct) { done.correct = 1; out.push({ text: L.imp.correct(), from: v.text }); } });
+  var hasTime = obsCrit.some(function (t) { return /\d/.test(t) && /(sekunde|second|minute|ms\b)/i.test(t); });
+  (p.wantForm === "plain" ? steps(lang, wantT) : []).forEach(function (g) {
+    var fm = uniq(all(g, wre(W.formats)).map(function (m) { return m.text; }));
+    var ch = all(g, wre(W.channels))[0];
+    var clean = stripVague(g);
+    if (fm.length) fm.forEach(function (x) { if (!covered(x)) out.push({ text: L.imp.fmt(conj(lang, oneFormat(clean, x)), x), from: x }); });
+    else if (ch && !covered(ch.text)) {
+      var isMail = W.mail.indexOf(ch.text.toLowerCase()) >= 0;
+      out.push({ text: isMail ? L.imp.mail(conj(lang, clean)) : L.imp.chan(conj(lang, clean), ch.text), from: ch.text });
+    } else if (!fm.length && !ch && !covered(clean.split(/\s+/).pop().slice(0, 5))) out.push({ text: L.imp.action(conj(lang, clean)), from: clean });
+    all(g, wre(W.vague)).forEach(function (v) {
+      var lw = v.text.toLowerCase();
+      if (W.speed.indexOf(lw) >= 0) { if (!hasTime) out.push({ text: L.imp.speed(conj(lang, clean)), from: v.text }); }
+      else if (/intuitiv|einfach|leicht|freundlich|easy|easily|simple|intuitive|friendly/.test(lw)) out.push({ text: L.imp.ease(clean), from: v.text });
+    });
+  });
+  all(s, wre(W.rules)).forEach(function (r) {
+    var ph = s.slice(r.start).split(/[,.;]/)[0].trim();
+    if (!covered(r.text)) out.push({ text: L.imp.rule(ph), from: r.text });
+  });
+  return out;
+}
+
+function spidr(lang, s, c, p, f) {
+  var L = MSG[lang], X = L.spidr, q = L.q;
+  var role = p.role ? p.role.text : L.ph.role, want = p.want ? p.want.text : s.trim();
+  var pre = X.pre(role, p.wantForm), groups = p.wantForm === "plain" ? steps(lang, want) : [p.wantOut || want], hits = {};
+  var unc = f.filter(function (x) { return x.rule === "unclear"; })[0];
+  var spk = first(s + "\n" + c, wre(W.spike));
+  if (unc || spk) { var w = unc ? unc.spans[0].text : spk.text; hits.S = { signal: q(w) + " → Spike", slices: X.S.sl(w) }; }
+  var verbs = groups.map(function (g) { var ws = stripVague(g).split(/\s+/); return lang === "en" ? ws[0] : ws[ws.length - 1]; });
+  if (groups.length >= 2 || /(\soder\s|\sor\s)/iu.test(want)) hits.P = { signal: q(verbs.join(" … ")) + " → Paths", slices: groups.map(function (g) { return pre + g + X.end; }) };
+  var ch = uniq(all(want, wre(W.channels)).map(function (m) { return m.text; }));
+  if (ch.length) hits.I = { signal: q(ch.join(", ")) + " → Interfaces", slices: ch.length > 1 ? X.I.many(ch[0], ch.slice(1).map(q).join(", ")) : X.I.one(ch[0]) };
+  var allF = uniq(all(s + "\n" + c, wre(W.formats)).map(function (m) { return m.text; }));
+  if (allF.length >= 2) {
+    var base = groups.filter(function (g) { return all(g, wre(W.formats)).length >= 2; })[0] || want;
+    var fm = all(base, wre(W.formats)), sl = [];
+    if (fm.length >= 2) {
+      fm.forEach(function (m) { sl.push(pre + oneFormat(base, m.text) + X.end); });
+      var rest = allF.filter(function (x) { return fm.every(function (m) { return m.text.toLowerCase() !== x.toLowerCase(); }); });
+      if (rest.length) sl.push(X.D.rest(rest.join(", ")));
+    } else sl = allF.map(X.D.only);
+    hits.D = { signal: q(allF.join(", ")) + " → Data", slices: sl };
+  }
+  var rl = first(s + "\n" + c, wre(W.rules));
+  if (rl) hits.R = { signal: q(rl.text) + " → Rules", slices: X.R.sl(rl.text) };
+  return [["S", "Spike"], ["P", "Paths"], ["I", "Interfaces"], ["D", "Data"], ["R", "Rules"]].map(function (t) {
+    var h = hits[t[0]];
+    return { k: t[0], name: t[1], idea: X[t[0]].idea, example: X[t[0]].ex, hit: !!h, signal: h ? h.signal : "", slices: h ? h.slices : [] };
+  });
+}
+
+function rmOk(s) { return /^\s*(als|as)\s+/iu.test(s); }
+function improve(lang, s, p, crit, f, imp) {
+  var L = MSG[lang], changed = false;
+  function annotate(text, base, field) {
+    var ins = [];
+    f.forEach(function (x) {
+      if (x.field !== field || x.p !== "sprache") return;
+      var sp = x.spans[0]; if (!sp || sp.start < base || sp.end > base + text.length) return;
+      ins.push({ at: sp.end - base, tag: L.tags[x.rule] });
+    });
+    ins.sort(function (a, b) { return b.at - a.at; });
+    ins.forEach(function (i) { text = text.slice(0, i.at) + " " + i.tag + text.slice(i.at); changed = true; });
+    return text;
+  }
+  var role = p.role ? p.role.text : L.ph.role;
+  if (!p.role) changed = true;
+  if (f.some(function (x) { return x.rule === "role"; })) { role = L.ph.roleGeneric; changed = true; }
+  var t = s.trim();
+  var want;
+  if (p.want && !p.transformed) { var off = p.wantOut.length - p.want.text.length; want = p.wantOut.slice(0, off) + annotate(p.want.text, p.want.start, "story"); }
+  else if (p.want) want = p.wantOut;
+  else want = p.role ? L.ph.want : annotate(t.replace(/[.!]+$/, ""), s.indexOf(t), "story");
+  if (!p.want || !rmOk(s)) changed = true;
+  var ben;
+  if (!p.benefit || f.some(function (x) { return x.rule === "vempty"; })) { ben = L.ph.benefit; changed = true; }
+  else ben = annotate(p.benefit.text, p.benefit.start, "story");
+  var storyOut = L.story(role, want, ben, p.wantForm, ben === L.ph.benefit ? "" : p.benefitKw);
+  var critOut = crit.map(function (k) {
+    if (!observable(k.text) || !isGwd(k.text)) { changed = true; return L.gwdPh + L.before(k.text); }
+    return annotate(k.text, k.start, "criteria");
+  });
+  if (!crit.length && !imp.length) { critOut = [L.gwdPh]; changed = true; }
+  if (imp.length) changed = true;
+  var plain = storyOut + "\n\n" + L.copyCrit + "\n" + critOut.map(function (x) { return "- " + x; }).join("\n");
+  if (imp.length) plain += "\n\n" + L.copyImplicit + "\n" + imp.map(function (x) { return "- " + x.text + " (" + L.from(x.from) + ")"; }).join("\n");
+  return { changed: changed, story: storyOut, crit: critOut, implicit: imp, plain: plain };
+}
+
+/* ===== UI-Hilfen ===== */
+function segs(text, marks) {
+  var out = [], pos = 0;
+  marks.sort(function (a, b) { return a.start - b.start || (b.act ? 1 : 0) - (a.act ? 1 : 0); });
+  marks.forEach(function (m) {
+    if (m.start < pos || m.end <= m.start) return;
+    if (m.start > pos) out.push({ text: text.slice(pos, m.start), plain: true });
+    out.push({ text: text.slice(m.start, m.end), plain: false, act: !!m.act, hin: !m.act && m.kind === "hinweis", fra: !m.act && m.kind === "frage" });
+    pos = m.end;
+  });
+  out.push({ text: text.slice(pos) + "​", plain: true });
+  return out;
+}
+/* Kriterienfeld: eine Zeile = ein Block mit Nummer, Trennlinie und Zebra-Hintergrund (keine Layoutwirkung, damit der Text deckungsgleich bleibt) */
+function critLines(text, marks) {
+  var out = [], pos = 0, n = 0, rows = text.split("\n");
+  rows.forEach(function (line, i) {
+    var a = pos, b = pos + line.length; pos = b + 1;
+    var lm = marks.filter(function (m) { return m.end > a && m.start < b; }).map(function (m) { return { start: Math.max(m.start, a) - a, end: Math.min(m.end, b) - a, kind: m.kind, act: m.act }; });
+    var s = segs(line, lm);
+    var filled = line.trim().length > 0; if (filled) n++;
+    out.push({ segs: s, num: filled ? String(n) : "", bg: filled && n % 2 === 0 ? "#F5F7FA" : "transparent", rule: i < rows.length - 1 ? "inset 0 -1px 0 #E3E8EC" : "none" });
+  });
+  return out;
+}
+function phSegs(t) {
+  var out = [], re = /\[[^\]]+\]/g, m, pos = 0;
+  while ((m = re.exec(t)) !== null) { if (m.index > pos) out.push({ text: t.slice(pos, m.index), plain: true }); out.push({ text: m[0], ph: true }); pos = m.index + m[0].length; }
+  if (pos < t.length) out.push({ text: t.slice(pos), plain: true });
+  return out;
+}
+var PRESETS = {
+  leer: { story: "", crit: "" },
+  beispiel: { story: "Als User möchte ich Rechnungen schnell als PDF und Excel exportieren und per Mail versenden, damit es einfacher ist.", crit: "Export funktioniert\nEs soll intuitiv sein\nExcel-Export mit Dropdown für das Format, falls nötig auch CSV usw." },
+  gut: { story: "Als Sachbearbeiterin in der Buchhaltung möchte ich offene Rechnungen eines Kunden als PDF herunterladen, damit ich sie dem Kunden bei Rückfragen ohne Umweg weiterleiten kann.", crit: "Gegeben ein Kunde mit 3 offenen Rechnungen, wenn ich „Als PDF herunterladen“ wähle, dann erhalte ich eine PDF-Datei mit genau diesen 3 Rechnungen.\nGegeben ein Kunde ohne offene Rechnungen, wenn ich die Übersicht öffne, dann zeigt die Übersicht „0 offene Rechnungen“.\nGegeben eine Liste mit 200 Rechnungen, wenn ich den Download starte, dann liegt die PDF-Datei nach höchstens 5 Sekunden vor." },
+  beispielEn: { story: "As a user, I want to quickly export invoices as PDF and Excel and send them by email, so that it is easier.", crit: "Export works\nIt should be intuitive\nExcel export with a dropdown for the format, CSV too if needed etc." },
+  gutEn: { story: "As an accounts receivable clerk, I want to download a customer's open invoices as a PDF, so that I can forward them to the customer when they have questions.", crit: "Given a customer with 3 open invoices, when I choose “Download as PDF”, then I receive one PDF file containing exactly these 3 invoices.\nGiven a customer without open invoices, when I open the overview, then the overview shows “0 open invoices”.\nGiven a list of 200 invoices, when I start the download, then the PDF file is available within 5 seconds." },
+  keineStory: { story: "Fehler: PDF-Export bricht ab\nSchritte zum Nachstellen: Rechnung öffnen, „Als PDF herunterladen“ wählen.\nErwartetes Verhalten: Die PDF-Datei wird heruntergeladen.\nTatsächliches Verhalten: Fehlermeldung 500.", crit: "" },
+  ohneKriterien: { story: "Als Sachbearbeiterin in der Buchhaltung möchte ich offene Rechnungen eines Kunden als PDF herunterladen, damit ich sie dem Kunden bei Rückfragen ohne Umweg weiterleiten kann.", crit: "" }
+};
+var CHIP_KEYS = ["vorlage", "I", "N", "V", "E", "S", "T", "iso", "sprache", "gwd"];
+var CHIPS = {
+  de: { vorlage: ["Story-Vorlage", "Story-Vorlage"], I: ["I", "INVEST Independent"], N: ["N", "INVEST Negotiable"], V: ["V", "INVEST Valuable"], E: ["E", "INVEST Estimable"], S: ["S", "INVEST Small"], T: ["T", "INVEST Testable"], iso: ["ISO 29148", "ISO 29148"], sprache: ["Sprache", "Sprachkriterien"], gwd: ["Gegeben/Wenn/Dann", "Gegeben/Wenn/Dann"] },
+  en: { vorlage: ["Story template", "Story template"], I: ["I", "INVEST Independent"], N: ["N", "INVEST Negotiable"], V: ["V", "INVEST Valuable"], E: ["E", "INVEST Estimable"], S: ["S", "INVEST Small"], T: ["T", "INVEST Testable"], iso: ["ISO 29148", "ISO 29148"], sprache: ["Language", "Language criteria"], gwd: ["Given/When/Then", "Given/When/Then"] }
+};
+var URL = {
+  tpl: "https://learn.mountaingoatsoftware.com/blog/why-the-three-part-user-story-template-works-so-well",
+  ccc: "https://ronjeffries.com/xprog/articles/expcardconversationconfirmation",
+  invest: "https://xp123.com/?p=67",
+  smells: "https://arxiv.org/abs/1611.08847",
+  bdd: "https://dannorth.net/introducing-bdd/",
+  spidr: "https://mountaingoatsoftware.com/blog/five-simple-but-powerful-ways-to-split-user-stories"
+};
+var INV_DE = "Bill Wake, „INVEST in Good Stories, and SMART Tasks“, xp123.com, 2003", INV_EN = "Bill Wake, “INVEST in Good Stories, and SMART Tasks”, xp123.com, 2003";
+var PRINCIPLES = {
+  de: [
+    { code: "VORLAGE", name: "Als … möchte ich … damit …", url: URL.tpl,
+      text: "Die Vorlage bündelt drei Fragen in einem Satz: Wer hat das Bedürfnis, was will die Person tun – und wozu? Sie hält das Gespräch beim Problem statt bei der Lösung. Mike Cohn hält den damit-Teil für optional, aber meist hilfreich. Die Werkstatt verlangt ihn, weil sich ohne ihn der Wert nicht beurteilen lässt.",
+      checks: ["Alle drei Teile vorhanden", "Rolle konkret statt „User“, „Nutzer“, „Kunde“", "Nutzen nicht leer, z. B. „damit es funktioniert“", "Freie Sätze wie „Wir wollen, dass …“ werden in die Vorlage übertragen"],
+      human: ["Ist die Rolle eine echte Nutzergruppe mit diesem Problem?"],
+      source: "Team bei Connextra, London, 2001 (Rachel Davies); verbreitet durch Mike Cohn, „User Stories Applied“, 2004" },
+    { code: "3C", name: "Card, Conversation, Confirmation", url: URL.ccc,
+      text: "Eine Story ist kein vollständiges Dokument. Die Karte ist ein Merkzettel für die Anforderung, die Details entstehen im Gespräch, und Beispiele oder Tests bestätigen am Ende, dass sie erfüllt ist. Die Akzeptanzkriterien sind diese Bestätigung – deshalb prüft die Werkstatt sie genauso streng wie die Story.",
+      checks: ["Akzeptanzkriterien vorhanden (Confirmation)", "Kriterien prüfbar formuliert"],
+      human: ["Hat das Gespräch stattgefunden? Kennt das Team die Details hinter der Karte?"],
+      source: "Ron Jeffries, „Essential XP: Card, Conversation, Confirmation“, 2001" },
+    { code: "INVEST · I", name: "Independent – unabhängig", url: URL.invest,
+      text: "Stories sollen sich inhaltlich nicht überschneiden und sich in beliebiger Reihenfolge planen und umsetzen lassen. Hängt Story B an Story A, hängt der ganze Sprint an A. Ganz vermeiden lässt sich das nicht immer – dann hilft es, Abhängigkeiten sichtbar zu machen oder Stories zusammenzulegen.",
+      checks: ["Verweise wie „nach Story 12“, „wie oben“, „abhängig von“ → Frage zur Selbstprüfung"],
+      human: ["Gibt es versteckte technische oder fachliche Abhängigkeiten?"], source: INV_DE },
+    { code: "INVEST · N", name: "Negotiable – verhandelbar", url: URL.invest,
+      text: "Eine Story ist kein Vertrag über Funktionen. Sie hält den Kern fest, die Details erarbeiten Fachseite und Team gemeinsam. Wer Bedienelemente oder Technik vorschreibt, nimmt diese Verhandlung vorweg und verschenkt bessere Lösungen.",
+      checks: ["Bedienelemente im Wunsch (Button, Dropdown, Tabelle, Popup …) → Hinweis"],
+      human: ["Ist eine vorgegebene Lösung eine echte Randbedingung, z. B. eine Vorgabe der Revision?"], source: INV_DE },
+    { code: "INVEST · V", name: "Valuable – wertvoll", url: URL.invest,
+      text: "Jede Story soll für Nutzer oder Kunden einen erkennbaren Wert liefern. Daraus folgt, Stories vertikal durch alle Schichten zu schneiden statt nach Technik – eine Story „Datenbank anlegen“ hat für sich keinen Wert.",
+      checks: ["Nutzen fehlt oder ist leer → Hinweis", "sonst immer: Frage, ob der Nutzen echt ist"],
+      human: ["Würde die Rolle für dieses Ergebnis auf etwas anderes verzichten?"], source: INV_DE },
+    { code: "INVEST · E", name: "Estimable – schätzbar", url: URL.invest,
+      text: "Das Team muss die Story gut genug verstehen, um sie grob zu schätzen – genau genug, um sie einzuplanen. Schätzbarkeit hängt am Verständnis, an der Verhandlung und an der Größe: Große Stories sind schwerer zu schätzen.",
+      checks: ["Offene Punkte wie „noch zu klären“, „TBD“ oder Fragezeichen → Hinweis, SPIDR schlägt einen Spike vor"],
+      human: ["Fehlt dem Team Fach- oder Technikwissen?"], source: INV_DE },
+    { code: "INVEST · S", name: "Small – klein", url: URL.invest,
+      text: "Wake nennt als Richtwert höchstens wenige Personenwochen; manche Teams begrenzen Stories auf wenige Personentage. Darüber ist der Umfang schwer zu überblicken. Kleine Stories lassen sich genauer schätzen und liefern früher Rückmeldung.",
+      checks: ["Mehrere „und/oder“ im Wunsch", "Mehrere Formate, Kanäle oder Rollen", "Mehr als 8 Kriterien", "→ Hinweis und Schnittvorschläge mit SPIDR"],
+      human: ["Passt die Story mit Luft in einen Sprint?"], source: INV_DE },
+    { code: "INVEST · T", name: "Testable – testbar", url: URL.invest,
+      text: "Wer eine Story schreibt, sollte sie gut genug verstehen, um einen Test dafür zu schreiben. Prüfbar ist ein Kriterium, wenn es ein beobachtbares oder messbares Ergebnis nennt. „Funktioniert“ oder „ist intuitiv“ sind es nicht.",
+      checks: ["Keine Kriterien → Hinweis", "Kriterien ohne beobachtbares Ergebnis → Hinweis", "Implizite Kriterien aus der Story werden in der verbesserten Fassung vorgeschlagen"],
+      human: ["Würde der Test wirklich zeigen, dass der Nutzen eintritt?"], source: INV_DE },
+    { code: "ISO 29148", name: "Merkmale einer guten Einzelanforderung", url: "",
+      text: "Die Norm nennt neun Merkmale: notwendig, angemessen, eindeutig, vollständig, singulär, machbar, verifizierbar, korrekt und konform. Für die Menge aller Anforderungen kommen weitere hinzu, etwa Vollständigkeit und Widerspruchsfreiheit. Nur ein Teil lässt sich am Text erkennen.",
+      checks: ["singulär: eine Aussage pro Kriterium", "angemessen: keine Implementierungsdetails", "eindeutig: über die Sprachkriterien", "verifizierbar: über Testable", "konform: über die Story-Vorlage"],
+      human: ["notwendig, vollständig, machbar, korrekt", "Widerspruchsfreiheit zu anderen Stories"],
+      source: "ISO/IEC/IEEE 29148:2018, Abschnitt 5.2.5 (Erstausgabe 2011)" },
+    { code: "SPRACHE", name: "Sprachkriterien – Requirements Smells", url: URL.smells,
+      text: "Die Norm listet Formulierungen, die Anforderungen mehrdeutig oder unprüfbar machen. Femmer und Kollegen haben daraus „Requirements Smells“ abgeleitet und gezeigt, dass viele davon automatisch auffindbar sind – mit Fehlalarmen. Ein markiertes Wort ist ein Anlass zum Nachdenken, kein Urteil.",
+      checks: ["subjektive und vage Wörter („schnell“, „intuitiv“, „richtig“)", "Superlative und Pauschalaussagen", "Vergleiche ohne Bezug", "Schlupflöcher („falls nötig“)", "offene Enden („usw.“)", "Verneinungen", "unklare Pronomen am Satzanfang", "unvollständige Verweise („siehe Konzept“)", "Floskeln ohne Aussage, wie sie oft in KI-Texten stehen („nahtlos“, „ganzheitlich“)"],
+      human: ["Ist ein markiertes Wort in eurem Kontext fest definiert?"],
+      source: "ISO/IEC/IEEE 29148:2018, Abschnitt 5.2.7; Femmer, Méndez Fernández, Wagner, Eder, „Rapid quality assurance with Requirements Smells“, Journal of Systems and Software 123, 2017" },
+    { code: "G/W/D", name: "Gegeben / Wenn / Dann", url: URL.bdd,
+      text: "Jedes Kriterium beschreibt ein Szenario: Gegeben eine Ausgangslage, wenn ein Ereignis eintritt, dann ein beobachtbares Ergebnis. So wird es direkt zum Testfall und ist für Fachseite und Entwicklung gleich lesbar. Die Ausgangslage soll genau den nötigen Kontext nennen, nicht mehr.",
+      checks: ["alle drei Teile vorhanden", "Ergebnis beobachtbar"],
+      human: ["Sind auch Fehlerfälle und Grenzwerte abgedeckt?"],
+      source: "Chris Matts und Dan North, 2004; beschrieben in Dan North, „Introducing BDD“, Better Software, März 2006" },
+    { code: "SPIDR", name: "Stories schneiden", url: URL.spidr,
+      text: "Fünf Techniken, mit denen sich fast jede zu große Story schneiden lässt: Spike (erst Wissen aufbauen), Paths (alternative Wege durch den Ablauf), Interfaces (einfache Oberfläche oder ein Gerät zuerst), Data (Teilmenge der Daten, z. B. ein Format), Rules (Regel vorübergehend zurückstellen). Spikes sind selten die erste Wahl.",
+      checks: ["erscheint, wenn Small verletzt ist", "markiert Techniken mit Signal im Text und schlägt Schnitte aus der eigenen Story vor"],
+      human: ["Hat jede Teil-Story für sich einen Wert?"],
+      source: "Mike Cohn, „SPIDR: Five Simple but Powerful Ways to Split User Stories“, Mountain Goat Software" }
+  ],
+  en: [
+    { code: "TEMPLATE", name: "As a … I want … so that …", url: URL.tpl,
+      text: "The template bundles three questions into one sentence: who has the need, what do they want to do – and why? It keeps the conversation on the problem rather than the solution. Mike Cohn considers the so-that part optional but usually helpful. The workshop requires it because without it the value cannot be judged.",
+      checks: ["All three parts present", "Specific role instead of “user” or “customer”", "Benefit not empty, e.g. “so that it works”", "Free sentences like “We want …” are moved into the template"],
+      human: ["Is the role a real user group with this problem?"],
+      source: "Team at Connextra, London, 2001 (Rachel Davies); popularised by Mike Cohn, “User Stories Applied”, 2004" },
+    { code: "3C", name: "Card, Conversation, Confirmation", url: URL.ccc,
+      text: "A story is not a complete document. The card is a reminder of the requirement, the details emerge in conversation, and examples or tests finally confirm it is met. Acceptance criteria are that confirmation – which is why the workshop checks them as strictly as the story.",
+      checks: ["Acceptance criteria present (confirmation)", "Criteria phrased so they can be tested"],
+      human: ["Has the conversation happened? Does the team know the details behind the card?"],
+      source: "Ron Jeffries, “Essential XP: Card, Conversation, Confirmation”, 2001" },
+    { code: "INVEST · I", name: "Independent", url: URL.invest,
+      text: "Stories should not overlap in concept and should be schedulable and buildable in any order. If story B depends on story A, the whole sprint depends on A. This cannot always be avoided – then make the dependency visible or merge the stories.",
+      checks: ["References like “after story 12”, “as above”, “depends on” → question for self-review"],
+      human: ["Are there hidden technical or business dependencies?"], source: INV_EN },
+    { code: "INVEST · N", name: "Negotiable", url: URL.invest,
+      text: "A story is not a contract for features. It captures the essence; business and team work out the details together. Prescribing UI elements or technology pre-empts that negotiation and gives away better solutions.",
+      checks: ["UI elements in the want (button, dropdown, table, popup …) → finding"],
+      human: ["Is a prescribed solution a real constraint, e.g. an audit requirement?"], source: INV_EN },
+    { code: "INVEST · V", name: "Valuable", url: URL.invest,
+      text: "Every story should deliver recognisable value to users or customers. This means slicing stories vertically through all layers rather than by technology – a story “create database” has no value on its own.",
+      checks: ["Benefit missing or empty → finding", "otherwise always: question whether the benefit is real"],
+      human: ["Would the role give up something else for this outcome?"], source: INV_EN },
+    { code: "INVEST · E", name: "Estimable", url: URL.invest,
+      text: "The team must understand the story well enough to estimate it roughly – precisely enough to schedule it. Estimability depends on understanding, negotiation and size: big stories are harder to estimate.",
+      checks: ["Open points like “TBD”, “unclear” or question marks → finding; SPIDR suggests a spike"],
+      human: ["Does the team lack business or technical knowledge?"], source: INV_EN },
+    { code: "INVEST · S", name: "Small", url: URL.invest,
+      text: "Wake suggests at most a few person-weeks of work; some teams limit stories to a few person-days. Beyond that the scope is hard to grasp. Small stories can be estimated more accurately and deliver feedback sooner.",
+      checks: ["Several “and/or” in the want", "Several formats, channels or roles", "More than 8 criteria", "→ finding and split suggestions with SPIDR"],
+      human: ["Does the story fit into a sprint with room to spare?"], source: INV_EN },
+    { code: "INVEST · T", name: "Testable", url: URL.invest,
+      text: "Whoever writes a story should understand it well enough to write a test for it. A criterion is testable if it names an observable or measurable result. “Works” or “is intuitive” are not.",
+      checks: ["No criteria → finding", "Criteria without an observable result → finding", "Criteria implied by the story are suggested in the improved version"],
+      human: ["Would the test really show that the benefit occurs?"], source: INV_EN },
+    { code: "ISO 29148", name: "Characteristics of a good individual requirement", url: "",
+      text: "The standard names nine characteristics: necessary, appropriate, unambiguous, complete, singular, feasible, verifiable, correct and conforming. Further characteristics apply to the set of all requirements, such as completeness and consistency. Only some of them can be detected from the text.",
+      checks: ["singular: one statement per criterion", "appropriate: no implementation detail", "unambiguous: via the language criteria", "verifiable: via Testable", "conforming: via the story template"],
+      human: ["necessary, complete, feasible, correct", "consistency with other stories"],
+      source: "ISO/IEC/IEEE 29148:2018, section 5.2.5 (first edition 2011)" },
+    { code: "LANGUAGE", name: "Language criteria – requirements smells", url: URL.smells,
+      text: "The standard lists phrasings that make requirements ambiguous or untestable. Femmer and colleagues derived “requirements smells” from it and showed that many can be found automatically – with false alarms. A highlighted word is a prompt to think, not a verdict.",
+      checks: ["subjective and vague words (“fast”, “intuitive”, “correctly”)", "superlatives and sweeping claims", "comparisons without reference", "loopholes (“if needed”)", "open-ended lists (“etc.”)", "negations", "unclear pronouns at sentence start", "incomplete references (“see spec”)", "buzzwords without content, common in AI-written text (“seamless”, “leverage”)"],
+      human: ["Is a highlighted word firmly defined in your context?"],
+      source: "ISO/IEC/IEEE 29148:2018, section 5.2.7; Femmer, Méndez Fernández, Wagner, Eder, “Rapid quality assurance with Requirements Smells”, Journal of Systems and Software 123, 2017" },
+    { code: "G/W/T", name: "Given / When / Then", url: URL.bdd,
+      text: "Each criterion describes a scenario: given a starting point, when an event occurs, then an observable result. This turns it directly into a test case that business and development read the same way. The given part should state exactly the context needed, no more.",
+      checks: ["all three parts present", "result observable"],
+      human: ["Are error cases and boundary values covered too?"],
+      source: "Chris Matts and Dan North, 2004; described in Dan North, “Introducing BDD”, Better Software, March 2006" },
+    { code: "SPIDR", name: "Splitting stories", url: URL.spidr,
+      text: "Five techniques that can split almost any story that is too big: Spike (build knowledge first), Paths (alternative routes through the workflow), Interfaces (simple UI or one device first), Data (a subset of the data, e.g. one format), Rules (set a rule aside for now). Spikes are rarely the first choice.",
+      checks: ["appears when Small is violated", "highlights techniques with signals in the text and suggests splits from your own story"],
+      human: ["Does each part deliver value on its own?"],
+      source: "Mike Cohn, “SPIDR: Five Simple but Powerful Ways to Split User Stories”, Mountain Goat Software" }
+  ]
+};
+var UI = {
+  de: { lang: "de", otherLang: "en", pathAria: "Pfad", langAria: "Sprache der Oberfläche", h1: "LintMyStory",
+    intro: "Füge eine Story mit Akzeptanzkriterien ein. Du siehst sofort, welche anerkannten Prinzipien sie verletzt – mit Herkunft, Begründung und Vorschlag.",
+    privStrong: "Läuft nur in deinem Browser.", privRest: "Kein Text verlässt dein Gerät – keine Anmeldung, kein Server, keine KI.",
+    input: "Eingabe", storyLabel: "User Story", storyHint: "Als … möchte ich … damit …", storyPh: "Als Sachbearbeiterin in der Buchhaltung möchte ich …, damit …",
+    critLabel: "Akzeptanzkriterien", critHint: "eines pro Zeile", critPh: "Gegeben …, wenn …, dann …",
+    loadEx: "Beispiel laden", loadOther: "English example", clear: "Leeren",
+    note: "Deutsch und Englisch werden erkannt. Geprüft wird erst, wenn du auf „Prüfen“ tippst – direkt auf deinem Gerät. Gemerkt wird die Eingabe höchstens im Speicher dieses Browsers.",
+    pasteHint: "Tipp: Story und Kriterien als einen Block einfügen, z. B. aus Jira. Steht eine Zeile wie „Akzeptanzkriterien:“ oder „AC“ dazwischen, teilt die Werkstatt den Text auf.",
+    undo: "Rückgängig", splitDone: function (n) { return n + (n === 1 ? " Akzeptanzkriterium" : " Akzeptanzkriterien") + " aus dem eingefügten Text übernommen."; },
+    forceStory: "Trotzdem als Story prüfen",
+    nonStoryH: function (t) { return t === "bug" ? "Keine User Story – eher eine Fehlermeldung" : "Keine User Story – eher eine technische Aufgabe"; },
+    nonStoryLead: "Die Story-Prinzipien passen hier nicht. Deshalb ist jedes Prinzip „nicht prüfbar“.",
+    nonStorySignal: function (s) { return "Erkannt an: „" + s + "“"; },
+    nonStoryText: function (t) { return t === "bug" ? "Eine Fehlermeldung beschreibt, was nicht wie erwartet funktioniert. Gut nachvollziehbar wird sie mit:" : "Technische Aufgaben haben selten einen eigenen Nutzen für Anwender. Prüfe:"; },
+    nonStoryList: function (t) { return t === "bug" ? ["Schritten zum Nachstellen", "erwartetem Verhalten", "tatsächlichem Verhalten", "Umgebung: Version, Browser, Gerät", "Häufigkeit und Auswirkung"] : ["Kann die Aufgabe Teil einer Story werden, die einen Nutzen liefert (vertikal schneiden)?", "Welcher Nutzen wird durch sie möglich? Dann lässt sie sich als Story formulieren.", "Bleibt sie technisch, gehört sie als Aufgabe unter eine Story."]; },
+    h1Tip: "LintMyStory – die zweite Meinung zu deiner User Story. Regelbasiert, nachvollziehbar und privat – auch für Stories, die eine KI geschrieben hat. Läuft nur in deinem Browser. Kein Text verlässt dein Gerät – keine Anmeldung, kein Server, keine KI. Füge eine Story mit Akzeptanzkriterien ein. Du siehst sofort, welche anerkannten Prinzipien sie verletzt – mit Herkunft, Begründung und Vorschlag.",
+    tagline: "LintMyStory – die zweite Meinung zu deiner User Story. Regelbasiert, nachvollziehbar und privat – auch für Stories, die eine KI geschrieben hat.",
+    tipStory: "Vorlage: Als … möchte ich … damit … – Tipp: Story und Kriterien als einen Block einfügen, z. B. aus Jira. Steht eine Zeile wie „Akzeptanzkriterien:“ oder „AC“ dazwischen, teilt die Werkstatt den Text auf.",
+    tipCrit: "Ein Kriterium pro Zeile, am besten als „Gegeben …, wenn …, dann …“ mit beobachtbarem Ergebnis.",
+    tipCheck: "Geprüft wird erst auf Knopfdruck, auch mit Strg/⌘ + Enter – direkt auf deinem Gerät. Deutsch und Englisch werden erkannt. Gemerkt wird die Eingabe höchstens im Speicher dieses Browsers.",
+    legendAria: "Legende: Haken = erfüllt, Quadrat mit Ausrufezeichen = Hinweis, Kreis mit Punkt = Frage zur Selbstprüfung, gestrichelter Kreis = nicht prüfbar. Ein Prinzip antippen filtert die Hinweise.",
+    tapFilters2: "Prinzip antippen filtert die Hinweise.",
+    check: "Prüfen", checkHint: "oder Strg/⌘ + Enter", recheck: "Erneut prüfen", stale: "Die Eingabe wurde seit der letzten Prüfung geändert. Das Ergebnis zeigt noch den alten Stand.",
+    readyH: "Bereit zur Prüfung.", readyP: "Tippe auf „Prüfen“ unter den Akzeptanzkriterien, wenn deine Story fertig ist.",
+    noInput: "Noch keine Eingabe", notChecked: "Noch nicht geprüft",
+    inputSum: function (s, n) { return "„" + s + "“ · " + n + (n === 1 ? " Kriterium" : " Kriterien"); },
+    result: "Ergebnis", emptyH: "Noch nichts zu prüfen.", emptyP: "Schreib eine Story mit Akzeptanzkriterien und tippe auf „Prüfen“. Jeder Hinweis nennt das Prinzip, seine Quelle und einen Vorschlag.",
+    checkedAgainst: "Geprüft wird gegen", emptyStatus: "Ohne geprüfte Story ist jedes Prinzip „nicht prüfbar“.", chipsAria: "Prinzipien – antippen filtert die Hinweise",
+    stOk: "erfüllt", stHin: "Hinweis", stFra: "Frage zur Selbstprüfung", stNa: "nicht prüfbar", tapFilters: "· Antippen filtert",
+    filteredBy: "Gefiltert nach", showAll: "alle zeigen", lblWhere: "FUNDSTELLE", lblWhy: "WARUM", lblSug: "VORSCHLAG",
+    spidrH: "Schneiden mit SPIDR", spidrP: "Die Story ist zu groß. Fünf Wege, sie in kleinere, einzeln lieferbare Stories zu schneiden. Markiert sind die Wege, für die dein Text Signale enthält.",
+    signal: "Signal im Text", example: "Beispiel:", sliceH: "Schnittvorschlag aus deiner Story",
+    impH: "Verbesserte Fassung", impNote: "Nur Umformulierungen, die das Werkzeug sicher vornehmen kann – inklusive der Kriterien, die implizit in der Story stecken. Eckige Klammern füllst du selbst.",
+    before: "VORHER", after: "NACHHER", derivedH: "AUS DER STORY ABGELEITET", derivedP: "Diese Kriterien stehen implizit in der Story, aber noch in keinem Kriterium. Prüfe, ob sie gemeint sind, und fülle die Klammern.",
+    noImp: "Keine sichere Umformulierung nötig. Die offenen Fragen oben kann nur dein Team beantworten.",
+    findingsH: "Hinweise und Fragen", expandAll: "Alle aufklappen", collapseAll: "Alle einklappen", toImproved: "Zur verbesserten Fassung",
+    showDetails: function (t) { return "Details zu „" + t + "“ zeigen"; }, hideDetails: function (t) { return "Details zu „" + t + "“ ausblenden"; },
+    spidrSum: function (l) { return l.length ? "Signale für " + l.join(", ") + ". Aufklappen für Schnittvorschläge aus deiner Story." : "Aufklappen für die fünf Techniken."; },
+    prinH: "Die Prinzipien", source: "Quelle:", prinChecks: "PRÜFT DIE WERKSTATT", prinHuman: "BEURTEILST DU SELBST", prinLink: "Zur Quelle",
+    prinIntro: "Die Werkstatt prüft nur, was sich am Text erkennen lässt. Ob eine Story fachlich richtig, nötig und machbar ist, bleibt eine Frage für das Gespräch im Team. Zu jedem Prinzip steht hier, was automatisch geprüft wird und was nur ihr beurteilen könnt.", foot1: "Regelbasiert. Ohne KI, ohne Server, ohne Anmeldung.", foot2: "Ein Werkzeug von Johannes Vollmer",
+    copy: "Verbesserte Fassung kopieren", copied: "Kopiert",
+    inStory: "in der Story", inCrit: "in den Kriterien", more: function (n) { return " (+" + n + " weitere)"; }, wholeStory: "ganze Story", critField: "Akzeptanzkriterien",
+    cardAria: function (k, t) { return (k ? "Hinweis" : "Frage") + ": " + t + ". Stelle im Text zeigen."; },
+    chipAria: function (n, s, on) { return n + ": " + s + (on ? " – Filter aktiv" : " – antippen filtert"); },
+    counter: function (n, c) { return n + (n === 1 ? " Kriterium" : " Kriterien") + " · " + c + " Zeichen"; },
+    summary: function (h, f) { return (h === 0 ? "Keine Hinweise" : h === 1 ? "1 Hinweis" : h + " Hinweise") + ", " + (f === 0 ? "keine Fragen" : f === 1 ? "1 Frage" : f + " Fragen") + " zur Selbstprüfung"; },
+    leadNone: "Keine Regel ist eindeutig verletzt.", leadQ: "Keine Regel ist eindeutig verletzt. Die Fragen kann nur dein Team beantworten.",
+    leadBig: "Zuerst schneiden: Die Story ist zu groß. Danach lohnt sich die Feinarbeit an der Sprache.",
+    leadTpl: "Zuerst die Vorlage vervollständigen. Viele weitere Prüfungen brauchen Rolle, Wunsch und Nutzen.",
+    leadT: "Zuerst prüfbare Kriterien ergänzen. Ohne sie ist offen, wann die Story fertig ist.", leadTop: function (t) { return "Wichtigster Punkt: " + t + "."; },
+    noCardsF: "Für dieses Prinzip gibt es keine Hinweise und keine Fragen.", noCards: "Keine Hinweise.",
+    detected: function (l) { return "Erkannte Sprache der Story: " + (l === "en" ? "Englisch" : "Deutsch"); } },
+  en: { lang: "en", otherLang: "de", pathAria: "Path", langAria: "Interface language", h1: "LintMyStory",
+    intro: "Paste a story with acceptance criteria. You see right away which established principles it breaks – with origin, reasoning and a suggestion.",
+    privStrong: "Runs only in your browser.", privRest: "No text leaves your device – no sign-in, no server, no AI.",
+    input: "Input", storyLabel: "User story", storyHint: "As a … I want … so that …", storyPh: "As an accounts receivable clerk, I want to …, so that …",
+    critLabel: "Acceptance criteria", critHint: "one per line", critPh: "Given …, when …, then …",
+    loadEx: "Load example", loadOther: "Deutsches Beispiel", clear: "Clear",
+    note: "German and English are detected. Checks run only when you tap “Check” – right on your device. Your input is kept at most in this browser's storage.",
+    pasteHint: "Tip: paste story and criteria as one block, e.g. from Jira. If a line like “Acceptance criteria:” or “AC” separates them, the workshop splits the text.",
+    undo: "Undo", splitDone: function (n) { return n + (n === 1 ? " acceptance criterion" : " acceptance criteria") + " taken from the pasted text."; },
+    forceStory: "Check as a story anyway",
+    nonStoryH: function (t) { return t === "bug" ? "Not a user story – more like a bug report" : "Not a user story – more like a technical task"; },
+    nonStoryLead: "The story principles do not apply here, so every principle is “not checkable”.",
+    nonStorySignal: function (s) { return "Detected from: “" + s + "”"; },
+    nonStoryText: function (t) { return t === "bug" ? "A bug report describes what does not work as expected. It becomes easy to follow with:" : "Technical tasks rarely have value of their own for users. Check:"; },
+    nonStoryList: function (t) { return t === "bug" ? ["steps to reproduce", "expected behaviour", "actual behaviour", "environment: version, browser, device", "frequency and impact"] : ["Can the task become part of a story that delivers value (slice vertically)?", "Which benefit does it enable? Then it can be phrased as a story.", "If it stays technical, it belongs under a story as a task."]; },
+    h1Tip: "LintMyStory – a second opinion on your user story. Rule-based, traceable and private – including stories written by an AI. Runs only in your browser. No text leaves your device – no sign-in, no server, no AI. Paste a story with acceptance criteria. You see right away which established principles it breaks – with origin, reasoning and a suggestion.",
+    tagline: "LintMyStory – a second opinion on your user story. Rule-based, traceable and private – including stories written by an AI.",
+    tipStory: "Template: As a … I want … so that … – Tip: paste story and criteria as one block, e.g. from Jira. If a line like “Acceptance criteria:” or “AC” separates them, the workshop splits the text.",
+    tipCrit: "One criterion per line, ideally as “Given …, when …, then …” with an observable result.",
+    tipCheck: "Checks run only when you press the button, or Ctrl/⌘ + Enter – right on your device. German and English are detected. Your input is kept at most in this browser's storage.",
+    legendAria: "Legend: tick = met, square with exclamation mark = finding, circle with dot = question for self-review, dashed circle = not checkable. Tap a principle to filter the findings.",
+    tapFilters2: "Tap a principle to filter the findings.",
+    check: "Check", checkHint: "or Ctrl/⌘ + Enter", recheck: "Check again", stale: "The input has changed since the last check. The result still shows the previous state.",
+    readyH: "Ready to check.", readyP: "Tap “Check” below the acceptance criteria once your story is ready.",
+    noInput: "No input yet", notChecked: "Not checked yet",
+    inputSum: function (s, n) { return "“" + s + "” · " + n + (n === 1 ? " criterion" : " criteria"); },
+    result: "Result", emptyH: "Nothing to check yet.", emptyP: "Write a story with acceptance criteria and tap “Check”. Every finding names the principle, its source and a suggestion.",
+    checkedAgainst: "Checked against", emptyStatus: "Without a checked story every principle is “not checkable”.", chipsAria: "Principles – tap to filter the findings",
+    stOk: "met", stHin: "Finding", stFra: "Question for self-review", stNa: "not checkable", tapFilters: "· Tap to filter",
+    filteredBy: "Filtered by", showAll: "show all", lblWhere: "LOCATION", lblWhy: "WHY", lblSug: "SUGGESTION",
+    spidrH: "Splitting with SPIDR", spidrP: "The story is too big. Five ways to split it into smaller stories you can ship one by one. Highlighted are the ways your text gives signals for.",
+    signal: "Signal in text", example: "Example:", sliceH: "Split suggestion from your story",
+    impH: "Improved version", impNote: "Only rewrites the tool can make safely – including the criteria implied by the story. Fill in the square brackets yourself.",
+    before: "BEFORE", after: "AFTER", derivedH: "DERIVED FROM THE STORY", derivedP: "These criteria are implied by the story but not yet covered by any criterion. Check whether they are meant and fill in the brackets.",
+    noImp: "No safe rewrite needed. Only your team can answer the open questions above.",
+    findingsH: "Findings and questions", expandAll: "Expand all", collapseAll: "Collapse all", toImproved: "Go to improved version",
+    showDetails: function (t) { return "Show details for “" + t + "”"; }, hideDetails: function (t) { return "Hide details for “" + t + "”"; },
+    spidrSum: function (l) { return l.length ? "Signals for " + l.join(", ") + ". Expand for split suggestions from your story." : "Expand for the five techniques."; },
+    prinH: "The principles", source: "Source:", prinChecks: "WHAT THE WORKSHOP CHECKS", prinHuman: "FOR YOU TO JUDGE", prinLink: "Go to source",
+    prinIntro: "The workshop only checks what can be detected from the text. Whether a story is correct, necessary and feasible remains a question for the team’s conversation. For each principle you see what is checked automatically and what only you can judge.", foot1: "Rule-based. No AI, no server, no sign-in.", foot2: "A tool by Johannes Vollmer",
+    copy: "Copy improved version", copied: "Copied",
+    inStory: "in the story", inCrit: "in the criteria", more: function (n) { return " (+" + n + " more)"; }, wholeStory: "whole story", critField: "acceptance criteria",
+    cardAria: function (k, t) { return (k ? "Finding" : "Question") + ": " + t + ". Show location in text."; },
+    chipAria: function (n, s, on) { return n + ": " + s + (on ? " – filter active" : " – tap to filter"); },
+    counter: function (n, c) { return n + (n === 1 ? " criterion" : " criteria") + " · " + c + " characters"; },
+    summary: function (h, f) { return (h === 0 ? "No findings" : h === 1 ? "1 finding" : h + " findings") + ", " + (f === 0 ? "no questions" : f === 1 ? "1 question" : f + " questions") + " for self-review"; },
+    leadNone: "No rule is clearly broken.", leadQ: "No rule is clearly broken. Only your team can answer the questions.",
+    leadBig: "Split first: the story is too big. Fine-tuning the language pays off afterwards.",
+    leadTpl: "Complete the template first. Many other checks need role, want and benefit.",
+    leadT: "Add testable criteria first. Without them it is unclear when the story is done.", leadTop: function (t) { return "Most important point: " + t + "."; },
+    noCardsF: "There are no findings or questions for this principle.", noCards: "No findings.",
+    detected: function (l) { return "Detected story language: " + (l === "en" ? "English" : "German"); } }
+};
+var STORE = "story-werkstatt:v1";
+
+class Component extends DCLogic {
+  componentDidMount() {
+    if (this.props.merken) {
+      try { var v = JSON.parse(window.localStorage.getItem(STORE) || "null"); if (v && typeof v.story === "string") this.setState({ story: v.story, crit: v.crit || "" }); } catch (e) {}
+    }
+  }
+  save(story, crit) { try { window.localStorage.setItem(STORE, JSON.stringify({ story: story, crit: crit })); } catch (e) {} }
+  renderVals() {
+    var self = this, st = this.state || {};
+    var pr = PRESETS[this.props.preset ?? "beispiel"] || PRESETS.beispiel;
+    var story = st.story != null ? st.story : pr.story;
+    var crit = st.crit != null ? st.crit : pr.crit;
+    var openProp = this.props.principlesOpen === true || this.props.principlesOpen === "true";
+    var principlesOpen = st.principlesOpen != null ? st.principlesOpen : openProp;
+    var filter = st.filter || null, active = st.active || null;
+    var cStory = st.checkedStory != null ? st.checkedStory : pr.story;
+    var cCrit = st.checkedCrit != null ? st.checkedCrit : pr.crit;
+    if (!story.trim()) { cStory = ""; cCrit = ""; }
+    var r = analyze(cStory, cCrit, { force: st.forceFor != null && st.forceFor === cStory }), f = r.findings;
+    var storyStale = story !== cStory, critStale = crit !== cCrit;
+    var uiLang = st.uiLang || (r.hasStory ? r.lang : (this.props.uiLang || "de")), U = UI[uiLang], CH = CHIPS[uiLang];
+
+    var marks = { story: [], criteria: [] };
+    f.forEach(function (x) { if (x.field === "story" ? storyStale : critStale) return; x.spans.forEach(function (sp) { if (sp) marks[x.field].push({ start: sp.start, end: sp.end, kind: x.kind, act: x.id === active }); }); });
+
+    var status = {};
+    CHIP_KEYS.forEach(function (key) {
+      var mine = f.filter(function (x) { return x.p === key; });
+      var na = !r.hasStory || !!r.nonStory || ((key === "iso" || key === "gwd") && !r.hasCrit);
+      status[key] = mine.some(function (x) { return x.kind === "hinweis"; }) ? "hin" : mine.some(function (x) { return x.kind === "frage"; }) ? "fra" : na ? "na" : "ok";
+    });
+    var stWord = { hin: U.stHin, fra: U.stFra, na: U.stNa, ok: U.stOk };
+    var chips = CHIP_KEYS.map(function (key) {
+      var c = { key: key, label: CH[key][0], name: CH[key][1] };
+      var s = status[c.key], on = filter === c.key;
+      return { label: c.label, ok: s === "ok", hin: s === "hin", fra: s === "fra", na: s === "na", pressed: on ? "true" : "false",
+        aria: U.chipAria(c.name, stWord[s], on),
+        border: on ? "#22383C" : "#D0D7E0", bg: on ? "#E8EFF0" : "#FFFFFF",
+        toggle: function () { self.setState({ filter: filter === c.key ? null : c.key }); } };
+    });
+
+    var ho = String(this.props.hinweiseOffen ?? "auto");
+    var defOpen = ho === "true" ? true : ho === "false" ? false : f.length <= 3;
+    var allOpen = st.allOpen != null ? st.allOpen : defOpen, cardOpen = st.cardOpen || {};
+    var spidrOpen = st.spidrOpen != null ? st.spidrOpen : allOpen;
+    var shown = filter ? f.filter(function (x) { return x.p === filter; }) : f;
+    var cards = shown.map(function (x) {
+      var sp = x.spans[0], isH = x.kind === "hinweis", isAct = x.id === active;
+      var key = x.rule + "-" + x.field + "-" + x.title + "-" + (sp ? sp.text : ""), open = cardOpen[key] != null ? cardOpen[key] : allOpen;
+      var more = x.spans.length > 1 ? U.more(x.spans.length - 1) : "";
+      return { title: x.title, code: CODES[uiLang][x.p], principle: SRCS[uiLang][x.p], kindLabel: isH ? U.stHin : U.stFra, isHinweis: isH, isFrage: !isH,
+        excerpt: sp ? MSG[r.lang].q(sp.text) : (x.field === "criteria" ? U.critField : U.wholeStory),
+        where: (x.field === "criteria" ? U.inCrit : U.inStory) + more,
+        decoLine: sp ? "underline" : "none", decoStyle: isH ? "solid" : "dotted", decoColor: isH ? "#C97B4A" : "#4A6B70",
+        why: x.why, suggestion: x.suggestion,
+        borderW: isAct ? "2px" : "1px", borderStyle: isH ? "solid" : "dashed", borderColor: isAct ? "#C97B4A" : (isH ? "#D0D7E0" : "#8A9DA0"), bg: isH ? "#FFFFFF" : "#F5F7FA",
+        aria: U.cardAria(isH, x.title),
+        open: open, closed: !open, openStr: open ? "true" : "false", gap: open ? "10px" : "6px", pad: open ? "18px 20px" : "12px 20px",
+        toggleAria: open ? U.hideDetails(x.title) : U.showDetails(x.title),
+        toggle: function (e) { if (e && e.stopPropagation) e.stopPropagation(); var o = Object.assign({}, cardOpen); o[key] = !open; self.setState({ cardOpen: o }); },
+        jump: function () { var o = Object.assign({}, cardOpen); o[key] = true; self.setState({ cardOpen: o }); self.jump(x); } };
+    });
+
+    var nH = f.filter(function (x) { return x.kind === "hinweis"; }).length, nF = f.length - nH;
+    var summary = r.nonStory ? U.nonStoryH(r.nonStory.type) : U.summary(nH, nF);
+    var top = f[0], lead;
+    if (r.nonStory) lead = U.nonStoryLead;
+    else if (!nH) lead = nF ? U.leadQ : U.leadNone;
+    else if (top.rule === "big") lead = U.leadBig;
+    else if (top.rule === "tpl") lead = U.leadTpl;
+    else if (top.p === "T") lead = U.leadT;
+    else lead = U.leadTop(top.title);
+
+    var inputOpen = st.inputOpen != null ? st.inputOpen : true, resultOpen = st.resultOpen != null ? st.resultOpen : true;
+    var imp = r.improved || { changed: false, story: "", crit: [] };
+    var nCrit = parseCrit(crit).length;
+    return {
+      story: story, crit: crit, storyRef: function (el) { self.storyEl = el; }, critRef: function (el) { self.critEl = el; },
+      onStory: function (e) { var v = e.target.value; self.setState({ story: v, crit: crit, active: null, split: null }); self.save(v, crit); },
+      onCrit: function (e) { var v = e.target.value; self.setState({ crit: v, story: story, active: null, split: null }); self.save(story, v); },
+      onPaste: function (e) {
+        var t = e.clipboardData && e.clipboardData.getData("text"); if (!t) return;
+        var sp = splitBlock(t); if (!sp) return;
+        e.preventDefault();
+        var el = e.target, a = el.selectionStart != null ? el.selectionStart : story.length, b = el.selectionEnd != null ? el.selectionEnd : story.length;
+        var ns = story.slice(0, a) + sp.story + story.slice(b);
+        var nc = crit.trim() ? crit.replace(/\s+$/, "") + "\n" + sp.crit : sp.crit;
+        self.setState({ story: ns, crit: nc, active: null, split: { n: sp.n, prevStory: story, prevCrit: crit, raw: t, a: a, b: b } });
+        self.save(ns, nc);
+      },
+      hasSplit: !!st.split, splitText: st.split ? U.splitDone(st.split.n) : "",
+      undoSplit: function () { var x = st.split; if (!x) return; var ns = x.prevStory.slice(0, x.a) + x.raw + x.prevStory.slice(x.b); self.setState({ story: ns, crit: x.prevCrit, split: null }); self.save(ns, x.prevCrit); },
+      isNonStory: !!r.nonStory, showCards: !r.nonStory,
+      nonStorySignal: r.nonStory ? U.nonStorySignal(r.nonStory.signal) : "",
+      nonStoryText: r.nonStory ? U.nonStoryText(r.nonStory.type) : "",
+      nonStoryList: r.nonStory ? U.nonStoryList(r.nonStory.type).map(function (x) { return { text: x }; }) : [],
+      forceStory: function () { self.setState({ forceFor: cStory }); },
+      check: function () { self.runCheck(story, crit); },
+      onKey: function (e) { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); self.runCheck(story, crit); } },
+      checkDisabled: !story.trim(), checkBg: story.trim() ? "#4A6B70" : "#8A9DA0", checkCursor: story.trim() ? "pointer" : "not-allowed",
+      stale: r.hasStory && (storyStale || critStale), beforeStory: cStory,
+      emptyH: story.trim() ? U.readyH : U.emptyH, emptyP: story.trim() ? U.readyP : U.emptyP,
+      resultRef: function (el) { self.resultEl = el; },
+      inputOpen: inputOpen, inputClosed: !inputOpen, inputOpenStr: inputOpen ? "true" : "false",
+      toggleInput: function () { self.setState({ inputOpen: !inputOpen }); },
+      inputFlex: inputOpen && resultOpen ? "1 1 480px" : "1 1 100%",
+      inputSummary: story.trim() ? U.inputSum(story.trim().length > 90 ? story.trim().slice(0, 90) + " …" : story.trim(), nCrit) : U.noInput,
+      resultOpen: resultOpen, resultClosed: !resultOpen, resultOpenStr: resultOpen ? "true" : "false",
+      toggleResult: function () { self.setState({ resultOpen: !resultOpen }); },
+      resultFlex: inputOpen && resultOpen ? "1.25 1 520px" : "1 1 100%",
+      resultSummary: r.hasStory ? summary : U.notChecked,
+      langLabel: U.detected(r.lang),
+      loadOther: function () { var x = uiLang === "en" ? PRESETS.beispiel : PRESETS.beispielEn; self.setState({ story: x.story, crit: x.crit, checkedStory: x.story, checkedCrit: x.crit, filter: null, active: null, copied: false, inputOpen: true, resultOpen: true }); self.save(x.story, x.crit); },
+      hasImplicit: !!(imp.implicit && imp.implicit.length),
+      implicitCrit: (imp.implicit || []).map(function (x) { return { segs: phSegs(x.text), from: MSG[r.lang].from(x.from) }; }),
+      loadExample: function () { var x = uiLang === "en" ? PRESETS.beispielEn : PRESETS.beispiel; self.setState({ story: x.story, crit: x.crit, checkedStory: x.story, checkedCrit: x.crit, filter: null, active: null, copied: false, inputOpen: true, resultOpen: true }); self.save(x.story, x.crit); },
+      clearAll: function () { self.setState({ story: "", crit: "", checkedStory: "", checkedCrit: "", filter: null, active: null, copied: false }); self.save("", ""); },
+      storySegs: segs(story, marks.story), critLines: critLines(crit, marks.criteria),
+      counter: U.counter(nCrit, story.length), ui: U,
+      tipKey: function (e) { if (e.key === "Escape" && e.currentTarget) e.currentTarget.blur(); },
+      tipClick: function (e) { if (e && e.stopPropagation) e.stopPropagation(); },
+      langOpts: [["auto", "Auto"], ["de", "DE"], ["en", "EN"]].map(function (o) {
+        var on = (st.uiLang || "auto") === o[0];
+        return { label: o[1], pressed: on ? "true" : "false", bg: on ? "#22383C" : "#FFFFFF", color: on ? "#FFFFFF" : "#22383C",
+          pick: function () { self.setState({ uiLang: o[0] === "auto" ? null : o[0] }); } };
+      }),
+      isEmpty: !r.hasStory, hasStory: r.hasStory,
+      summary: summary, lead: lead, chips: chips,
+      filtered: !!filter, filterLabel: filter ? CH[filter][0] : "",
+      clearFilter: function () { self.setState({ filter: null }); },
+      cards: cards, noCards: r.hasStory && !r.nonStory && cards.length === 0,
+      noCardsText: filter ? U.noCardsF : U.noCards,
+      allOpen: allOpen, allClosed: !allOpen, allOpenStr: allOpen ? "true" : "false", toggleAllLabel: allOpen ? U.collapseAll : U.expandAll,
+      toggleAll: function () { self.setState({ allOpen: !allOpen, cardOpen: {}, spidrOpen: null }); },
+      spidrOpen: spidrOpen, spidrClosed: !spidrOpen, spidrOpenStr: spidrOpen ? "true" : "false",
+      toggleSpidr: function () { self.setState({ spidrOpen: !spidrOpen }); },
+      spidrSummary: U.spidrSum((r.spidr || []).filter(function (t) { return t.hit; }).map(function (t) { return t.name; })),
+      showSpidr: !r.nonStory && !!r.spidr && (!filter || filter === "S"),
+      spidr: (r.spidr || []).map(function (t) { return Object.assign({}, t, { letter: t.k, slices: t.slices.map(function (x) { return { text: x }; }),
+        borderW: t.hit ? "2px" : "1px", borderColor: t.hit ? "#4A6B70" : "#D0D7E0", bg: t.hit ? "#FFFFFF" : "#F5F7FA",
+        letterBg: t.hit ? "#22383C" : "#E3E8EC", letterColor: t.hit ? "#FFFFFF" : "#22383C" }); }),
+      hasImproved: imp.changed && !r.nonStory, noImproved: r.hasStory && !r.nonStory && !imp.changed,
+      beforeCrit: r.crit.map(function (k) { return { text: k.text }; }),
+      afterStory: phSegs(imp.story), afterCrit: imp.crit.map(function (x) { return { segs: phSegs(x) }; }),
+      copyLabel: st.copied ? U.copied : U.copy,
+      copy: function () {
+        var done = function () { self.setState({ copied: true }); };
+        try { navigator.clipboard.writeText(imp.plain).then(done, done); } catch (e) { done(); }
+      },
+      principlesOpen: principlesOpen, principlesClosed: !principlesOpen,
+      togglePrinciples: function () { self.setState({ principlesOpen: !principlesOpen }); },
+      principles: PRINCIPLES[uiLang].map(function (p) { return Object.assign({}, p, { hasUrl: !!p.url, checkItems: p.checks.map(function (x) { return { text: x }; }), humanItems: p.human.map(function (x) { return { text: x }; }) }); })
+    };
+  }
+  runCheck(story, crit) {
+    if (!story.trim()) return;
+    this.setState({ checkedStory: story, checkedCrit: crit, active: null, filter: null, copied: false, cardOpen: {}, allOpen: null, spidrOpen: null, resultOpen: true });
+    var el = this.resultEl;
+    setTimeout(function () {
+      try {
+        if (el && el.getBoundingClientRect().top > window.innerHeight * 0.6) {
+          var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          el.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+        }
+      } catch (e) {}
+    }, 0);
+  }
+  jump(x) {
+    var self = this, st = this.state || {};
+    if (st.inputOpen === false) { this.setState({ inputOpen: true, active: x.id }); setTimeout(function () { self.jump(x); }, 0); return; }
+    this.setState({ active: x.id });
+    var el = x.field === "criteria" ? this.critEl : this.storyEl;
+    if (!el) return;
+    var sp = x.spans[0];
+    try {
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+      el.focus({ preventScroll: true });
+      var pr2 = PRESETS[this.props.preset ?? "beispiel"] || PRESETS.beispiel;
+      var cur = x.field === "criteria" ? (st.crit != null ? st.crit : pr2.crit) : (st.story != null ? st.story : pr2.story);
+      var chk = x.field === "criteria" ? (st.checkedCrit != null ? st.checkedCrit : pr2.crit) : (st.checkedStory != null ? st.checkedStory : pr2.story);
+      if (sp && cur === chk) el.setSelectionRange(sp.start, sp.end); else el.setSelectionRange(el.value.length, el.value.length);
+    } catch (e) {}
+  }
+}
+</script>
+</body>
+</html>

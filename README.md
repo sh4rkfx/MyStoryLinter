@@ -1,0 +1,57 @@
+# LintMyStory
+
+**Die zweite Meinung zu deiner User Story. / A second opinion on your user story.**
+
+LintMyStory checks user stories and acceptance criteria against the story template, INVEST, ISO/IEC/IEEE 29148,
+language criteria (requirements smells) and Given/When/Then – also for stories an AI has written.
+
+Three promises the code keeps:
+
+- **Traceable** – every finding names rule, source and a concrete suggestion.
+- **Reliable** – same input, same result. Purely rule-based, no AI, no randomness.
+- **Private** – no text leaves the device. No login, no server call with user text, no analytics.
+
+This repository is a standalone Next.js project. It will later be integrated into johannesvollmer.de.
+
+## Getting started
+
+Requires Node.js ≥ 22.12.
+
+```bash
+npm install
+npm run dev        # http://localhost:3000/lintmystory/
+```
+
+| Script | Purpose |
+|---|---|
+| `npm test` | Unit tests (Vitest) |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript |
+| `npm run build` | Static export to `out/` |
+| `npm run e2e` | Playwright tests against `out/` (run `npm run build` first) |
+
+## Structure
+
+```
+src/lib/lintmystory/      engine – pure TypeScript, no UI, no I/O
+  index.ts                analyze(), public types
+  types.ts                Finding, Span, Result, Principle, Lang …
+  lang.ts                 detectLang()
+  parse.ts                parseStory(), parseCriteria(), splitBlock(), ticketType(), verb3sg()
+  helpers.ts              observable(), isGwd(), steps() …
+  wordlists.ts            all word lists DE + EN
+  messages/de.ts, en.ts   all finding texts
+  sources.ts              source and code per principle
+  __tests__/              unit, golden and differential tests
+docs/reference/           the prototype – binding source for rules, word lists and texts
+```
+
+## Reference and tests
+
+`docs/reference/lintmystory-prototyp-referenz.html` is the binding source for all rules, word lists, texts and example stories.
+The test oracle (`src/lib/lintmystory/__tests__/oracle.ts`) runs the prototype's engine code, so the port can be compared with it
+result by result.
+
+Deviations from the original brief:
+
+- The prototype contains 45 generic roles and 50 want formulas (the brief mentions 40 and 43). The prototype wins.
