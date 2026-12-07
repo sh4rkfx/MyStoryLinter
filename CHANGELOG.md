@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] – 2026-12-07
+
+Stories: [#4 Page /lintmystory](https://github.com/sh4rkfx/MyStoryLinter/issues/4) and [#5 Collapsing, tooltips, language switch, improved version, principles](https://github.com/sh4rkfx/MyStoryLinter/issues/5) – built together, released as one version.
+
+### Added
+- Page `/lintmystory` (client component, static export): two columns on desktop, stacked on mobile; starts empty.
+- Story field with marking overlay (finding solid terracotta, question dotted petrol, active location thicker with background); criteria field with numbered stripes, rule lines and zebra background without layout effect.
+- „Prüfen“ button (disabled for an empty story), Ctrl/⌘ + Enter, no live check, counter; pasting a block splits it with undo.
+- Result: empty/ready state with ten „nicht prüfbar“ chips, summary in words (`aria-live`), lead sentence, chips with distinct shapes that filter, finding cards (collapsed when > 3), jump to location, stale banner with „Erneut prüfen“, non-story block with „Trotzdem als Story prüfen“, SPIDR panel.
+- Collapsible input/result, ⓘ tooltips (hover, focus, tap, Escape, hoverable), language switch Auto · DE · EN, improved version with before/after and copy, „Die Prinzipien“ with 12 cards.
+- All UI texts from the prototype in `src/components/lintmystory/i18n/`; IBM Plex Sans, Sans Condensed and Mono self-hosted via `next/font/local`.
+- `localStorage` behind `REMEMBER_INPUT` (default off, key `lintmystory:v1`).
+
 ## [0.3.0] – 2026-12-07
 
 Story: [#3 SPIDR, implicit criteria, improved version, block split, ticket detection](https://github.com/sh4rkfx/MyStoryLinter/issues/3)

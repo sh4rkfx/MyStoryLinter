@@ -48,8 +48,24 @@ src/lib/lintmystory/      engine – pure TypeScript, no UI, no I/O
   rules/                  one pure function per rule (template, independent, negotiable, valuable, estimable,
                           small, testable, gwd, iso, language)
   __tests__/              unit, golden and differential tests
+  principles.ts           contents of „Die Prinzipien“ (sources marked `TODO: verify` where unchecked)
+src/components/lintmystory/
+  LintMyStory.tsx         the page as client component (state, check, result)
+  Editors.tsx             text fields with marking overlay
+  FindingCard.tsx, SpidrPanel.tsx, Improved.tsx, Principles.tsx, Tooltip.tsx, Icons.tsx
+  view.ts, marks.ts       pure view logic (chips, summary, overlays) – unit tested
+  i18n/de.ts, en.ts       all UI texts
+  config.ts               REMEMBER_INPUT (localStorage, default off)
+src/app/lintmystory/      route /lintmystory
+src/app/fonts/            IBM Plex (woff2, SIL OFL) – self-hosted, no external requests
 docs/reference/           the prototype – binding source for rules, word lists and texts
 ```
+
+## Privacy
+
+The check runs entirely in the browser. The page makes no network request with user text, loads no external scripts or
+fonts and stores nothing unless `REMEMBER_INPUT` in `src/components/lintmystory/config.ts` is set to `true` (then only in
+this browser's `localStorage`, key `lintmystory:v1`).
 
 ## Usage of the engine
 
