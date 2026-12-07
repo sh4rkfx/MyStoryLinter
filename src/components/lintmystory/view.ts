@@ -21,12 +21,21 @@ export function chipStatus(r: Result, key: Principle): ChipStatus {
   return na ? "na" : "ok";
 }
 
+/**
+ * WCAG 2.5.3 (Label in Name): the accessible name must contain the visible label.
+ * The prototype names the „Sprache“ chip „Sprachkriterien“; we prefix the label there.
+ */
+function labelInName(label: string, full: string): string {
+  return full.toLowerCase().includes(label.toLowerCase()) ? full : `${label} – ${full}`;
+}
+
 export function chips(r: Result, lang: Lang): ChipView[] {
   const U = UI[lang];
   const word: Record<ChipStatus, string> = { hin: U.stHin, fra: U.stFra, na: U.stNa, ok: U.stOk };
   return PRINCIPLE_KEYS.map((key) => {
     const status = chipStatus(r, key);
-    return { key, label: CHIPS[lang][key][0], name: CHIPS[lang][key][1], status, statusWord: word[status] };
+    const [label, full] = CHIPS[lang][key];
+    return { key, label, name: labelInName(label, full), status, statusWord: word[status] };
   });
 }
 

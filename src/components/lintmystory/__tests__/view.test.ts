@@ -21,6 +21,13 @@ describe("chips", () => {
   it("labels in the UI language", () => {
     expect(chips(analyze("", ""), "en")[0].label).toBe("Story template");
   });
+  it("WCAG 2.5.3 label in name: every accessible name contains the visible label", () => {
+    for (const lang of ["de", "en"] as const) {
+      for (const c of chips(analyze("", ""), lang)) expect(c.name.toLowerCase()).toContain(c.label.toLowerCase());
+    }
+    expect(chips(analyze("", ""), "de").find((c) => c.key === "sprache")!.name).toBe("Sprache – Sprachkriterien");
+    expect(chips(analyze("", ""), "de").find((c) => c.key === "I")!.name).toBe("INVEST Independent");
+  });
 });
 
 describe("summary and lead", () => {
