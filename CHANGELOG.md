@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.6.1] – 2026-12-07
+
+Story: [#10 Embedding in johannesvollmer.de: CI, asset prefix, noindex, release tags](https://github.com/sh4rkfx/MyStoryLinter/issues/10)
+
+### Added
+- GitHub Actions workflow `ci`: lint, typecheck, unit tests, both static builds and the E2E tests on every push and pull request. The checkout uses plain `git fetch`, because `actions/checkout` cannot fetch SHA-256 repositories.
+- `npm run build:embed`: static export with `ASSET_PREFIX=/lintmystory`, so every asset lives under `/lintmystory/_next/` and the export can be copied into the website.
+- `NOINDEX=1` at build time adds `noindex, nofollow` to the tool page (for the website's test environment).
+- `npm run test:build` (`scripts/__tests__/build.test.mjs`): builds both exports and checks asset paths and the robots tag.
+- Releases are tagged from now on (`v0.6.1`), so the website can pin a version.
+
 ## [0.6.0] – 2026-12-07
 
 Story: [#7 Teaser, preview image, metadata](https://github.com/sh4rkfx/MyStoryLinter/issues/7)

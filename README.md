@@ -28,6 +28,8 @@ npm run dev        # http://localhost:3000/lintmystory/
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript |
 | `npm run build` | Static export to `out/` |
+| `npm run build:embed` | Static export for the website: assets under `/lintmystory/_next/`; `NOINDEX=1` adds `noindex, nofollow` |
+| `npm run test:build` | Builds both exports and checks them (leaves the standalone build in `out/`) |
 | `npm run e2e` | Playwright tests against `out/` (run `npm run build` first) |
 | `npm run og` | Re-render `public/og/lintmystory-{de,en}.png` after changing teaser texts |
 
@@ -69,6 +71,16 @@ e2e/                      Playwright: axe, keyboard, layout, teaser, metadata
 src/app/fonts/            IBM Plex (woff2, SIL OFL) – self-hosted, no external requests
 docs/reference/           the prototype – binding source for rules, word lists and texts
 ```
+
+## Embedding in johannesvollmer.de
+
+The website does not copy the tool's code. Its deploy workflow clones a **tagged release** of this repository, runs
+`npm run build:embed` and copies `out/lintmystory/` (the page) and `out/_next/` (as `/lintmystory/_next/`) plus
+`out/og/` into its own upload. To ship a new version: merge, tag (`git tag v0.x.y && git push origin v0.x.y`), then raise the
+pinned tag in the website repository.
+
+Every push and pull request runs the workflow `ci` (lint, typecheck, unit tests, both builds, E2E). It checks the
+code out with plain `git fetch`, because `actions/checkout` cannot fetch repositories with SHA-256 object IDs.
 
 ## Moving the teaser into the website
 

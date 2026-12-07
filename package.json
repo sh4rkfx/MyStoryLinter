@@ -1,18 +1,20 @@
 {
   "name": "lintmystory",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "description": "LintMyStory – a second opinion on your user story. Rule-based, deterministic, runs entirely in the browser.",
   "license": "UNLICENSED",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:embed": "ASSET_PREFIX=/lintmystory NOINDEX=${NOINDEX:-0} next build",
     "start": "npx http-server out -p 3000 -s",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test --trace off",
+    "test:build": "node --test scripts/__tests__/build.test.mjs",
     "og": "node --experimental-strip-types scripts/og.ts"
   },
   "engines": {
