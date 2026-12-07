@@ -29,6 +29,7 @@ npm run dev        # http://localhost:3000/lintmystory/
 | `npm run typecheck` | TypeScript |
 | `npm run build` | Static export to `out/` |
 | `npm run e2e` | Playwright tests against `out/` (run `npm run build` first) |
+| `npm run og` | Re-render `public/og/lintmystory-{de,en}.png` after changing teaser texts |
 
 ## Structure
 
@@ -56,10 +57,31 @@ src/components/lintmystory/
   view.ts, marks.ts       pure view logic (chips, summary, overlays) – unit tested
   i18n/de.ts, en.ts       all UI texts
   config.ts               REMEMBER_INPUT (localStorage, default off)
-src/app/lintmystory/      route /lintmystory
+src/components/lintmystory-teaser/
+  Teaser.tsx              homepage teaser (DE/EN), server component, no client JS
+  texts.ts                teaser texts and the excerpt of a real check (guarded by a test against analyze())
+src/app/page.tsx          preview of the teaser (DE + EN)
+src/app/lintmystory/      route /lintmystory with metadata (canonical, Open Graph, Twitter card)
+src/app/site.ts           SITE_URL for canonical and Open Graph links
+public/og/                preview images 1200 × 630, DE and EN (generated, checked in)
+scripts/og.ts             renders the preview images with Playwright (`npm run og`)
+e2e/                      Playwright: axe, keyboard, layout, teaser, metadata
 src/app/fonts/            IBM Plex (woff2, SIL OFL) – self-hosted, no external requests
 docs/reference/           the prototype – binding source for rules, word lists and texts
 ```
+
+## Moving the teaser into the website
+
+`src/components/lintmystory-teaser/` imports nothing outside its folder (a test enforces this). Copy the folder and use
+
+```tsx
+<LintMyStoryTeaser lang="de" href="/lintmystory/" />
+```
+
+It uses the font variables `--font-plex-sans`, `--font-plex-condensed` and `--font-plex-mono` if the site defines them.
+„Die Prinzipien ansehen“ links to `#prinzipien`; the tool page opens that section when it is loaded with this hash.
+The preview images are static PNGs (no `next/og`, no server). Copy `public/og/` and the `metadata` in
+`src/app/lintmystory/page.tsx`; check `SITE_URL` and the trailing slash against the website's settings.
 
 ## Privacy
 

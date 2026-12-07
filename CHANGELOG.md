@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.6.0] – 2026-12-07
+
+Story: [#7 Teaser, preview image, metadata](https://github.com/sh4rkfx/MyStoryLinter/issues/7)
+
+### Added
+- Teaser component `LintMyStoryTeaser` (DE/EN): eyebrow, name, core sentence, sentence on the principles, three promises with symbols, „Story prüfen“, „Die Prinzipien ansehen“, excerpt of a real check („4 von 6 Hinweisen“). Self-contained, no client JS; text first and excerpt below on narrow screens.
+- Static preview images `public/og/lintmystory-de.png` and `-en.png` (1200 × 630), rendered by `npm run og` from the teaser texts with the self-hosted fonts.
+- Metadata for `/lintmystory`: title, description with the core sentence, canonical, Open Graph and Twitter card (`summary_large_image`); `SITE_URL` in `src/app/site.ts`.
+- The tool page opens „Die Prinzipien“ when loaded with `#prinzipien`.
+- The homepage of this project shows the teaser in both languages.
+
+### Changed
+- `tsconfig.json`: `allowImportingTsExtensions` (with `noEmit`) so that `scripts/og.ts` can import the teaser texts directly.
+
 ## [0.5.2] – 2026-12-07
 
 Story: [#5](https://github.com/sh4rkfx/MyStoryLinter/issues/5) – closing a test gap.
