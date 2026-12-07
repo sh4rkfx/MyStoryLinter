@@ -2,6 +2,21 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] – 2026-12-07
+
+Story: [#6 Accessibility WCAG 2.2 AA](https://github.com/sh4rkfx/MyStoryLinter/issues/6)
+
+### Added
+- Playwright E2E suite (`e2e/`) against the static export, desktop (Chrome) and mobile (Pixel 7): axe checks for WCAG 2.0/2.1/2.2 A + AA in empty state, after a check with all cards and SPIDR open, with open principles in English with an open tooltip, and in the non-story state.
+- E2E tests for target sizes (≥ 44 px primary controls, ≥ 24 px every button), status shapes, border styles, terracotta never as text colour, `prefers-reduced-motion` and privacy (no request leaves the origin).
+- Keyboard E2E (desktop): enter story, Ctrl + Enter, open a finding, jump to its location; chip filter with Space; tooltip on focus with Escape; visible 2 px petrol focus.
+
+### Fixed
+- WCAG 2.5.3 Label in Name: the „Sprache“ / „Language“ chip was announced as „Sprachkriterien“ / „Language criteria“, which does not contain the visible label. The accessible name is now „Sprache – Sprachkriterien“ / „Language – Language criteria“ (found by axe `label-content-name-mismatch`).
+
+### Changed
+- `overrides` pins `playwright-core` to 1.63.0 so that `@axe-core/playwright` uses the same copy as `@playwright/test` (matches the pre-installed Chromium; no new dependency).
+
 ## [0.4.0] – 2026-12-07
 
 Stories: [#4 Page /lintmystory](https://github.com/sh4rkfx/MyStoryLinter/issues/4) and [#5 Collapsing, tooltips, language switch, improved version, principles](https://github.com/sh4rkfx/MyStoryLinter/issues/5) – built together, released as one version.

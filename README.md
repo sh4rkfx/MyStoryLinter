@@ -80,6 +80,15 @@ result.findings.map((f) => f.title);
 // ["Zu groß", "Keine Akzeptanzkriterien", "Nutzen ist leer", "Rolle zu allgemein", "Vages Wort", "Vergleich ohne Bezug"]
 ```
 
+## Accessibility
+
+Target: WCAG 2.2 AA. `npm run build && npm run e2e` runs axe (all A + AA tags up to 2.2) in four states on desktop and mobile,
+plus tests for target sizes, status shapes, focus visibility, reduced motion, colour use and the keyboard flow.
+Automated checks do not cover everything WCAG asks for; a manual screen-reader pass is still advisable.
+
+One deliberate deviation from the prototype: the „Sprache“ chip's accessible name is „Sprache – Sprachkriterien“
+(WCAG 2.5.3 Label in Name).
+
 ## Reference and tests
 
 `docs/reference/lintmystory-prototyp-referenz.html` is the binding source for all rules, word lists, texts and example stories.
