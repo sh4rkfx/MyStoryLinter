@@ -69,6 +69,17 @@ export function LintMyStory({ defaultLang = "de" }: LintMyStoryProps) {
       }
     } catch { /* storage not available */ }
   }, []);
+  /* A link to #prinzipien (e.g. from the teaser) opens the principles and scrolls to them. */
+  useEffect(() => {
+    const openFromHash = () => {
+      if (window.location.hash !== "#prinzipien") return;
+      setPrinciplesOpen(true);
+      requestAnimationFrame(() => document.getElementById("prinzipien")?.scrollIntoView?.());
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, []);
   const save = (st: string, cr: string) => {
     if (!REMEMBER_INPUT) return;
     try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ story: st, crit: cr })); } catch { /* storage not available */ }

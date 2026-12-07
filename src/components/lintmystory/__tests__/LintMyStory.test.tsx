@@ -263,6 +263,16 @@ describe("page /lintmystory – collapsing, language, improved version, principl
     expect(screen.getByText(/Keine sichere Umformulierung nötig/)).toBeInTheDocument();
   });
 
+  it("link with #prinzipien (from the teaser) opens the principles", () => {
+    window.history.replaceState(null, "", "#prinzipien");
+    try {
+      setup();
+      expect(screen.getByRole("button", { name: "Die Prinzipien" })).toHaveAttribute("aria-expanded", "true");
+    } finally {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+  });
+
   it("principles: collapsed by default, 12 cards with checks, self-assessment, source and link", () => {
     setup();
     const btn = screen.getByRole("button", { name: "Die Prinzipien" });
