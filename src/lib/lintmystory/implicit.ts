@@ -3,7 +3,7 @@ import type { ImplicitCriterion, Lang, ParsedStory, Span } from "./types";
 import { MSG } from "./messages";
 import { W } from "./wordlists";
 import { all, uniq, wre } from "./util";
-import { conj, observable, oneFormat, steps, stripVague } from "./helpers";
+import { conj, isVerbDe, observable, oneFormat, steps, stripVague } from "./helpers";
 
 const EASE = /intuitiv|einfach|leicht|freundlich|easy|easily|simple|intuitive|friendly/;
 
@@ -32,7 +32,10 @@ export function implicit(lang: Lang, s: string, p: ParsedStory, crit: Span[]): I
       const isMail = W.mail.indexOf(ch.text.toLowerCase()) >= 0;
       out.push({ text: isMail ? L.imp.mail(conj(lang, clean)) : L.imp.chan(conj(lang, clean), ch.text), from: ch.text });
     } else if (!fm.length && !ch && !covered((clean.split(/\s+/).pop() || "").slice(0, 5))) {
-      out.push({ text: L.imp.action(conj(lang, clean)), from: clean });
+      // D2 (#14): a German want without a verb („einen roten Button“) cannot follow „wenn ich“ – name it as the goal,
+      // and only when no own criteria exist (those are already rewritten as Given/When/Then templates).
+      if (lang === "de" && !isVerbDe(clean.split(/\s+/).pop())) { if (!crit.length) out.push({ text: L.imp.goal(clean), from: clean }); }
+      else out.push({ text: L.imp.action(conj(lang, clean)), from: clean });
     }
     all(g, wre(W.vague)).forEach((v) => {
       const lw = v.text.toLowerCase();

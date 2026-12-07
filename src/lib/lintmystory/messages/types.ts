@@ -53,6 +53,8 @@ export interface Messages {
     rule: Fn1;
     action: Fn1;
     clause: Fn1;
+    /** D2: German want without a verb – name the goal instead of „wenn ich <noun phrase>“. */
+    goal: Fn1;
     correct: () => string;
   };
   spidr: {

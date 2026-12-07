@@ -63,6 +63,7 @@ export const de: Messages = {
     ease: function (step) { return "Gegeben [Person ohne Einweisung], wenn sie " + step + " will, dann gelingt das in höchstens [n] Schritten ohne Hilfe."; },
     rule: function (ph) { return "Gegeben „" + ph + "“ trifft nicht zu, wenn [Auslöser], dann [beobachtbare Reaktion des Systems]."; },
     action: function (step) { return "Gegeben [Ausgangslage], wenn ich " + step + ", dann [beobachtbares Ergebnis]."; },
+    goal: function (w) { return "Gegeben [Ausgangslage], wenn [Auslöser], dann [beobachtbares Ergebnis] – Ziel: „" + w + "“."; },
     clause: function (c) { return "Gegeben [Ausgangslage], wenn [Auslöser], dann ist nachweisbar, " + c + "."; },
     correct: function () { return "Gegeben [Referenzfall mit bekanntem Ergebnis], wenn [Auslöser], dann entspricht das Ergebnis [Referenzwert] mit einer Abweichung von höchstens [n]."; }
   },

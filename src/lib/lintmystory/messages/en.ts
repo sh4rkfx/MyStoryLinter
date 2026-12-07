@@ -63,6 +63,7 @@ export const en: Messages = {
     ease: function (step) { return "Given [a person without training], when they want to " + step + ", then they succeed in at most [n] steps without help."; },
     rule: function (ph) { return "Given “" + ph + "” does not apply, when [trigger], then [observable system response]."; },
     action: function (step) { return "Given [starting point], when I " + step + ", then [observable result]."; },
+    goal: function (w) { return "Given [starting point], when [trigger], then [observable result] – goal: “" + w + "”."; },
     clause: function (c) { return "Given [starting point], when [trigger], then [observable result] – goal: “" + c + "”."; },
     correct: function () { return "Given [reference case with known result], when [trigger], then the result matches [reference value] with a deviation of at most [n]."; }
   },
