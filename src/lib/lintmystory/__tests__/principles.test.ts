@@ -74,4 +74,8 @@ describe("principles – G/W/D card lists the Prio-3 checks (#31, #32)", () => {
     expect(checks("de", "G/W/D")).toContain("Reihenfolge Gegeben → Wenn → Dann");
     expect(checks("en", "G/W/T")).toContain("order Given → When → Then");
   });
+  it("more than one trigger as a question (#32)", () => {
+    expect(checks("de", "G/W/D")).toContain("mehr als ein „Wenn“ → Frage zur Selbstprüfung");
+    expect(checks("en", "G/W/T")).toContain("more than one “when” → question for self-review");
+  });
 });
