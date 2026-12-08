@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.6.8] – 2026-12-08
+
+Story: [#21 Language: superlatives become a question](https://github.com/sh4rkfx/MyStoryLinter/issues/21)
+
+### Changed
+- Superlatives and sweeping words („beste“, „alle“, „immer“, „every“, „always“) are asked about („Superlativ oder Pauschalaussage?“) instead of reported as a finding.
+- Language questions add no placeholder to the improved version.
+- Documented deviation **D6** (README); the oracle applies it, and two corpus cases cover it.
+
 ## [0.6.7] – 2026-12-08
 
 Story: [#20 Story template: recognise common want and benefit variants](https://github.com/sh4rkfx/MyStoryLinter/issues/20)

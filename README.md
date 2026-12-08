@@ -160,5 +160,10 @@ Deviations from the original brief:
   infixed „zu“ and skips a want formula that follows the benefit keyword without a comma or sentence end in between.
   Basis: template deviations caused most false positives of AQUSA's well-formed rule (Lucassen et al., REJ 2016).
   Applied to the oracle as `D5a`–`D5e` ([#20](https://github.com/sh4rkfx/MyStoryLinter/issues/20)).
+- **D6** – superlatives and sweeping words („beste“, „alle“, „immer“, „every“): the prototype reports a finding.
+  LintMyStory asks a question („Superlativ oder Pauschalaussage?“), because such words are often intended; language
+  questions add no placeholder to the improved version. Basis: Smella confirmed 49 % of superlative findings (Femmer
+  et al. 2017); for quantifiers like „alle“ there is no separate value, so including them is a judgement. Applied to the
+  oracle as `D6a`–`D6f` ([#21](https://github.com/sh4rkfx/MyStoryLinter/issues/21)).
 - The prototype contains 45 generic roles and 50 want formulas (the brief mentions 40 and 43). The prototype wins; D5 adds
   12 want formulas (62 in total).
