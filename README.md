@@ -199,5 +199,7 @@ Deviations from the original brief:
 - **D13** – new rule „Kriterium doppelt“ (QUS „unique“ applied to criteria, principle T): a criterion equal to an earlier
   one, ignoring case, whitespace, list markers and closing punctuation; each repetition is marked once. Not in the
   prototype; added to the oracle as `D13a`–`D13c` ([#29](https://github.com/sh4rkfx/MyStoryLinter/issues/29)).
+- „Die Prinzipien“ / “The principles”: the lists of automatic checks on the cards follow D4, D6–D8 and D10–D13 and
+  therefore differ from the prototype ([#30](https://github.com/sh4rkfx/MyStoryLinter/issues/30)).
 - The prototype contains 45 generic roles and 50 want formulas (the brief mentions 40 and 43). The prototype wins; D5 adds
   12 want formulas (62 in total).
