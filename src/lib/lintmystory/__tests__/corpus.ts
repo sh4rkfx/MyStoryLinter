@@ -84,4 +84,7 @@ export const CORPUS: { story: string; crit: string }[] = [
   // D7 (#22): comparison with a number in its clause or inside a condition
   { story: "Als Sachbearbeiterin möchte ich Dateien mit 5 MB oder weniger hochladen, damit ich Belege schneller ablege.", crit: "Gegeben eine Liste, wenn mehr Nutzer angemeldet sind, dann lädt die Liste schneller." },
   { story: "As a clerk, I want to upload files of 5 MB or less, so that I can file receipts.", crit: "If less space is free, a warning appears.\nGiven 3 invoices, when I filter, then I see more." },
+  // D8 (#23): negation in a condition or precondition
+  { story: "Als Sachbearbeiterin möchte ich Rechnungen erneut senden, falls keine Antwort kommt, damit nichts liegen bleibt.", crit: "Gegeben ich bin nicht angemeldet, wenn ich speichere, dann wird nichts gespeichert und keine Meldung erscheint." },
+  { story: "As a clerk, I want to resend invoices if no answer arrives, so that nothing is left behind.", crit: "Given I am not logged in, when an invoice is never opened, then the form is not stored." },
 ];
