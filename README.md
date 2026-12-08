@@ -175,5 +175,13 @@ Deviations from the original brief:
   nicht angemeldet“ or „wenn kein Netz besteht“; a precondition or trigger may be negative, the expected result should
   not. Basis: in Smella (Femmer et al. 2017) 33 % of negation findings were relevant. Applied to the oracle as `D8`
   ([#23](https://github.com/sh4rkfx/MyStoryLinter/issues/23)).
+- **D9** – German unclear pronoun at the start of a sentence: the prototype reports every „Es“/„Dies“. LintMyStory
+  skips expletive „es“ („Es gibt“, „Es geht um“, „Es handelt sich“, „Es ist/soll … möglich/nötig/notwendig/
+  erforderlich/wichtig“) and reports a finding only when the sentence before holds at least two nouns (capitalised
+  words that do not start it); otherwise it asks („Unklares Pronomen?“). English „It“/„This“ is unchanged. Basis: in
+  Smella (Femmer et al. 2017, mainly German specifications) 26 % of vague-pronoun findings were relevant; ambiguous
+  pronouns do change how readers understand requirements (Frattini et al. 2024), so the rule stays. Applied to the
+  oracle as `D9a`–`D9c` ([#24](https://github.com/sh4rkfx/MyStoryLinter/issues/24)). The example preset
+  „beispiel“ now gives 11 findings and 1 question instead of 12 findings.
 - The prototype contains 45 generic roles and 50 want formulas (the brief mentions 40 and 43). The prototype wins; D5 adds
   12 want formulas (62 in total).

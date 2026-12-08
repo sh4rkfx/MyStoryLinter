@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.6.11] – 2026-12-08
+
+Story: [#24 Language: German pronoun rule only for real ambiguity](https://github.com/sh4rkfx/MyStoryLinter/issues/24)
+
+### Changed
+- German expletive „es“ („Es gibt …“, „Es soll möglich sein …“, „Es ist wichtig …“) is no longer reported as an unclear pronoun.
+- German „Es“/„Dies“ at the start of a sentence is a finding only when the sentence before holds at least two nouns; otherwise it is a question „Unklares Pronomen?“. English is unchanged.
+- The example „beispiel“ now shows 11 findings and 1 question.
+- Documented deviation **D9** (README); the oracle applies it, and two corpus cases cover it.
+
 ## [0.6.10] – 2026-12-08
 
 Story: [#23 Language: no negation finding in a condition or precondition](https://github.com/sh4rkfx/MyStoryLinter/issues/23)
