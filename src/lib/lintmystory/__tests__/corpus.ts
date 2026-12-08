@@ -71,4 +71,11 @@ export const CORPUS: { story: string; crit: string }[] = [
   { story: "As a dispatcher, I want to plan tours and assign drivers or book vehicles, so that deliveries run.", crit: "" },
   { story: "As a driver, I want to see my speed in km/h and the R&D score and the range, so that I can plan.", crit: "" },
   { story: "Als Sachbearbeiterin möchte ich Kunden- und Lieferantendaten und Verträge durchsuchen, damit ich schneller antworte.", crit: "" },
+  // D5 (#20): common want and benefit variants
+  { story: "As a seller, I'd love to export invoices so that I can file them.", crit: "" },
+  { story: "As a seller, I would like to be able to export invoices, so that I can file them.", crit: "" },
+  { story: "Als Verkäuferin soll ich Rechnungen exportieren können, damit ich sie ablegen kann.", crit: "" },
+  { story: "Als Verkäuferin möchte ich gerne Rechnungen exportieren, um sie abzulegen.", crit: "" },
+  { story: "Als Verkäuferin möchte ich um 8 Uhr Rechnungen exportieren.", crit: "" },
+  { story: "So that I can file them, as a seller I want to export invoices.", crit: "" },
 ];

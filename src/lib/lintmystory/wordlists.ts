@@ -1,11 +1,16 @@
-/* Word lists DE + EN. Copied verbatim from the prototype (`W` in docs/reference/lintmystory-prototyp-referenz.html). */
+/* Word lists DE + EN. Copied verbatim from the prototype (`W` in docs/reference/lintmystory-prototyp-referenz.html),
+   except for the entries marked D5 (README, deviations). */
 
 export const W = {
   /* Wunsch-Formeln nach der Rolle. DE: Verb am Ende oder „dass …“. EN: ohne „to“ wird geprüft, ob „to“ folgt. */
   want: [
     "möchte ich gerne", "möchte ich gern", "möchte ich", "will ich", "wünsche ich mir", "wünsche ich", "brauche ich", "benötige ich", "muss ich", "kann ich", "hätte ich gerne", "hätte ich gern", "würde ich gerne", "würde ich gern",
+    "soll ich", "sollte ich", /* D5 (#20) */
     "möchten wir", "wollen wir", "wünschen wir uns", "brauchen wir", "benötigen wir", "müssen wir", "können wir", "hätten wir gerne", "hätten wir gern",
+    "sollen wir", "sollten wir", /* D5 (#20) */
     "i want to be able to", "i want to", "i want", "i would like to", "i would like", "i'd like to", "i'd like", "i need to be able to", "i need to", "i need", "i have to", "i must", "i can", "i should be able to", "i wish to", "i wish", "i expect to", "i'm able to", "i am able to",
+    "i would like to be able to", "i'd like to be able to", "i would love to", "i'd love to", /* D5 (#20) */
+    "we want to be able to", "we need to be able to", "we would like to be able to", "we'd like to be able to", /* D5 (#20) */
     "we want to", "we want", "we need to", "we need", "we would like to", "we'd like to", "we must", "we can"],
   wantNeedsTo: ["i want", "i would like", "i'd like", "i need", "i wish", "we want", "we need"],
   benefit: ["damit", "sodass", "so dass", "auf dass", "weil", "mit dem ziel", "zu dem zweck", "so that", "in order to", "in order that", "because", "which lets me", "which allows me to"],

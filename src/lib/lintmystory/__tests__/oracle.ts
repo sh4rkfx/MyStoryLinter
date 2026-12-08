@@ -72,6 +72,31 @@ export const DEVIATIONS: [string, string, string][] = [
     'big: { t: "Too big"',
     'multi: { t: "Several things in the want?", w: function (n) { return n + "× “and/or” join terms here, not activities. That is often fine – but sometimes more than one story hides behind it."; }, s: "Does each term deliver value on its own? Then split the story by data – see “Splitting with SPIDR”. Otherwise it is fine as it is." }, big: { t: "Too big"',
   ],
+  [
+    "D5a: German want formulas „soll ich“, „sollte ich“",
+    '"würde ich gerne", "würde ich gern",',
+    '"würde ich gerne", "würde ich gern", "soll ich", "sollte ich",',
+  ],
+  [
+    "D5b: German want formulas „sollen wir“, „sollten wir“",
+    '"hätten wir gerne", "hätten wir gern",',
+    '"hätten wir gerne", "hätten wir gern", "sollen wir", "sollten wir",',
+  ],
+  [
+    "D5c: English want formulas „… to be able to“, „I'd love to“",
+    `"i'm able to", "i am able to",`,
+    `"i'm able to", "i am able to", "i would like to be able to", "i'd like to be able to", "i would love to", "i'd love to", "we want to be able to", "we need to be able to", "we would like to be able to", "we'd like to be able to",`,
+  ],
+  [
+    "D5d: „, um sie abzulegen“ – zu inside a separable verb",
+    "var um = /(?<![\\p{L}])um(?![\\p{L}])(?=[^.!?\\n]*\\szu\\s)/iu.exec(s); if (um) c.push({ start: um.index, end: um.index + 2, text: um[0] });",
+    "var um = /(?<![\\p{L}])um(?![\\p{L}])(?=[^.!?\\n]*\\szu\\s)/iu.exec(s) || /,\\s*um(?![\\p{L}])(?=[^.!?\\n]*\\s(?:ab|an|auf|aus|bei|dar|durch|ein|fest|frei|her|heraus|herunter|hin|hinzu|hoch|los|mit|nach|vor|vorbei|weg|weiter|wieder|zurück|zusammen)zu\\p{L}{2,}(?![\\p{L}]))/iu.exec(s); if (um) { var at = um.index + um[0].length - 2; c.push({ start: at, end: at + 2, text: s.slice(at, at + 2) }); }",
+  ],
+  [
+    "D5e: a want formula directly in the benefit clause is not the want",
+    "var wm = first(s, wre(W.want));\n  var bm = firstBenefit(s);",
+    "var bm = firstBenefit(s);\n  var wm = all(s, wre(W.want)).filter(function (m) { return !(bm && m.start >= bm.end && !/[,.;!?\\n]/.test(s.slice(bm.end, m.start))); })[0] || null;",
+  ],
 ];
 
 const original = slice('var LB = "', "/* ===== UI-Hilfen");

@@ -10,9 +10,9 @@ describe("word lists", () => {
     expect(Object.keys(W).sort()).toEqual(Object.keys(oracle.W).sort());
   });
 
-  it("have the expected sizes (prototype: 45 generic roles, 50 want formulas, 57 buzzwords)", () => {
+  it("have the expected sizes (prototype: 45 generic roles, 50 want formulas + 12 from D5, 57 buzzwords)", () => {
     expect(W.generic).toHaveLength(45);
-    expect(W.want).toHaveLength(50);
+    expect(W.want).toHaveLength(62);
     expect(W.buzz).toHaveLength(57);
   });
 
