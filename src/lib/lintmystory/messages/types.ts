@@ -17,6 +17,8 @@ export interface Messages {
   ref: WithArg;
   ui: WithArg;
   unclear: WithArg;
+  /** D4 (#18): several and/or that only join terms – a question instead of „Zu groß“. */
+  multi: { t: string; w: (n: number) => string; s: string };
   big: {
     t: string; w: string; s: (r: string[]) => string;
     conj: (n: number) => string; fmts: (n: number, l: string) => string; chans: (n: number, l: string) => string;

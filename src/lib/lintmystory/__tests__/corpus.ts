@@ -63,4 +63,12 @@ export const CORPUS: { story: string; crit: string }[] = [
   { story: "PROJ-123: Als Disponentin möchte ich Touren planen und Fahrer zuweisen und Fahrzeuge buchen.", crit: "" },
   { story: "#42 Ich will einen roten Button!", crit: "Der Button soll rot sein" },
   { story: "-5 Grad sollen angezeigt werden", crit: "" },
+  // D4 (#18): and/or only counts for „Zu groß“ when it joins activities
+  { story: "Als Händlerin möchte ich Preise in Euro und Dollar und Franken sehen, damit ich international verkaufe.", crit: "" },
+  { story: "Als Redakteur möchte ich Q&A-Einträge und FAQ/Hilfe-Seiten pflegen, damit Kunden Antworten finden.", crit: "" },
+  { story: "Als Admin möchte ich Nutzer anlegen/bearbeiten/löschen, damit das Team aktuell bleibt.", crit: "" },
+  { story: "As a seller, I want to see prices in euro and dollar and franc, so that I can sell abroad.", crit: "" },
+  { story: "As a dispatcher, I want to plan tours and assign drivers or book vehicles, so that deliveries run.", crit: "" },
+  { story: "As a driver, I want to see my speed in km/h and the R&D score and the range, so that I can plan.", crit: "" },
+  { story: "Als Sachbearbeiterin möchte ich Kunden- und Lieferantendaten und Verträge durchsuchen, damit ich schneller antworte.", crit: "" },
 ];

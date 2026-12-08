@@ -19,6 +19,8 @@ export const en: Messages = {
     s: function (m) { return "Describe the goal instead of “" + m + "”, e.g. “… choose the format”."; } },
   unclear: { t: "Still open", w: "Open points turn an estimate into a bet. The team cannot size the work reliably.",
     s: function (m) { return "Resolve “" + m + "” before estimating – or plan a spike."; } },
+  multi: { t: "Several things in the want?", w: function (n) { return n + "× “and/or” join terms here, not activities. That is often fine – but sometimes more than one story hides behind it."; },
+    s: "Does each term deliver value on its own? Then split the story by data – see “Splitting with SPIDR”. Otherwise it is fine as it is." },
   big: { t: "Too big", w: "Small stories fit into a sprint, can be estimated and deliver early feedback.",
     s: function (r) { return "Signals: " + r.join(" · ") + ". Split the story – see “Splitting with SPIDR”."; },
     conj: function (n) { return n + "× “and/or” in the want"; }, fmts: function (n, l) { return n + " formats (" + l + ")"; },
