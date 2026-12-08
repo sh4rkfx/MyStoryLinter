@@ -52,7 +52,7 @@ src/lib/lintmystory/      engine – pure TypeScript, no UI, no I/O
   rules/                  one pure function per rule (template, independent, negotiable, valuable, estimable,
                           small, testable, gwd, iso, language)
   __tests__/              unit, golden and differential tests
-  principles.ts           contents of „Die Prinzipien“ (sources marked `TODO: verify` where unchecked)
+  principles.ts           contents of „Die Prinzipien“ (ISO 29148 section numbers still marked `TODO: verify`; INVEST link verified)
 src/components/lintmystory/
   LintMyStory.tsx         the page as client component (state, check, result)
   Editors.tsx             text fields with marking overlay

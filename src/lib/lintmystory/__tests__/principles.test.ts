@@ -21,7 +21,10 @@ describe("principles – sources", () => {
       expect(marks.every(Boolean), section).toBe(true);
     }
   });
-  it("the unverified INVEST link carries „TODO: verify“", () => {
-    expect(markedAbove("https://xp123.com/?p=67")).toEqual([true]);
+  it("INVEST links to the canonical, verified URL without a marker (#16)", () => {
+    expect(markedAbove("https://xp123.com/invest-in-good-stories-and-smart-tasks/")).toEqual([false]);
+    expect(src.join("\n")).not.toContain("?p=67");
+    const inv = PRINCIPLES.de.find((p) => p.code.startsWith("INVEST"));
+    expect(inv?.url).toBe("https://xp123.com/invest-in-good-stories-and-smart-tasks/");
   });
 });

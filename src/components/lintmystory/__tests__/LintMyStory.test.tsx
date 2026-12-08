@@ -283,7 +283,7 @@ describe("page /lintmystory – collapsing, language, improved version, principl
     expect(cards).toHaveLength(12);
     expect(within(list).getAllByText("PRÜFT DIE WERKSTATT")).toHaveLength(12);
     expect(within(list).getAllByText("BEURTEILST DU SELBST")).toHaveLength(12);
-    expect(within(cards[2]).getByRole("link", { name: "Zur Quelle" })).toHaveAttribute("href", "https://xp123.com/?p=67");
+    expect(within(cards[2]).getByRole("link", { name: "Zur Quelle" })).toHaveAttribute("href", "https://xp123.com/invest-in-good-stories-and-smart-tasks/");
   });
 
   it("localStorage is off by default and nothing is stored", () => {

@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.6.4] – 2026-12-08
+
+Story: [#16 INVEST link: canonical URL instead of ?p=67](https://github.com/sh4rkfx/MyStoryLinter/issues/16)
+
+### Fixed
+- The INVEST cards link to `https://xp123.com/invest-in-good-stories-and-smart-tasks/`. The old post-ID link answered HTTP 301 to this URL, which the page declares as canonical (checked 2026-12-08). Its `TODO: verify` marker is removed; the ISO 29148 section numbers remain unverified and marked.
+
 ## [0.6.3] – 2026-12-07
 
 Story: [#14 Derived criterion for a German want without a verb](https://github.com/sh4rkfx/MyStoryLinter/issues/14)
