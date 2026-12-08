@@ -138,3 +138,27 @@ describe("D7 – no comparison finding with a number or in a condition (#22)", (
     expect(ofRule(GOOD_DE, "Gegeben 3 Rechnungen, wenn ich filtere, dann sehe ich mehr.", "comp")).toHaveLength(1);
   });
 });
+
+describe("D8 – no negation finding in a condition or precondition (#23)", () => {
+  it.each([
+    ["Gegeben ich bin nicht angemeldet, wenn ich die Seite öffne, dann sehe ich das Anmeldeformular.", "de"],
+    ["Gegeben 3 Rechnungen, wenn kein Netz besteht, dann sehe ich eine Offline-Meldung.", "de"],
+    ["Given I am not logged in, when I open the page, then I see the login form.", "en"],
+    ["Given 3 invoices, when an invoice is never opened, then I see a reminder.", "en"],
+  ])("negation in the „Gegeben“/„Wenn“ part → no finding: %s", (crit, lang) => {
+    expect(ofRule(lang === "de" ? GOOD_DE : GOOD_EN, crit, "neg")).toEqual([]);
+  });
+
+  it("negation in a condition inside the story → no finding (DE, EN)", () => {
+    expect(ofRule(DE("Rechnungen erneut senden, falls keine Antwort kommt"), "", "neg")).toEqual([]);
+    expect(ofRule(EN("resend invoices, if no answer arrives"), "", "neg")).toEqual([]);
+  });
+
+  it("still reported: a plain negation and the „dann“/„then“ part (DE, EN)", () => {
+    expect(ofRule("Das System soll keine Daten löschen.", "", "neg")).toHaveLength(1);
+    const de = ofRule(GOOD_DE, "Gegeben ich bin nicht angemeldet, wenn ich speichere, dann wird nichts gespeichert und keine Meldung erscheint.", "neg");
+    expect(de.map((f) => f.spans[0].text)).toEqual(["keine"]);
+    const en = ofRule(GOOD_EN, "Given I am not logged in, when I save, then the form is not stored.", "neg");
+    expect(en.map((f) => f.spans[0].text)).toEqual(["not"]);
+  });
+});
