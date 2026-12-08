@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.8.0] – 2026-12-08
+
+Story: [#27 New rule: story template twice in one text](https://github.com/sh4rkfx/MyStoryLinter/issues/27)
+
+### Added
+- Rule „Zwei Stories in einem Text“ / “Two stories in one text”: a second want formula („Als Leiterin möchte ich …“, „Außerdem möchte ich …“, “and I want to …”) is pointed out, with the suggestion to split the text there.
+- Documented deviation **D11** (README); the oracle applies it, and three corpus cases cover it.
+
 ## [0.7.0] – 2026-12-08
 
 Story: [#26 New rule: brackets and notes in the story (minimal)](https://github.com/sh4rkfx/MyStoryLinter/issues/26)
