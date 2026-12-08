@@ -101,4 +101,7 @@ export const CORPUS: { story: string; crit: string }[] = [
   // D12 (#28): bare ticket numbers and Jira keys after a reference word
   { story: "Als Sachbearbeiterin möchte ich Rechnungen exportieren, damit ich sie ablege. Details siehe 98059.", crit: "Gegeben die Daten wie in PROJ-123, wenn ich exportiere, dann sehe ich 2000 Zeilen." },
   { story: "As a clerk, I want to export invoices, so that I can file them. Details see PROJ-123.", crit: "Given 3 invoices, when I export, then it takes at most see 1000 ms." },
+  // D13 (#29): duplicated acceptance criterion
+  { story: "Als Sachbearbeiterin möchte ich Rechnungen exportieren, damit ich sie ablege.", crit: "Die Datei enthält 3 Zeilen.\nDer Export dauert höchstens 2 Sekunden.\n- die datei enthält  3 Zeilen\nDie Datei enthält 3 Zeilen" },
+  { story: "As a clerk, I want to export invoices, so that I can file them.", crit: "The file has 3 rows.\nThe file has 4 rows.\nThe file has 3 rows!" },
 ];
