@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.9.0] – 2026-12-08
+
+Story: [#28 Dependency question for bare ticket numbers and Jira keys](https://github.com/sh4rkfx/MyStoryLinter/issues/28)
+
+### Added
+- „Abhängigkeit erwähnt“ / “Dependency mentioned” also for „siehe 98059“, „vgl. 98059“, „wie in PROJ-123“, “see PROJ-123” and similar – a Jira key or a number of at least 4 digits after a reference word. Quantities with a unit or percent do not count.
+- Documented deviation **D12** (README); the oracle applies it, and two corpus cases cover it.
+
 ## [0.8.0] – 2026-12-08
 
 Story: [#27 New rule: story template twice in one text](https://github.com/sh4rkfx/MyStoryLinter/issues/27)
