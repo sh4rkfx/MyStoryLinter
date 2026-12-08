@@ -100,7 +100,7 @@ describe("D5 – common want and benefit variants (#20)", () => {
 
   it.each(["abzulegen", "anzuzeigen", "herunterzuladen", "aufzurufen"])("DE „, um sie %s“ → benefit found", (v) => {
     const s = `Als Verkäuferin möchte ich Rechnungen exportieren, um sie ${v}.`;
-    expect(benefit(s)).toBe(`sie ${v}.`);
+    expect(benefit(s)).toBe(`sie ${v}`);
     expect(ofRule(s, "", "tpl")).toEqual([]);
   });
 

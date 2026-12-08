@@ -33,11 +33,20 @@ export function lowerArticle(t: string): string {
   return t.replace(/^(Der|Die|Das|Ein|Eine|Unser|Unsere|The|Our|A|An|It|Es|Man|Users|Customers|People|Everyone)(?![\p{L}])/u, (x) => x.toLowerCase());
 }
 
+/**
+ * D5 (#20): „, um sie abzulegen“ – „zu“ inside a separable verb, after a known prefix. Only after a comma, so that
+ * „um 8 Uhr“ and words that merely contain „zu“ do not count.
+ */
+const UM_INFIX = /,\s*um(?![\p{L}])(?=[^.!?\n]*\s(?:ab|an|auf|aus|bei|dar|durch|ein|fest|frei|her|heraus|herunter|hin|hinzu|hoch|los|mit|nach|vor|vorbei|weg|weiter|wieder|zurück|zusammen)zu\p{L}{2,}(?![\p{L}]))/iu;
+
 /** Benefit keyword: word list plus „um … zu“ and „so I can“. Earliest match wins. */
 export function firstBenefit(s: string): Span | null {
   const c: (Span | null)[] = [first(s, wre(W.benefit))];
-  const um = /(?<![\p{L}])um(?![\p{L}])(?=[^.!?\n]*\szu\s)/iu.exec(s);
-  if (um) c.push({ start: um.index, end: um.index + 2, text: um[0] });
+  const um = /(?<![\p{L}])um(?![\p{L}])(?=[^.!?\n]*\szu\s)/iu.exec(s) || UM_INFIX.exec(s);
+  if (um) {
+    const at = um.index + um[0].length - 2;
+    c.push({ start: at, end: at + 2, text: s.slice(at, at + 2) });
+  }
   const so = /(?<![\p{L}])so(?=\s+(?:i|we|they|you)\s+(?:can|could|will)(?![\p{L}]))/iu.exec(s);
   if (so) c.push({ start: so.index, end: so.index + 2, text: so[0] });
   const found = c.filter((x): x is Span => x !== null).sort((a, b) => a.start - b.start);
@@ -109,8 +118,9 @@ export function maskPrefix(s: string): string {
 export function parseStory(s: string): ParsedStory {
   const r: ParsedStory = { role: null, want: null, benefit: null, hasBenefitKw: false, benefitKw: "", wantOut: null, wantForm: "plain", transformed: false, clause: null };
   const rm = W.roleIntro.exec(s);
-  const wm = first(s, wre(W.want));
   const bm = firstBenefit(s);
+  /* D5 (#20): a want formula directly in the benefit clause („so that I can …“) is not the want. */
+  const wm = all(s, wre(W.want)).find((m) => !(bm && m.start >= bm.end && !/[,.;!?\n]/.test(s.slice(bm.end, m.start)))) || null;
   const end = (from: number) => (bm && bm.start > from ? bm.start : s.length);
   if (rm) {
     const re = wm ? wm.start : (s.indexOf(",") > 0 ? s.indexOf(",") : Math.min(s.length, rm[0].length + 40));
