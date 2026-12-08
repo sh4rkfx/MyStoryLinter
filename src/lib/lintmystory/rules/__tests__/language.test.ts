@@ -107,3 +107,34 @@ describe("D6 – superlatives become a question (#21)", () => {
     expect(ofRule(GOOD_EN, GOOD_CRIT_EN, "superl")).toEqual([]);
   });
 });
+
+describe("D7 – no comparison finding with a number or in a condition (#22)", () => {
+  it.each([
+    DE("Dateien mit 5 MB oder weniger hochladen"),
+    DE("höchstens 3 Klicks oder weniger brauchen"),
+    EN("upload files of 5 MB or less"),
+  ])("number in the same clause → no finding: %s", (s) => {
+    expect(ofRule(s, "", "comp")).toEqual([]);
+  });
+
+  it.each([
+    ["Gegeben eine Liste, wenn mehr Nutzer angemeldet sind, dann sehe ich die Warteschlange.", "de"],
+    ["Falls weniger Platz frei ist, erscheint eine Warnung.", "de"],
+    ["Given a list, when more users are logged in, then I see the queue.", "en"],
+    ["If less space is free, a warning appears.", "en"],
+  ])("comparison in a condition clause → no finding: %s", (crit, lang) => {
+    expect(ofRule(lang === "de" ? GOOD_DE : GOOD_EN, crit, "comp")).toEqual([]);
+  });
+
+  it("still reported: a bare comparison and the „dann“/„then“ part after a condition (DE, EN)", () => {
+    expect(ofRule(DE("Rechnungen schneller exportieren"), "", "comp")).toHaveLength(1);
+    const de = ofRule(GOOD_DE, "Gegeben 3 Rechnungen, wenn ich filtere, dann lädt die Liste schneller.", "comp");
+    expect(de.map((f) => f.spans[0].text)).toEqual(["schneller"]);
+    const en = ofRule(GOOD_EN, "Given 3 invoices, when I filter, then the list loads faster.", "comp");
+    expect(en.map((f) => f.spans[0].text)).toEqual(["faster"]);
+  });
+
+  it("a number in another clause does not count", () => {
+    expect(ofRule(GOOD_DE, "Gegeben 3 Rechnungen, wenn ich filtere, dann sehe ich mehr.", "comp")).toHaveLength(1);
+  });
+});
