@@ -107,4 +107,7 @@ export const CORPUS: { story: string; crit: string }[] = [
   // D14 (#31): Given → When → Then out of order
   { story: "Als Sachbearbeiterin möchte ich Rechnungen exportieren, damit ich sie ablege.", crit: "Wenn ich exportiere, dann sehe ich 3 Zeilen, gegeben 3 Rechnungen.\nGegeben 3 Rechnungen, wenn ich exportiere, dann sehe ich 3 Zeilen gegebenenfalls sortiert." },
   { story: "As a clerk, I want to export invoices, so that I can file them.", crit: "When I export, given 3 invoices, then I see 3 rows.\nGiven 3 invoices, when I export, then I see 3 rows whenever I reload." },
+  // D15 (#32): more than one trigger per criterion
+  { story: "Als Sachbearbeiterin möchte ich Rechnungen exportieren, damit ich sie ablege.", crit: "Gegeben 3 Rechnungen, wenn ich filtere, sobald ich sortiere und wenn ich exportiere, dann sehe ich 3 Zeilen.\nGegeben 3 Rechnungen, wenn ich exportiere, dann sehe ich wenn möglich 3 Zeilen." },
+  { story: "As a clerk, I want to export invoices, so that I can file them.", crit: "Given 3 invoices, when I filter, then I see 3 rows, when I export, then I get a file." },
 ];

@@ -15,7 +15,7 @@ import { small } from "./rules/small";
 import { twice } from "./rules/twice";
 import { testable } from "./rules/testable";
 import { dupcrit } from "./rules/dupcrit";
-import { gwd, gwdOrder } from "./rules/gwd";
+import { gwd, gwdOrder, gwdWhen } from "./rules/gwd";
 import { iso } from "./rules/iso";
 import { language } from "./rules/language";
 import { spidr } from "./spidr";
@@ -45,7 +45,7 @@ export function analyze(story: string, criteria: string, opts?: AnalyzeOptions):
   /* Order matters: ids carry the position and sorting is stable. */
   const drafts: Draft[] = [
     ...template(ctx), ...minimal(ctx), ...valuable(ctx), ...independent(ctx), ...negotiable(ctx), ...estimable(ctx), ...small(ctx), ...twice(ctx),
-    ...testable(ctx), ...dupcrit(ctx), ...gwd(ctx), ...gwdOrder(ctx), ...iso(ctx),
+    ...testable(ctx), ...dupcrit(ctx), ...gwd(ctx), ...gwdOrder(ctx), ...gwdWhen(ctx), ...iso(ctx),
     ...language(L, s, "story"), ...language(L, c, "criteria"),
   ];
   const f: Finding[] = drafts.map((x, i) => ({ ...x, id: x.rule + "-" + x.field + "-" + (x.spans[0] ? x.spans[0].start : "x") + "-" + i }));

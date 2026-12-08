@@ -23,3 +23,20 @@ export function gwdOrder({ L, crit }: RuleContext): Draft[] {
     })
     .map((k) => draft({ principle: "gwd", rule: "gwdorder", field: "criteria", spans: [k], title: L.gwdorder.t, weight: 5, why: L.gwdorder.w, suggestion: L.gwdorder.s }));
 }
+
+/* D15 (#32): more than one trigger after the starting point → question; some teams write several on purpose. */
+const TRIGGERS = /(?<![\p{L}])(?:wenn|sobald|when)(?![\p{L}])(?!\s+(?:möglich|nötig|erforderlich)(?![\p{L}]))/giu;
+
+export function gwdWhen({ L, crit }: RuleContext): Draft[] {
+  const out: Draft[] = [];
+  crit.forEach((k) => {
+    const g = GIVEN.exec(k.text);
+    const from = g ? g.index + g[0].length : 0;
+    const ts = [...k.text.matchAll(TRIGGERS)].filter((m) => m.index! >= from);
+    if (ts.length < 2) return;
+    const m = ts[1];
+    const sp = { start: k.start + m.index!, end: k.start + m.index! + m[0].length, text: m[0] };
+    out.push(draft({ principle: "gwd", rule: "gwdwhen", kind: "frage", field: "criteria", spans: [sp], title: L.gwdwhen.t, weight: 2, why: L.gwdwhen.w, suggestion: L.gwdwhen.s }));
+  });
+  return out;
+}

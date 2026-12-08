@@ -231,6 +231,22 @@ function smells(L, text, field) {`,
     'vmiss: { t: "Benefit missing"',
     'gwdorder: { t: "Order Given → When → Then", w: "The criterion names all three parts, but not in this order. Readers expect the starting point first, then the trigger, then the result.", s: "Reorder the criterion: “Given [starting point], when [trigger], then [result].”" }, vmiss: { t: "Benefit missing"',
   ],
+  [
+    "D15a: rule „gwdwhen“ – more than one trigger after the starting point → question (placed after D14a)",
+    "suggestion: L.gwdorder.s })); });",
+    `suggestion: L.gwdorder.s })); });
+    crit.forEach(function (k) { var g = /(?<![\\p{L}])(?:gegeben|angenommen|given)(?![\\p{L}])/iu.exec(k.text), from = g ? g.index + g[0].length : 0; var ts = all(k.text, /(?<![\\p{L}])(?:wenn|sobald|when)(?![\\p{L}])(?!\\s+(?:möglich|nötig|erforderlich)(?![\\p{L}]))/giu).filter(function (m) { return m.start >= from; }); if (ts.length >= 2) f.push(F({ p: "gwd", rule: "gwdwhen", kind: "frage", field: "criteria", spans: [{ start: k.start + ts[1].start, end: k.start + ts[1].end, text: ts[1].text }], title: L.gwdwhen.t, weight: 2, why: L.gwdwhen.w, suggestion: L.gwdwhen.s })); });`,
+  ],
+  [
+    "D15b: German message",
+    'vmiss: { t: "Nutzen fehlt"',
+    'gwdwhen: { t: "Mehr als ein Auslöser?", w: "Das Kriterium nennt mehr als einen Auslöser. Das kann gewollt sein – oft prüft es dann aber zwei Verhalten auf einmal.", s: "Prüft das Kriterium ein Verhalten? Dann passt es. Sonst teile es: ein Kriterium je Auslöser." }, vmiss: { t: "Nutzen fehlt"',
+  ],
+  [
+    "D15c: English message",
+    'vmiss: { t: "Benefit missing"',
+    'gwdwhen: { t: "More than one trigger?", w: "The criterion names more than one trigger. That may be intended – but often it then tests two behaviours at once.", s: "Does the criterion test one behaviour? Then it is fine. Otherwise split it: one criterion per trigger." }, vmiss: { t: "Benefit missing"',
+  ],
 ];
 
 const original = slice('var LB = "', "/* ===== UI-Hilfen");
