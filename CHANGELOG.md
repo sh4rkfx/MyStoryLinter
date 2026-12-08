@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.6.6] – 2026-12-08
+
+Story: [#18 „Zu groß“: count and/or only when they join activities](https://github.com/sh4rkfx/MyStoryLinter/issues/18)
+
+### Changed
+- „Zu groß“ / “Too big” counts „und/oder“, „/“ and „&“ in the want only when at least one of them joins two activities. „Preise in Euro und Dollar und Franken sehen“ is no longer too big; „Touren planen und Fahrer zuweisen und Fahrzeuge buchen“ still is. Formats, channels, several roles and more than 8 criteria are unchanged.
+- „/“ and „&“ inside a word (R&D, Q&A, km/h, FAQ/Hilfe) no longer count, except between German infinitives („anlegen/bearbeiten/löschen“).
+
+### Added
+- Question „Mehrere Dinge im Wunsch?“ / “Several things in the want?” when only terms are joined twice or more and nothing else makes the story too big.
+- Documented deviation **D4** (README); the oracle applies it, and seven corpus cases cover it.
+
 ## [0.6.5] – 2026-12-08
 
 Story: [#17 Story template: ignore leading tag, ticket key or list marker](https://github.com/sh4rkfx/MyStoryLinter/issues/17)
