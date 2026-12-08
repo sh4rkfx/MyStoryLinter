@@ -139,4 +139,8 @@ Deviations from the original brief:
   Ergebnis] – Ziel: „einen roten Button“.“ (as English already does), and nothing when own criteria are entered, because
   those are already rewritten as Given/When/Then templates. Wants ending in a verb are unchanged. Applied to the oracle as
   `D2a`/`D2b` ([#14](https://github.com/sh4rkfx/MyStoryLinter/issues/14)).
+- **D3** – leading tag, ticket key or list marker („[Analytics] Als …“, „PROJ-123: Als …“, „* As a …“): the prototype
+  misses the role and reports an incomplete template. LintMyStory replaces such a prefix by spaces before checking, so
+  positions stay valid. Basis: AQUSA's well-formed rule lost 56 of 60 false positives to such prefixes (Lucassen et al.,
+  REJ 2016). Applied to the oracle as `D3` ([#17](https://github.com/sh4rkfx/MyStoryLinter/issues/17)).
 - The prototype contains 45 generic roles and 50 want formulas (the brief mentions 40 and 43). The prototype wins.

@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.6.5] – 2026-12-08
+
+Story: [#17 Story template: ignore leading tag, ticket key or list marker](https://github.com/sh4rkfx/MyStoryLinter/issues/17)
+
+### Fixed
+- A leading `[tag]`, ticket key (`ABC-123`, `#123`, optionally with „:“) or list marker (`-`, `*`, `•`) no longer hides the story template. „[Analytics] Als Marketing-Analystin möchte ich …“ is checked like the story without the prefix; markings keep their positions, and the story's own `#123` is not reported as a reference.
+- Documented deviation **D3** (README); the oracle applies it, and five corpus cases cover it.
+
 ## [0.6.4] – 2026-12-08
 
 Story: [#16 INVEST link: canonical URL instead of ?p=67](https://github.com/sh4rkfx/MyStoryLinter/issues/16)
