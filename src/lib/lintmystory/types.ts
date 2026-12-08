@@ -17,7 +17,7 @@ export type SmellRule = "vague" | "superl" | "comp" | "loop" | "open" | "neg" | 
 
 export type RuleId =
   | "tpl" | "role" | "minimal" | "vmiss" | "vempty" | "vq" | "ref" | "ui" | "unclear" | "big" | "multi" | "twice"
-  | "nocrit" | "dupcrit" | "obs" | "gwd" | "sing" | "impl" | SmellRule;
+  | "nocrit" | "dupcrit" | "obs" | "gwd" | "gwdorder" | "sing" | "impl" | SmellRule;
 
 /** Position in the field the finding refers to (start inclusive, end exclusive). */
 export interface Span {

@@ -14,6 +14,7 @@ export interface Messages {
   minimal: WithArg;
   twice: WithArg;
   dupcrit: WithArg;
+  gwdorder: Plain;
   vmiss: Plain;
   vempty: { t: string; w: (b: string | null | undefined) => string; s: string };
   vq: WithArg;
