@@ -90,4 +90,8 @@ export const CORPUS: { story: string; crit: string }[] = [
   // D9 (#24): German pronoun – expletive skipped, question unless two nouns precede
   { story: "Als Sachbearbeiterin möchte ich Rechnungen exportieren, damit ich sie ablegen kann. Es gibt bereits eine Vorlage.", crit: "Die Rechnung wird erstellt. Es wird gespeichert.\nGegeben eine Rechnung und ein Kunde, wenn ich exportiere, dann sehe ich die Datei. Dies wird protokolliert." },
   { story: "Es ist wichtig, dass Rechnungen exportiert werden.", crit: "The invoice is created. It is stored." },
+  // D10 (#26): brackets and notes in the story (minimal)
+  { story: "Als Sachbearbeiterin möchte ich Rechnungen (z. B. als PDF) exportieren, damit ich – auch unterwegs – antworten kann; technisch über die API.", crit: "Gegeben 3 Rechnungen (Entwurf), wenn ich exportiere, dann erhalte ich 3 Dateien." },
+  { story: "As a clerk, I want to export invoices (e.g. as PDF), so that I can file them - implementation via the API.", crit: "" },
+  { story: "Als Sachbearbeiter(in) möchte ich Rechnungen per E-Mail exportieren, damit ich sie ablegen kann.", crit: "" },
 ];

@@ -8,6 +8,7 @@ export const de: Messages = {
     s: function (miss, pat) { return "Es fehlt: " + miss.join(", ") + ". Muster: „" + pat + "“"; } },
   role: { t: "Rolle zu allgemein", w: function (r) { return "„" + r + "“ sagt nicht, wer den Nutzen hat. Eine konkrete Rolle macht Bedürfnis und Kontext prüfbar."; },
     s: "Nenne die Rolle mit dem Problem, z. B. „Als Sachbearbeiterin in der Buchhaltung …“." },
+  minimal: { t: "Mehr als Rolle, Wunsch und Nutzen", w: "Klammern, Notizen und Lösungsdetails machen die Story länger, aber nicht klarer. Sie gehören in die Beschreibung oder in die Akzeptanzkriterien.", s: function (w) { return "Verschiebe „" + w + "“ in die Beschreibung oder in die Akzeptanzkriterien."; } },
   vmiss: { t: "Nutzen fehlt", w: "Ohne Nutzen lässt sich nicht priorisieren und nicht verhandeln, wie viel Lösung genügt.", s: "Ergänze „damit [konkretes Ergebnis für die Rolle]“." },
   vempty: { t: "Nutzen ist leer", w: function (b) { return (b ? "„" + b + "“" : "Der Teil nach „damit“") + " beschreibt keinen Wert. Ohne echten Nutzen fehlt der Maßstab für Priorität und Umfang."; },
     s: "Beschreibe, was die Rolle danach erreichen kann, z. B. „damit ich Rückfragen von Kunden am selben Tag beantworten kann“." },
