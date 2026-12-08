@@ -47,6 +47,31 @@ export const DEVIATIONS: [string, string, string][] = [
     'var s = story || "", c = critText || "";',
     'var s = (function (t) { var m = /^(?:\\s*(?:\\[[^\\]\\n]{1,40}\\]|[A-Z][A-Z0-9]{1,9}-\\d+:?|#\\d+:?|[-*•])(?=\\s))+/u.exec(t); if (!m || !t.slice(m[0].length).trim()) return t; return m[0].replace(/[^\\n]/g, " ") + t.slice(m[0].length); })(story || ""), c = critText || "";',
   ],
+  [
+    "D4a: and/or counts for „Zu groß“ only when at least one joins activities; in-word / and & between terms do not count",
+    'var nConj = all(wantT, new RegExp(wre(W.conj).source + "|/|&", "giu")).length;',
+    `var cj = (function () { var ms = all(wantT, new RegExp(wre(W.conj).source + "|/|&", "giu")), n = 0, a = 0, NA = ["a", "an", "the", "my", "our", "your", "their", "his", "her", "its", "all", "some", "any", "each", "every", "this", "that", "these", "those"]; function act(t) { if (lang === "de") return isVerbDe(t.trim().split(/\\s+/).pop() || ""); var ws = t.trim().split(/\\s+/).filter(Boolean), w0 = (ws[0] || "").toLowerCase(); return ws.length >= 2 && NA.indexOf(w0) < 0 && !/^\\d/.test(w0) && W.formats.indexOf(w0) < 0 && W.channels.indexOf(w0) < 0; } ms.forEach(function (m, i) { var left = wantT.slice(i ? ms[i - 1].end : 0, m.start), right = wantT.slice(m.end, i + 1 < ms.length ? ms[i + 1].start : wantT.length); var inWord = /^[/&]$/.test(m.text) && /[\\p{L}\\d]$/u.test(left) && /^[\\p{L}\\d]/u.test(right); var action = lang === "de" ? act(left) && act(right) : !inWord && act(right); if (inWord && !action) return; n++; if (action) a++; }); return { count: n, actions: a }; })(), nConj = cj.count;`,
+  ],
+  [
+    "D4b: and/or reason only with an activity join",
+    "if (nConj >= 2) reasons.push(L.big.conj(nConj));",
+    "if (nConj >= 2 && cj.actions >= 1) reasons.push(L.big.conj(nConj));",
+  ],
+  [
+    "D4c: terms joined twice or more, no other reason → question „Mehrere Dinge im Wunsch?“",
+    'if (reasons.length) f.push(F({ p: "S", rule: "big",',
+    'if (!reasons.length && nConj >= 2) f.push(F({ p: "S", rule: "multi", kind: "frage", spans: [p.want || whole], title: L.multi.t, weight: 3, why: L.multi.w(nConj), suggestion: L.multi.s })); else if (reasons.length) f.push(F({ p: "S", rule: "big",',
+  ],
+  [
+    "D4d: German message for the question",
+    'big: { t: "Zu groß"',
+    'multi: { t: "Mehrere Dinge im Wunsch?", w: function (n) { return n + "× „und/oder“ verbinden hier Begriffe, keine Tätigkeiten. Das ist oft in Ordnung – manchmal steckt aber mehr als eine Story dahinter."; }, s: "Liefert jeder Begriff für sich schon Wert? Dann schneide die Story nach Daten – siehe „Schneiden mit SPIDR“. Sonst passt sie so." }, big: { t: "Zu groß"',
+  ],
+  [
+    "D4e: English message for the question",
+    'big: { t: "Too big"',
+    'multi: { t: "Several things in the want?", w: function (n) { return n + "× “and/or” join terms here, not activities. That is often fine – but sometimes more than one story hides behind it."; }, s: "Does each term deliver value on its own? Then split the story by data – see “Splitting with SPIDR”. Otherwise it is fine as it is." }, big: { t: "Too big"',
+  ],
 ];
 
 const original = slice('var LB = "', "/* ===== UI-Hilfen");

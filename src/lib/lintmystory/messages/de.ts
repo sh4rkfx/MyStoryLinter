@@ -19,6 +19,8 @@ export const de: Messages = {
     s: function (m) { return "Beschreibe das Ziel statt „" + m + "“, z. B. „… das Format wählen“."; } },
   unclear: { t: "Noch offen", w: "Offene Punkte machen eine Schätzung zur Wette. Das Team kann den Aufwand nicht verlässlich einschätzen.",
     s: function (m) { return "Kläre „" + m + "“ vor der Schätzung – oder plane einen Spike."; } },
+  multi: { t: "Mehrere Dinge im Wunsch?", w: function (n) { return n + "× „und/oder“ verbinden hier Begriffe, keine Tätigkeiten. Das ist oft in Ordnung – manchmal steckt aber mehr als eine Story dahinter."; },
+    s: "Liefert jeder Begriff für sich schon Wert? Dann schneide die Story nach Daten – siehe „Schneiden mit SPIDR“. Sonst passt sie so." },
   big: { t: "Zu groß", w: "Kleine Stories passen in einen Sprint, lassen sich schätzen und liefern früh Rückmeldung.",
     s: function (r) { return "Signale: " + r.join(" · ") + ". Schneide die Story – siehe „Schneiden mit SPIDR“."; },
     conj: function (n) { return n + "× „und/oder“ im Wunsch"; }, fmts: function (n, l) { return n + " Formate (" + l + ")"; },
