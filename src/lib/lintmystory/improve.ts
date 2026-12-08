@@ -14,7 +14,7 @@ export function improve(lang: Lang, s: string, p: ParsedStory, crit: Span[], f: 
   const annotate = (text: string, base: number, field: Field): string => {
     const ins: { at: number; tag: string }[] = [];
     f.forEach((x) => {
-      if (x.field !== field || x.principle !== "sprache") return;
+      if (x.field !== field || x.principle !== "sprache" || x.kind === "frage") return; // D6: questions add no placeholder
       const sp = x.spans[0];
       if (!sp || sp.start < base || sp.end > base + text.length) return;
       ins.push({ at: sp.end - base, tag: L.tags[x.rule as SmellRule] });

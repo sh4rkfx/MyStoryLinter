@@ -78,4 +78,7 @@ export const CORPUS: { story: string; crit: string }[] = [
   { story: "Als Verkäuferin möchte ich gerne Rechnungen exportieren, um sie abzulegen.", crit: "" },
   { story: "Als Verkäuferin möchte ich um 8 Uhr Rechnungen exportieren.", crit: "" },
   { story: "So that I can file them, as a seller I want to export invoices.", crit: "" },
+  // D6 (#21): superlatives become a question, no placeholder
+  { story: "Als Admin möchte ich immer alle Rechnungen schnell exportieren, damit ich die beste Übersicht habe.", crit: "Gegeben jede Rechnung, wenn ich exportiere, dann sehe ich maximal 100 Zeilen." },
+  { story: "As an admin, I always want to export every invoice quickly, so that I have the best overview.", crit: "" },
 ];

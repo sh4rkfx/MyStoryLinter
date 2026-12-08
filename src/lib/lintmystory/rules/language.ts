@@ -2,7 +2,7 @@
    open ends, negations, buzzwords, incomplete references, unclear pronouns at the start of a sentence. */
 import { W } from "../wordlists";
 import { all, wre } from "../util";
-import type { Field, SmellRule } from "../types";
+import type { Field, Kind, SmellRule } from "../types";
 import type { Messages } from "../messages/types";
 import { draft, type Draft } from "./context";
 
@@ -10,10 +10,10 @@ const EASE = /intuitiv|einfach|leicht|freundlich|easy|easily|simple|intuitive|fr
 
 export function language(L: Messages, text: string, field: Field): Draft[] {
   const out: Draft[] = [];
-  const add = (list: readonly string[], rule: Exclude<SmellRule, "pron">, sug: (w: string) => string, weight = 3) => {
+  const add = (list: readonly string[], rule: Exclude<SmellRule, "pron">, sug: (w: string) => string, weight = 3, kind: Kind = "hinweis") => {
     all(text, wre(list)).forEach((m) => {
       if (rule === "comp" && /\s(als|than)\s/iu.test(text.slice(m.end, m.end + 30))) return;
-      out.push(draft({ principle: "sprache", rule, field, spans: [m], title: L[rule].t, weight, why: L[rule].w, suggestion: sug(m.text) }));
+      out.push(draft({ principle: "sprache", rule, kind, field, spans: [m], title: L[rule].t, weight, why: L[rule].w, suggestion: sug(m.text) }));
     });
   };
   add(W.vague, "vague", (w) => {
@@ -24,7 +24,8 @@ export function language(L: Messages, text: string, field: Field): Draft[] {
     if (/flexib/.test(lw)) return L.vague.flex(w);
     return L.vague.other(w);
   }, 3.2);
-  add(W.superl, "superl", L.superl.s);
+  /* D6 (#21): Smella confirmed only 49 % of superlative findings (Femmer et al. 2017) – ask instead. */
+  add(W.superl, "superl", L.superl.s, 3, "frage");
   add(W.comp, "comp", L.comp.s, 3.1);
   add(W.loop, "loop", L.loop.s, 3.3);
   add(W.open, "open", L.open.s, 3.3);

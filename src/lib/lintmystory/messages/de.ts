@@ -41,7 +41,7 @@ export const de: Messages = {
     flex: function () { return "Nenne die Fälle, die abgedeckt sein müssen: „für [A, B, C]“."; },
     correct: function (w) { return "Nenne den Maßstab für „" + w + "“: „entspricht [Rechenregel oder Referenzwert], Abweichung höchstens [n]“."; },
     other: function (w) { return "Mach „" + w + "“ messbar: Welcher Wert gilt als erfüllt?"; } },
-  superl: { t: "Superlativ oder Pauschalaussage", w: "Superlative und Wörter wie „alle“ oder „immer“ sind nicht prüfbar oder unbegrenzt.", s: function (w) { return "Grenze „" + w + "“ ein: Welche Fälle genau, welcher Höchst- oder Mindestwert?"; } },
+  superl: { t: "Superlativ oder Pauschalaussage?", w: "Superlative und Wörter wie „alle“ oder „immer“ sind oft gewollt – manchmal aber unbegrenzt und nicht prüfbar.", s: function (w) { return "Gilt „" + w + "“ wirklich ohne Ausnahme? Dann passt es. Sonst grenze ein: Welche Fälle genau, welcher Höchst- oder Mindestwert?"; } },
   comp: { t: "Vergleich ohne Bezug", w: "Ein Vergleich braucht einen Bezugspunkt. Sonst ist offen, wann die Anforderung erfüllt ist.", s: function (w) { return "Ergänze den Bezug: „" + w + " als [heute: Wert]“ – oder nenne direkt den Zielwert."; } },
   loop: { t: "Schlupfloch", w: "Schlupflöcher machen eine Anforderung optional. Was optional ist, wird selten gebaut und nie getestet.", s: function (w) { return "Entscheide jetzt, ob es dazugehört. Dann ohne „" + w + "“ formulieren – oder als eigene Story."; } },
   open: { t: "Offenes Ende", w: "Offene Aufzählungen lassen den Umfang unbegrenzt. Schätzen und Testen werden unmöglich.", s: function () { return "Zähle alle Fälle auf oder grenze ab, z. B. „nur [A und B]“."; } },

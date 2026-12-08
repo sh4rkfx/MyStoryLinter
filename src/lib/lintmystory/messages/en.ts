@@ -41,7 +41,7 @@ export const en: Messages = {
     flex: function () { return "List the cases that must be covered: “for [A, B, C]”."; },
     correct: function (w) { return "Name the yardstick for “" + w + "”: “matches [calculation rule or reference value], deviation at most [n]”."; },
     other: function (w) { return "Make “" + w + "” measurable: which value counts as met?"; } },
-  superl: { t: "Superlative or sweeping claim", w: "Superlatives and words like “every” or “always” are untestable or unbounded.", s: function (w) { return "Narrow down “" + w + "”: which cases exactly, which maximum or minimum?"; } },
+  superl: { t: "Superlative or sweeping claim?", w: "Superlatives and words like “every” or “always” are often intended – but sometimes unbounded and untestable.", s: function (w) { return "Does “" + w + "” really hold without exception? Then it is fine. Otherwise narrow it down: which cases exactly, which maximum or minimum?"; } },
   comp: { t: "Comparison without reference", w: "A comparison needs a reference point. Otherwise it is unclear when the requirement is met.", s: function (w) { return "Add the reference: “" + w + " than [today: value]” – or state the target value directly."; } },
   loop: { t: "Loophole", w: "Loopholes make a requirement optional. What is optional is rarely built and never tested.", s: function (w) { return "Decide now whether it is in scope. Then phrase it without “" + w + "” – or make it a separate story."; } },
   open: { t: "Open-ended list", w: "Open-ended lists leave the scope unbounded. Estimating and testing become impossible.", s: function () { return "List all cases or set a boundary, e.g. “only [A and B]”."; } },

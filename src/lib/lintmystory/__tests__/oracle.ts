@@ -97,6 +97,36 @@ export const DEVIATIONS: [string, string, string][] = [
     "var wm = first(s, wre(W.want));\n  var bm = firstBenefit(s);",
     "var bm = firstBenefit(s);\n  var wm = all(s, wre(W.want)).filter(function (m) { return !(bm && m.start >= bm.end && !/[,.;!?\\n]/.test(s.slice(bm.end, m.start))); })[0] || null;",
   ],
+  [
+    "D6a: superlatives become a question",
+    'add(W.superl, "superl", L.superl.s);',
+    'add(W.superl, "superl", L.superl.s, 3, "frage");',
+  ],
+  [
+    "D6b: add() passes the kind",
+    "function add(list, rule, sug, kindW) {",
+    "function add(list, rule, sug, kindW, kind) {",
+  ],
+  [
+    "D6c: kind of a language finding",
+    'out.push(F({ p: "sprache", rule: rule, field: field,',
+    'out.push(F({ p: "sprache", rule: rule, kind: kind || "hinweis", field: field,',
+  ],
+  [
+    "D6d: a language question adds no placeholder",
+    'if (x.field !== field || x.p !== "sprache") return;',
+    'if (x.field !== field || x.p !== "sprache" || x.kind === "frage") return;',
+  ],
+  [
+    "D6e: German superlative message as a question",
+    'superl: { t: "Superlativ oder Pauschalaussage", w: "Superlative und Wörter wie „alle“ oder „immer“ sind nicht prüfbar oder unbegrenzt.", s: function (w) { return "Grenze „" + w + "“ ein: Welche Fälle genau, welcher Höchst- oder Mindestwert?"; } },',
+    'superl: { t: "Superlativ oder Pauschalaussage?", w: "Superlative und Wörter wie „alle“ oder „immer“ sind oft gewollt – manchmal aber unbegrenzt und nicht prüfbar.", s: function (w) { return "Gilt „" + w + "“ wirklich ohne Ausnahme? Dann passt es. Sonst grenze ein: Welche Fälle genau, welcher Höchst- oder Mindestwert?"; } },',
+  ],
+  [
+    "D6f: English superlative message as a question",
+    'superl: { t: "Superlative or sweeping claim", w: "Superlatives and words like “every” or “always” are untestable or unbounded.", s: function (w) { return "Narrow down “" + w + "”: which cases exactly, which maximum or minimum?"; } },',
+    'superl: { t: "Superlative or sweeping claim?", w: "Superlatives and words like “every” or “always” are often intended – but sometimes unbounded and untestable.", s: function (w) { return "Does “" + w + "” really hold without exception? Then it is fine. Otherwise narrow it down: which cases exactly, which maximum or minimum?"; } },',
+  ],
 ];
 
 const original = slice('var LB = "', "/* ===== UI-Hilfen");
