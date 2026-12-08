@@ -12,6 +12,7 @@ export interface Messages {
   tpl: { t: string; w: string; s: (miss: string[], pat: string) => string };
   role: { t: string; w: Fn1; s: string };
   minimal: WithArg;
+  twice: WithArg;
   vmiss: Plain;
   vempty: { t: string; w: (b: string | null | undefined) => string; s: string };
   vq: WithArg;

@@ -16,7 +16,7 @@ export type Field = "story" | "criteria";
 export type SmellRule = "vague" | "superl" | "comp" | "loop" | "open" | "neg" | "buzz" | "incref" | "pron";
 
 export type RuleId =
-  | "tpl" | "role" | "minimal" | "vmiss" | "vempty" | "vq" | "ref" | "ui" | "unclear" | "big" | "multi"
+  | "tpl" | "role" | "minimal" | "vmiss" | "vempty" | "vq" | "ref" | "ui" | "unclear" | "big" | "multi" | "twice"
   | "nocrit" | "obs" | "gwd" | "sing" | "impl" | SmellRule;
 
 /** Position in the field the finding refers to (start inclusive, end exclusive). */

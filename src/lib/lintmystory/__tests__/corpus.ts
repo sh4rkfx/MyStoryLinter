@@ -94,4 +94,8 @@ export const CORPUS: { story: string; crit: string }[] = [
   { story: "Als Sachbearbeiterin möchte ich Rechnungen (z. B. als PDF) exportieren, damit ich – auch unterwegs – antworten kann; technisch über die API.", crit: "Gegeben 3 Rechnungen (Entwurf), wenn ich exportiere, dann erhalte ich 3 Dateien." },
   { story: "As a clerk, I want to export invoices (e.g. as PDF), so that I can file them - implementation via the API.", crit: "" },
   { story: "Als Sachbearbeiter(in) möchte ich Rechnungen per E-Mail exportieren, damit ich sie ablegen kann.", crit: "" },
+  // D11 (#27): story template twice in one text
+  { story: "Als Sachbearbeiterin möchte ich Rechnungen exportieren, damit ich sie ablege. Als Leiterin möchte ich Berichte sehen, damit ich plane.", crit: "" },
+  { story: "As a clerk, I want to export invoices and I want to email them, so that I save time.", crit: "" },
+  { story: "Als Sachbearbeiterin möchte ich Rechnungen exportieren, damit ich sie ablege, und so kann ich schneller antworten.", crit: "" },
 ];

@@ -177,6 +177,22 @@ function smells(L, text, field) {`,
     'vmiss: { t: "Benefit missing"',
     'minimal: { t: "More than role, want and benefit", w: "Brackets, notes and solution details make the story longer, not clearer. They belong in the description or the acceptance criteria.", s: function (w) { return "Move “" + w + "” to the description or the acceptance criteria."; } }, vmiss: { t: "Benefit missing"',
   ],
+  [
+    "D11a: rule „twice“ – a second want formula (after the benefit only in a new sentence)",
+    "  /* T, G/W/D, ISO */",
+    `  (function () { var bm = firstBenefit(s); var ws = all(s, wre(W.want)).filter(function (m) { return !bm || m.start < bm.start || /[.!?\\n]/u.test(s.slice(bm.end, m.start)); }); if (ws.length >= 2) f.push(F({ p: "S", rule: "twice", spans: [ws[1]], title: L.twice.t, weight: 9, why: L.twice.w, suggestion: L.twice.s(ws[1].text) })); })();
+  /* T, G/W/D, ISO */`,
+  ],
+  [
+    "D11b: German message",
+    'vmiss: { t: "Nutzen fehlt"',
+    'twice: { t: "Zwei Stories in einem Text", w: "Der Text enthält die Vorlage mehr als einmal. Jede Story sollte einzeln geschätzt, priorisiert und geliefert werden können.", s: function (w) { return "Teile den Text in zwei Stories – ab „" + w + "“."; } }, vmiss: { t: "Nutzen fehlt"',
+  ],
+  [
+    "D11c: English message",
+    'vmiss: { t: "Benefit missing"',
+    'twice: { t: "Two stories in one text", w: "The text contains the template more than once. Each story should be estimated, prioritised and delivered on its own.", s: function (w) { return "Split the text into two stories – starting at “" + w + "”."; } }, vmiss: { t: "Benefit missing"',
+  ],
 ];
 
 const original = slice('var LB = "', "/* ===== UI-Hilfen");
