@@ -81,4 +81,7 @@ export const CORPUS: { story: string; crit: string }[] = [
   // D6 (#21): superlatives become a question, no placeholder
   { story: "Als Admin möchte ich immer alle Rechnungen schnell exportieren, damit ich die beste Übersicht habe.", crit: "Gegeben jede Rechnung, wenn ich exportiere, dann sehe ich maximal 100 Zeilen." },
   { story: "As an admin, I always want to export every invoice quickly, so that I have the best overview.", crit: "" },
+  // D7 (#22): comparison with a number in its clause or inside a condition
+  { story: "Als Sachbearbeiterin möchte ich Dateien mit 5 MB oder weniger hochladen, damit ich Belege schneller ablege.", crit: "Gegeben eine Liste, wenn mehr Nutzer angemeldet sind, dann lädt die Liste schneller." },
+  { story: "As a clerk, I want to upload files of 5 MB or less, so that I can file receipts.", crit: "If less space is free, a warning appears.\nGiven 3 invoices, when I filter, then I see more." },
 ];

@@ -127,6 +127,19 @@ export const DEVIATIONS: [string, string, string][] = [
     'superl: { t: "Superlative or sweeping claim", w: "Superlatives and words like “every” or “always” are untestable or unbounded.", s: function (w) { return "Narrow down “" + w + "”: which cases exactly, which maximum or minimum?"; } },',
     'superl: { t: "Superlative or sweeping claim?", w: "Superlatives and words like “every” or “always” are often intended – but sometimes unbounded and untestable.", s: function (w) { return "Does “" + w + "” really hold without exception? Then it is fine. Otherwise narrow it down: which cases exactly, which maximum or minimum?"; } },',
   ],
+  [
+    "D7a: clause helpers (also used by D8)",
+    "function smells(L, text, field) {",
+    `function clauseAt(text, start, end) { var re = /[,;:.!?\\n]|(?<![\\p{L}])(?:dann|then)(?![\\p{L}])/giu, a = 0, b = text.length, m; while ((m = re.exec(text)) !== null) { if (m.index + m[0].length <= start) a = m.index + m[0].length; else if (m.index >= end) { b = m.index; break; } } return { start: a, end: b }; }
+function inCondition(text, start, end) { var c = clauseAt(text, start, end); return /(?<![\\p{L}])(?:wenn|falls|sobald|sofern|solange|gegeben|angenommen|if|when|whenever|once|as long as|given|unless)(?![\\p{L}])/iu.test(text.slice(c.start, start)); }
+function numberInClause(text, start, end) { var c = clauseAt(text, start, end); return /\\d/.test(text.slice(c.start, c.end)); }
+function smells(L, text, field) {`,
+  ],
+  [
+    "D7b: no comparison finding with a number in its clause or inside a condition",
+    'if (rule === "comp" && /\\s(als|than)\\s/iu.test(text.slice(m.end, m.end + 30))) return;',
+    'if (rule === "comp" && /\\s(als|than)\\s/iu.test(text.slice(m.end, m.end + 30))) return; if (rule === "comp" && (numberInClause(text, m.start, m.end) || inCondition(text, m.start, m.end))) return;',
+  ],
 ];
 
 const original = slice('var LB = "', "/* ===== UI-Hilfen");
