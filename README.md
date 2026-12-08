@@ -183,5 +183,10 @@ Deviations from the original brief:
   pronouns do change how readers understand requirements (Frattini et al. 2024), so the rule stays. Applied to the
   oracle as `D9a`–`D9c` ([#24](https://github.com/sh4rkfx/MyStoryLinter/issues/24)). The example preset
   „beispiel“ now gives 11 findings and 1 question instead of 12 findings.
+- **D10** – new rule „Mehr als Rolle, Wunsch und Nutzen“ (QUS „minimal“, principle Vorlage): text in round brackets,
+  text after „;“ and asides after a spaced dash („ – “, „ — “, „ - “, up to a closing dash or the sentence end) in the
+  story. Not reported: brackets inside a word („Sachbearbeiter(in)“), hyphens in words, the criteria field. Basis: such
+  additions are frequent, and 70 % of AQUSA's minimal findings were relevant (Lucassen et al., REJ 2016). Not in the
+  prototype; added to the oracle as `D10a`–`D10c` ([#26](https://github.com/sh4rkfx/MyStoryLinter/issues/26)).
 - The prototype contains 45 generic roles and 50 want formulas (the brief mentions 40 and 43). The prototype wins; D5 adds
   12 want formulas (62 in total).
