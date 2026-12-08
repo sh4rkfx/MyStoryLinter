@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.6.9] – 2026-12-08
+
+Story: [#22 Language: no comparison finding with a number or in a condition](https://github.com/sh4rkfx/MyStoryLinter/issues/22)
+
+### Changed
+- „Vergleich ohne Bezug“ / “Comparison without reference” is no longer reported when a number stands in the same clause („5 MB oder weniger“) or inside a condition („Wenn mehr Nutzer angemeldet sind, …“). The „dann“/„then“ part is still checked.
+- Documented deviation **D7** (README); the oracle applies it, and two corpus cases cover it.
+
 ## [0.6.8] – 2026-12-08
 
 Story: [#21 Language: superlatives become a question](https://github.com/sh4rkfx/MyStoryLinter/issues/21)

@@ -165,5 +165,11 @@ Deviations from the original brief:
   questions add no placeholder to the improved version. Basis: Smella confirmed 49 % of superlative findings (Femmer
   et al. 2017); for quantifiers like „alle“ there is no separate value, so including them is a judgement. Applied to the
   oracle as `D6a`–`D6f` ([#21](https://github.com/sh4rkfx/MyStoryLinter/issues/21)).
+- **D7** – comparison without reference: besides „als/than“, LintMyStory also skips a comparison when a number stands in
+  the same clause („5 MB oder weniger“) or when the clause is a condition („wenn/falls/sobald/sofern/solange/gegeben/
+  angenommen“, „if/when/whenever/once/as long as/given/unless“ before it). Clauses end at „, ; : . ! ?“, a line break,
+  „dann“ or „then“, so the result part after a condition is still checked. Basis: in Smella (Femmer et al. 2017) 48 %
+  of comparison findings were relevant, and about half of the false positives were conditions or comparisons with a
+  fixed number. Applied to the oracle as `D7a`/`D7b` ([#22](https://github.com/sh4rkfx/MyStoryLinter/issues/22)).
 - The prototype contains 45 generic roles and 50 want formulas (the brief mentions 40 and 43). The prototype wins; D5 adds
   12 want formulas (62 in total).
