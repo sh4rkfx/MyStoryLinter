@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.10.1] – 2026-12-08
+
+Story: [#30 Principle cards list the checks as they are now](https://github.com/sh4rkfx/MyStoryLinter/issues/30)
+
+### Fixed
+- The cards in „Die Prinzipien“ / “The principles” list the checks as the tool performs them: brackets and notes (Vorlage), „siehe PROJ-123“ (I), and/or only for activities and two stories in one text (S), duplicated criteria (T), and the weighting of superlatives, comparisons, negations and pronouns (Sprache).
+
 ## [0.10.0] – 2026-12-08
 
 Story: [#29 New rule: duplicated acceptance criterion](https://github.com/sh4rkfx/MyStoryLinter/issues/29)
