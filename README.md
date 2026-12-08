@@ -192,5 +192,9 @@ Deviations from the original brief:
   after the benefit keyword a formula only counts in a new sentence, so „damit …, und so kann ich …“ stays one story.
   The second formula is marked. Not in the prototype; added to the oracle as `D11a`–`D11c`
   ([#27](https://github.com/sh4rkfx/MyStoryLinter/issues/27)).
+- **D12** – dependency question also for a Jira key or a number of at least 4 digits after a reference word („siehe“,
+  „vgl.“, „wie in“, „wie bei“, „see“, „cf.“, „as in“): „siehe 98059“, „wie in PROJ-123“. Numbers with a unit or percent
+  („siehe 2000 Zeilen“) are quantities and do not count. Basis: QUS treats such references as dependency signals
+  (Lucassen et al., REJ 2016). Applied to the oracle as `D12` ([#28](https://github.com/sh4rkfx/MyStoryLinter/issues/28)).
 - The prototype contains 45 generic roles and 50 want formulas (the brief mentions 40 and 43). The prototype wins; D5 adds
   12 want formulas (62 in total).
