@@ -1,3 +1,4 @@
+import { analyze } from "../..";
 import { ofRule, findings, GOOD_DE, GOOD_EN, GOOD_CRIT_DE, GOOD_CRIT_EN } from "../../__tests__/run";
 import type { RuleId } from "../../types";
 
@@ -7,7 +8,7 @@ const EN = (want: string) => `As a clerk, I want to ${want}, so that I can answe
 describe("rule: language criteria", () => {
   it.each<[RuleId, string, string, string]>([
     ["vague", "Rechnungen schnell exportieren", "schnell", "Vages Wort"],
-    ["superl", "immer alle Rechnungen exportieren", "immer", "Superlativ oder Pauschalaussage"],
+    ["superl", "immer alle Rechnungen exportieren", "immer", "Superlativ oder Pauschalaussage?"],
     ["comp", "Rechnungen einfacher exportieren", "einfacher", "Vergleich ohne Bezug"],
     ["loop", "Rechnungen wenn möglich exportieren", "wenn möglich", "Schlupfloch"],
     ["open", "Rechnungen, Gutschriften usw. exportieren", "usw.", "Offenes Ende"],
@@ -24,7 +25,7 @@ describe("rule: language criteria", () => {
 
   it.each<[RuleId, string, string, string]>([
     ["vague", "export invoices quickly", "quickly", "Vague word"],
-    ["superl", "export every invoice", "every", "Superlative or sweeping claim"],
+    ["superl", "export every invoice", "every", "Superlative or sweeping claim?"],
     ["comp", "export invoices faster", "faster", "Comparison without reference"],
     ["loop", "export invoices if possible", "if possible", "Loophole"],
     ["open", "export invoices, credits etc.", "etc.", "Open-ended list"],
@@ -74,5 +75,35 @@ describe("rule: language criteria", () => {
   it("clean text → no language finding (DE, EN)", () => {
     expect(findings(GOOD_DE, GOOD_CRIT_DE).filter((f) => f.principle === "sprache")).toEqual([]);
     expect(findings(GOOD_EN, GOOD_CRIT_EN).filter((f) => f.principle === "sprache")).toEqual([]);
+  });
+});
+
+describe("D6 – superlatives become a question (#21)", () => {
+  it("superlative or sweeping word → question, not a finding (DE, EN)", () => {
+    for (const [s, w] of [[DE("immer die beste Vorlage nutzen"), "immer"], [EN("always use the best template"), "always"]]) {
+      const f = ofRule(s, "", "superl");
+      expect(f.length, s).toBeGreaterThan(0);
+      expect(f.every((x) => x.kind === "frage"), s).toBe(true);
+      expect(f[0].spans[0].text).toBe(w);
+    }
+  });
+
+  it("why and suggestion are phrased as a question that allows an intended word", () => {
+    const [de] = ofRule(DE("alle Rechnungen exportieren"), "", "superl");
+    expect(de.why).toBe("Superlative und Wörter wie „alle“ oder „immer“ sind oft gewollt – manchmal aber unbegrenzt und nicht prüfbar.");
+    expect(de.suggestion).toBe("Gilt „alle“ wirklich ohne Ausnahme? Dann passt es. Sonst grenze ein: Welche Fälle genau, welcher Höchst- oder Mindestwert?");
+    const [en] = ofRule(EN("export every invoice"), "", "superl");
+    expect(en.suggestion).toBe("Does “every” really hold without exception? Then it is fine. Otherwise narrow it down: which cases exactly, which maximum or minimum?");
+  });
+
+  it("a language question adds no placeholder to the improved version; a language finding still does", () => {
+    const r = analyze(DE("alle Rechnungen schnell exportieren"), "");
+    expect(r.improved!.story).not.toContain("[eingrenzen]");
+    expect(r.improved!.story).toContain("schnell [messbar machen]");
+  });
+
+  it("negative: no superlative → no question", () => {
+    expect(ofRule(GOOD_DE, GOOD_CRIT_DE, "superl")).toEqual([]);
+    expect(ofRule(GOOD_EN, GOOD_CRIT_EN, "superl")).toEqual([]);
   });
 });
