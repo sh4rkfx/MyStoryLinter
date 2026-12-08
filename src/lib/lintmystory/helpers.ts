@@ -62,3 +62,30 @@ export function oneFormat(g: string, f: string): string {
   if (fm.length < 2) return g;
   return g.slice(0, fm[0].start) + f + g.slice(fm[fm.length - 1].end);
 }
+
+/* D7/D8: clauses end at , ; : . ! ? a line break, „dann“ or „then“. */
+const CLAUSE_END = /[,;:.!?\n]|(?<![\p{L}])(?:dann|then)(?![\p{L}])/giu;
+const CONDITION = /(?<![\p{L}])(?:wenn|falls|sobald|sofern|solange|gegeben|angenommen|if|when|whenever|once|as long as|given|unless)(?![\p{L}])/iu;
+
+/** The clause around [start, end) as a range of `text`. */
+export function clauseAt(text: string, start: number, end: number): { start: number; end: number } {
+  let a = 0, b = text.length;
+  for (const m of text.matchAll(CLAUSE_END)) {
+    const i = m.index!;
+    if (i + m[0].length <= start) a = i + m[0].length;
+    else if (i >= end) { b = i; break; }
+  }
+  return { start: a, end: b };
+}
+
+/** Does a condition word („wenn“, „gegeben“, „if“, „given“ …) stand in the same clause before `start`? */
+export function inCondition(text: string, start: number, end: number): boolean {
+  const c = clauseAt(text, start, end);
+  return CONDITION.test(text.slice(c.start, start));
+}
+
+/** Does a number stand in the same clause? */
+export function numberInClause(text: string, start: number, end: number): boolean {
+  const c = clauseAt(text, start, end);
+  return /\d/.test(text.slice(c.start, c.end));
+}

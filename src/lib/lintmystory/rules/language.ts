@@ -2,6 +2,7 @@
    open ends, negations, buzzwords, incomplete references, unclear pronouns at the start of a sentence. */
 import { W } from "../wordlists";
 import { all, wre } from "../util";
+import { inCondition, numberInClause } from "../helpers";
 import type { Field, Kind, SmellRule } from "../types";
 import type { Messages } from "../messages/types";
 import { draft, type Draft } from "./context";
@@ -13,6 +14,8 @@ export function language(L: Messages, text: string, field: Field): Draft[] {
   const add = (list: readonly string[], rule: Exclude<SmellRule, "pron">, sug: (w: string) => string, weight = 3, kind: Kind = "hinweis") => {
     all(text, wre(list)).forEach((m) => {
       if (rule === "comp" && /\s(als|than)\s/iu.test(text.slice(m.end, m.end + 30))) return;
+      /* D7 (#22): a comparison with a number in its clause, or inside a condition, has its reference (Femmer et al. 2017). */
+      if (rule === "comp" && (numberInClause(text, m.start, m.end) || inCondition(text, m.start, m.end))) return;
       out.push(draft({ principle: "sprache", rule, kind, field, spans: [m], title: L[rule].t, weight, why: L[rule].w, suggestion: sug(m.text) }));
     });
   };
