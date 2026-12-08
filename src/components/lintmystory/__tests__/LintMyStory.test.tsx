@@ -55,7 +55,7 @@ describe("page /lintmystory – input", () => {
     fill(story, B.story);
     fill(crit, B.crit);
     fireEvent.keyDown(crit, { key: "Enter", ctrlKey: true });
-    expect(screen.getByTestId("summary")).toHaveTextContent("12 Hinweise, keine Fragen zur Selbstprüfung");
+    expect(screen.getByTestId("summary")).toHaveTextContent("11 Hinweise, 1 Frage zur Selbstprüfung");
     fill(story, PRESETS.gut.story);
     fill(crit, PRESETS.gut.crit);
     fireEvent.keyDown(story, { key: "Enter", metaKey: true });

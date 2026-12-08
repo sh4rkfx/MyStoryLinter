@@ -145,6 +145,22 @@ function smells(L, text, field) {`,
     "if (rule === \"comp\" && (numberInClause(text, m.start, m.end) || inCondition(text, m.start, m.end))) return;",
     "if (rule === \"comp\" && (numberInClause(text, m.start, m.end) || inCondition(text, m.start, m.end))) return; if (rule === \"neg\" && inCondition(text, m.start, m.end)) return;",
   ],
+  [
+    "D9a: German pronoun – expletive „es“ skipped, question unless ≥ 2 nouns precede",
+    'out.push(F({ p: "sprache", rule: "pron", field: field, spans: [sp], title: L.pron.t,',
+    `var kind = "hinweis"; if (/^(es|dies)$/iu.test(sp.text)) { if (/^es\\s+(?:gibt|geht\\s+um|handelt\\s+sich|(?:ist|sind|soll|sollte|muss|müsste|kann|könnte|wird|wäre)(?![\\p{L}])[^.!?\\n]*(?<![\\p{L}])(?:möglich|nötig|notwendig|erforderlich|wichtig)(?![\\p{L}]))/iu.test(text.slice(sp.start).split(/[.!?\\n]/u)[0])) return; var prev = text.slice(0, m.start).replace(/[\\s.!?]+$/u, ""); var sen = prev.slice(Math.max(prev.lastIndexOf("."), prev.lastIndexOf("!"), prev.lastIndexOf("?"), prev.lastIndexOf("\\n")) + 1); var ws = sen.match(/[\\p{L}\\p{N}][\\p{L}\\p{N}-]*/gu) || []; if (ws.slice(1).filter(function (w) { return /^\\p{Lu}/u.test(w); }).length < 2) kind = "frage"; }
+    out.push(F({ p: "sprache", rule: "pron", kind: kind, field: field, spans: [sp], title: kind === "frage" ? L.pron.tq : L.pron.t,`,
+  ],
+  [
+    "D9b: German question title",
+    'pron: { t: "Unklares Pronomen", w:',
+    'pron: { t: "Unklares Pronomen", tq: "Unklares Pronomen?", w:',
+  ],
+  [
+    "D9c: English question title (type only; English stays a finding)",
+    'pron: { t: "Unclear pronoun", w:',
+    'pron: { t: "Unclear pronoun", tq: "Unclear pronoun?", w:',
+  ],
 ];
 
 const original = slice('var LB = "', "/* ===== UI-Hilfen");

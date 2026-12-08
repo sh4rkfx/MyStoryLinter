@@ -32,7 +32,7 @@ describe("chips", () => {
 
 describe("summary and lead", () => {
   it("summary in words, no score", () => {
-    expect(summary(analyze(PRESETS.beispiel.story, PRESETS.beispiel.crit), "de")).toBe("12 Hinweise, keine Fragen zur Selbstprüfung");
+    expect(summary(analyze(PRESETS.beispiel.story, PRESETS.beispiel.crit), "de")).toBe("11 Hinweise, 1 Frage zur Selbstprüfung");
     expect(summary(analyze(PRESETS.gut.story, PRESETS.gut.crit), "de")).toBe("Keine Hinweise, 1 Frage zur Selbstprüfung");
     expect(summary(analyze(PRESETS.gutEn.story, PRESETS.gutEn.crit), "en")).toBe("No findings, 1 question for self-review");
   });

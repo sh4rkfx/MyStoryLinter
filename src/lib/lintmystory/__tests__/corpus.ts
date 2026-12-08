@@ -87,4 +87,7 @@ export const CORPUS: { story: string; crit: string }[] = [
   // D8 (#23): negation in a condition or precondition
   { story: "Als Sachbearbeiterin möchte ich Rechnungen erneut senden, falls keine Antwort kommt, damit nichts liegen bleibt.", crit: "Gegeben ich bin nicht angemeldet, wenn ich speichere, dann wird nichts gespeichert und keine Meldung erscheint." },
   { story: "As a clerk, I want to resend invoices if no answer arrives, so that nothing is left behind.", crit: "Given I am not logged in, when an invoice is never opened, then the form is not stored." },
+  // D9 (#24): German pronoun – expletive skipped, question unless two nouns precede
+  { story: "Als Sachbearbeiterin möchte ich Rechnungen exportieren, damit ich sie ablegen kann. Es gibt bereits eine Vorlage.", crit: "Die Rechnung wird erstellt. Es wird gespeichert.\nGegeben eine Rechnung und ein Kunde, wenn ich exportiere, dann sehe ich die Datei. Dies wird protokolliert." },
+  { story: "Es ist wichtig, dass Rechnungen exportiert werden.", crit: "The invoice is created. It is stored." },
 ];
