@@ -204,7 +204,11 @@ Deviations from the original brief:
   first „Dann/Then“. Keywords count only as whole words („gegebenenfalls“, „whenever“ do not). Basis: gherkin-lint
   checks the logical keyword order. Not in the prototype; added to the oracle as `D14a`–`D14c`
   ([#31](https://github.com/sh4rkfx/MyStoryLinter/issues/31)).
-- „Die Prinzipien“ / “The principles”: the lists of automatic checks on the cards follow D4, D6–D8 and D10–D14 and
+- **D15** – new question „Mehr als ein Auslöser?“ (principle G/W/D): two or more „wenn/sobald/when“ (whole words, after
+  the first „Gegeben/Given“) in one criterion; „wenn möglich/nötig/erforderlich“ do not count. A question, because some
+  teams write several triggers on purpose. Basis: gherkin-lint can limit a scenario to one „When“. Not in the
+  prototype; added to the oracle as `D15a`–`D15c` ([#32](https://github.com/sh4rkfx/MyStoryLinter/issues/32)).
+- „Die Prinzipien“ / “The principles”: the lists of automatic checks on the cards follow D4, D6–D8 and D10–D15 and
   therefore differ from the prototype ([#30](https://github.com/sh4rkfx/MyStoryLinter/issues/30)).
 - The prototype contains 45 generic roles and 50 want formulas (the brief mentions 40 and 43). The prototype wins; D5 adds
   12 want formulas (62 in total).

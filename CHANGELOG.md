@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.12.0] – 2026-12-08
+
+Story: [#32 G/W/D: question for more than one trigger per criterion](https://github.com/sh4rkfx/MyStoryLinter/issues/32)
+
+### Added
+- Question „Mehr als ein Auslöser?“ / “More than one trigger?” when a criterion names two or more triggers („wenn“, „sobald“, „when“). The G/W/D card lists the check.
+- Documented deviation **D15** (README); the oracle applies it, and two corpus cases cover it.
+
 ## [0.11.0] – 2026-12-08
 
 Story: [#31 G/W/D: parts in the order Given → When → Then](https://github.com/sh4rkfx/MyStoryLinter/issues/31)
