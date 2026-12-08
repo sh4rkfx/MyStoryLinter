@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.6.10] – 2026-12-08
+
+Story: [#23 Language: no negation finding in a condition or precondition](https://github.com/sh4rkfx/MyStoryLinter/issues/23)
+
+### Changed
+- „Verneinung“ / “Negation” is no longer reported in a condition or precondition („Gegeben ich bin nicht angemeldet“, „wenn kein Netz besteht“, “if no answer arrives”). The „dann“/„then“ part is still checked.
+- Documented deviation **D8** (README); the oracle applies it, and two corpus cases cover it.
+
 ## [0.6.9] – 2026-12-08
 
 Story: [#22 Language: no comparison finding with a number or in a condition](https://github.com/sh4rkfx/MyStoryLinter/issues/22)

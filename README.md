@@ -171,5 +171,9 @@ Deviations from the original brief:
   „dann“ or „then“, so the result part after a condition is still checked. Basis: in Smella (Femmer et al. 2017) 48 %
   of comparison findings were relevant, and about half of the false positives were conditions or comparisons with a
   fixed number. Applied to the oracle as `D7a`/`D7b` ([#22](https://github.com/sh4rkfx/MyStoryLinter/issues/22)).
+- **D8** – negation: not reported inside a condition (same clauses and condition words as D7), e.g. „Gegeben ich bin
+  nicht angemeldet“ or „wenn kein Netz besteht“; a precondition or trigger may be negative, the expected result should
+  not. Basis: in Smella (Femmer et al. 2017) 33 % of negation findings were relevant. Applied to the oracle as `D8`
+  ([#23](https://github.com/sh4rkfx/MyStoryLinter/issues/23)).
 - The prototype contains 45 generic roles and 50 want formulas (the brief mentions 40 and 43). The prototype wins; D5 adds
   12 want formulas (62 in total).
