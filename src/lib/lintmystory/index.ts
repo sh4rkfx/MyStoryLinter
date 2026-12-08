@@ -12,6 +12,7 @@ import { independent } from "./rules/independent";
 import { negotiable } from "./rules/negotiable";
 import { estimable } from "./rules/estimable";
 import { small } from "./rules/small";
+import { twice } from "./rules/twice";
 import { testable } from "./rules/testable";
 import { gwd } from "./rules/gwd";
 import { iso } from "./rules/iso";
@@ -42,7 +43,7 @@ export function analyze(story: string, criteria: string, opts?: AnalyzeOptions):
   const ctx: RuleContext = { story: s, criteria: c, lang, L, parsed: p, crit, whole: trimSpan(s, 0, s.length) };
   /* Order matters: ids carry the position and sorting is stable. */
   const drafts: Draft[] = [
-    ...template(ctx), ...minimal(ctx), ...valuable(ctx), ...independent(ctx), ...negotiable(ctx), ...estimable(ctx), ...small(ctx),
+    ...template(ctx), ...minimal(ctx), ...valuable(ctx), ...independent(ctx), ...negotiable(ctx), ...estimable(ctx), ...small(ctx), ...twice(ctx),
     ...testable(ctx), ...gwd(ctx), ...iso(ctx),
     ...language(L, s, "story"), ...language(L, c, "criteria"),
   ];
