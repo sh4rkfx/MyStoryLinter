@@ -93,6 +93,19 @@ export function ticketType(s: string, c: string): NonStory | null {
 }
 
 /** Recognise role, want and benefit – in the template and in free phrasings. */
+/**
+ * D3 (#17): a leading [tag], ticket key (ABC-123, #123, optionally with „:“) or list marker (-, *, •) is not part of
+ * the story. It is replaced by spaces of the same length, so every position still points into the original text.
+ * AQUSA's well-formed rule lost 56 of its 60 false positives to such prefixes (Lucassen et al., REJ 2016).
+ */
+const PREFIX = /^(?:\s*(?:\[[^\]\n]{1,40}\]|[A-Z][A-Z0-9]{1,9}-\d+:?|#\d+:?|[-*•])(?=\s))+/u;
+
+export function maskPrefix(s: string): string {
+  const m = PREFIX.exec(s);
+  if (!m || !s.slice(m[0].length).trim()) return s;
+  return m[0].replace(/[^\n]/g, " ") + s.slice(m[0].length);
+}
+
 export function parseStory(s: string): ParsedStory {
   const r: ParsedStory = { role: null, want: null, benefit: null, hasBenefitKw: false, benefitKw: "", wantOut: null, wantForm: "plain", transformed: false, clause: null };
   const rm = W.roleIntro.exec(s);

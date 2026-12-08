@@ -42,6 +42,11 @@ export const DEVIATIONS: [string, string, string][] = [
     "out.push({ text: L.imp.action(conj(lang, clean)), from: clean });",
     "{ if (lang === \"de\" && !isVerbDe(clean.split(/\\s+/).pop())) { if (!crit.length) out.push({ text: L.imp.goal(clean), from: clean }); } else out.push({ text: L.imp.action(conj(lang, clean)), from: clean }); }",
   ],
+  [
+    "D3: leading [tag], ticket key or list marker is masked before the story is checked",
+    'var s = story || "", c = critText || "";',
+    'var s = (function (t) { var m = /^(?:\\s*(?:\\[[^\\]\\n]{1,40}\\]|[A-Z][A-Z0-9]{1,9}-\\d+:?|#\\d+:?|[-*•])(?=\\s))+/u.exec(t); if (!m || !t.slice(m[0].length).trim()) return t; return m[0].replace(/[^\\n]/g, " ") + t.slice(m[0].length); })(story || ""), c = critText || "";',
+  ],
 ];
 
 const original = slice('var LB = "', "/* ===== UI-Hilfen");

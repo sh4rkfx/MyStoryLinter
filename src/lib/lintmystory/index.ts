@@ -2,7 +2,7 @@
 import type { AnalyzeOptions, Finding, Result } from "./types";
 import { detectLang } from "./lang";
 import { MSG } from "./messages";
-import { parseCriteria, parseStory, ticketType } from "./parse";
+import { maskPrefix, parseCriteria, parseStory, ticketType } from "./parse";
 import { trimSpan } from "./util";
 import type { Draft, RuleContext } from "./rules/context";
 import { template } from "./rules/template";
@@ -25,7 +25,7 @@ export function sortFindings(f: Finding[]): Finding[] {
 }
 
 export function analyze(story: string, criteria: string, opts?: AnalyzeOptions): Result {
-  const s = story || "";
+  const s = maskPrefix(story || "");
   const c = criteria || "";
   const res: Result = { findings: [], parsed: null, crit: [], hasStory: s.trim().length > 0, hasCrit: false, lang: "de", spidr: [], implicit: [], improved: null };
   if (!res.hasStory) return res;

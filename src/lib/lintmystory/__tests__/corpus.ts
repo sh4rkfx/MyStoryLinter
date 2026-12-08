@@ -57,4 +57,10 @@ export const CORPUS: { story: string; crit: string }[] = [
   { story: "Ich will einen roten Button!", crit: "" },
   { story: "Ich will einen roten Button!", crit: "Der Button soll rot sein" },
   { story: "Als Kundin möchte ich einen Export, damit ich Zeit spare.", crit: "" },
+  // D3 (#17): leading tag, ticket key or list marker
+  { story: "[Analytics] Als Marketing-Analystin möchte ich Kampagnen vergleichen, damit ich Budget umschichten kann.", crit: "" },
+  { story: "* As a marketing analyst, I want to compare campaigns, so that I can shift budget.", crit: "" },
+  { story: "PROJ-123: Als Disponentin möchte ich Touren planen und Fahrer zuweisen und Fahrzeuge buchen.", crit: "" },
+  { story: "#42 Ich will einen roten Button!", crit: "Der Button soll rot sein" },
+  { story: "-5 Grad sollen angezeigt werden", crit: "" },
 ];
