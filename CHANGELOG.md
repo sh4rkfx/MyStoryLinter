@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.11.0] – 2026-12-08
+
+Story: [#31 G/W/D: parts in the order Given → When → Then](https://github.com/sh4rkfx/MyStoryLinter/issues/31)
+
+### Added
+- Rule „Reihenfolge Gegeben → Wenn → Dann“ / “Order Given → When → Then”: a criterion that names all three parts in another order is pointed out, with the template to reorder it. The G/W/D card lists the check.
+- Documented deviation **D14** (README); the oracle applies it, and two corpus cases cover it.
+
 ## [0.10.1] – 2026-12-08
 
 Story: [#30 Principle cards list the checks as they are now](https://github.com/sh4rkfx/MyStoryLinter/issues/30)
