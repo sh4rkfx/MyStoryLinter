@@ -37,7 +37,7 @@ export interface Messages {
   neg: WithArg;
   buzz: WithArg;
   incref: WithArg;
-  pron: { t: string; w: Fn1; s: Fn1 };
+  pron: { t: string; tq: string; w: Fn1; s: Fn1 };
   tags: Record<"vague" | "superl" | "comp" | "loop" | "open" | "neg" | "pron" | "incref" | "buzz", string>;
   story: (role: string, want: string, benefit: string, form: WantForm, kw?: string) => string;
   ph: { role: string; roleGeneric: string; want: string; benefit: string; benefitShort: string };

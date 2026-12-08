@@ -7,6 +7,17 @@ import type { Field, Kind, SmellRule } from "../types";
 import type { Messages } from "../messages/types";
 import { draft, type Draft } from "./context";
 
+/* D9 (#24): „Es gibt“, „Es geht um“, „Es handelt sich“, „Es ist/soll … möglich/wichtig …“ */
+const EXPLETIVE = /^es\s+(?:gibt|geht\s+um|handelt\s+sich|(?:ist|sind|soll|sollte|muss|müsste|kann|könnte|wird|wäre)(?![\p{L}])[^.!?\n]*(?<![\p{L}])(?:möglich|nötig|notwendig|erforderlich|wichtig)(?![\p{L}]))/iu;
+
+/** Nouns (capitalised words that do not start the sentence) in the sentence before position `at`. */
+function nounsBefore(text: string, at: number): number {
+  const prev = text.slice(0, at).replace(/[\s.!?]+$/u, "");
+  const sentence = prev.slice(Math.max(prev.lastIndexOf("."), prev.lastIndexOf("!"), prev.lastIndexOf("?"), prev.lastIndexOf("\n")) + 1);
+  const words = sentence.match(/[\p{L}\p{N}][\p{L}\p{N}-]*/gu) || [];
+  return words.slice(1).filter((w) => /^\p{Lu}/u.test(w)).length;
+}
+
 const EASE = /intuitiv|einfach|leicht|freundlich|easy|easily|simple|intuitive|friendly/;
 
 export function language(L: Messages, text: string, field: Field): Draft[] {
@@ -42,7 +53,13 @@ export function language(L: Messages, text: string, field: Field): Draft[] {
        the span would include „. “ (prototype marks „. Es“ instead of „Es“). */
     const lead = /^([.!?]\s+|\s*(?:[-*•]\s*)?)/u.exec(m.text)![0].length;
     const sp = { start: m.start + lead, end: m.end, text: m.text.slice(lead) };
-    out.push(draft({ principle: "sprache", rule: "pron", field, spans: [sp], title: L.pron.t, weight: 3, why: L.pron.w(sp.text), suggestion: L.pron.s(sp.text) }));
+    let kind: Kind = "hinweis";
+    if (/^(es|dies)$/iu.test(sp.text)) {
+      /* D9 (#24): German expletive „es“ is no pronoun; otherwise a finding only with ≥ 2 candidate nouns before. */
+      if (EXPLETIVE.test(text.slice(sp.start).split(/[.!?\n]/u)[0])) return;
+      if (nounsBefore(text, m.start) < 2) kind = "frage";
+    }
+    out.push(draft({ principle: "sprache", rule: "pron", kind, field, spans: [sp], title: kind === "frage" ? L.pron.tq : L.pron.t, weight: 3, why: L.pron.w(sp.text), suggestion: L.pron.s(sp.text) }));
   });
   return out;
 }

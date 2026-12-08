@@ -8,8 +8,8 @@ const count = (story: string, crit: string) => {
 };
 
 describe("golden: presets", () => {
-  it("beispiel: 12 findings, 0 questions", () => {
-    expect(count(PRESETS.beispiel.story, PRESETS.beispiel.crit)).toEqual({ hints: 12, questions: 0 });
+  it("beispiel: 11 findings, 1 question (D9: „Es“ without two nouns before is a question)", () => {
+    expect(count(PRESETS.beispiel.story, PRESETS.beispiel.crit)).toEqual({ hints: 11, questions: 1 });
     expect(analyze(PRESETS.beispiel.story, PRESETS.beispiel.crit).lang).toBe("de");
   });
 
