@@ -49,8 +49,8 @@ src/lib/lintmystory/      engine – pure TypeScript, no UI, no I/O
   wordlists.ts            all word lists DE + EN
   messages/de.ts, en.ts   all finding texts
   sources.ts              source and code per principle
-  rules/                  one pure function per rule (template, independent, negotiable, valuable, estimable,
-                          small, testable, gwd, iso, language)
+  rules/                  one pure function per rule (template, minimal, independent, negotiable, valuable,
+                          estimable, small, twice, testable, dupcrit, gwd, iso, language)
   __tests__/              unit, golden and differential tests
   principles.ts           contents of „Die Prinzipien“ (ISO 29148 section numbers still marked `TODO: verify`; INVEST link verified)
 src/components/lintmystory/
@@ -196,5 +196,8 @@ Deviations from the original brief:
   „vgl.“, „wie in“, „wie bei“, „see“, „cf.“, „as in“): „siehe 98059“, „wie in PROJ-123“. Numbers with a unit or percent
   („siehe 2000 Zeilen“) are quantities and do not count. Basis: QUS treats such references as dependency signals
   (Lucassen et al., REJ 2016). Applied to the oracle as `D12` ([#28](https://github.com/sh4rkfx/MyStoryLinter/issues/28)).
+- **D13** – new rule „Kriterium doppelt“ (QUS „unique“ applied to criteria, principle T): a criterion equal to an earlier
+  one, ignoring case, whitespace, list markers and closing punctuation; each repetition is marked once. Not in the
+  prototype; added to the oracle as `D13a`–`D13c` ([#29](https://github.com/sh4rkfx/MyStoryLinter/issues/29)).
 - The prototype contains 45 generic roles and 50 want formulas (the brief mentions 40 and 43). The prototype wins; D5 adds
   12 want formulas (62 in total).

@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.10.0] – 2026-12-08
+
+Story: [#29 New rule: duplicated acceptance criterion](https://github.com/sh4rkfx/MyStoryLinter/issues/29)
+
+### Added
+- Rule „Kriterium doppelt“ / “Criterion duplicated”: a criterion that repeats an earlier one (ignoring case, whitespace, list markers and closing punctuation) is pointed out once per repetition.
+- Documented deviation **D13** (README); the oracle applies it, and two corpus cases cover it.
+
+### Changed
+- README: the rule list names the new rule files `minimal`, `twice` and `dupcrit`.
+
 ## [0.9.0] – 2026-12-08
 
 Story: [#28 Dependency question for bare ticket numbers and Jira keys](https://github.com/sh4rkfx/MyStoryLinter/issues/28)
