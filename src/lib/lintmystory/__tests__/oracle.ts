@@ -161,6 +161,22 @@ function smells(L, text, field) {`,
     'pron: { t: "Unclear pronoun", w:',
     'pron: { t: "Unclear pronoun", tq: "Unclear pronoun?", w:',
   ],
+  [
+    "D10a: rule „minimal“ – brackets, notes after „;“, asides after a spaced dash",
+    "  /* V */",
+    `  (function () { var out = []; function sEnd(a) { var m = /[.!?\\n]/u.exec(s.slice(a)); return m ? a + m.index : s.length; } var m, re = /(?<=^|\\s)\\([^()\\n]+\\)/gu; while ((m = re.exec(s)) !== null) out.push({ start: m.index, end: m.index + m[0].length, text: m[0] }); re = /;/gu; while ((m = re.exec(s)) !== null) { var t = trimSpan(s, m.index + 1, sEnd(m.index + 1)); if (t) out.push(t); } var ds = all(s, /\\s[–—-]\\s/gu); for (var i = 0; i < ds.length; i++) { var a = ds[i].end, e = sEnd(a), cl = ds[i + 1] && ds[i + 1].start < e ? ds[i + 1].start : -1; var t2 = trimSpan(s, a, cl >= 0 ? cl : e); if (t2) out.push(t2); if (cl >= 0) i++; } out.sort(function (x, y) { return x.start - y.start; }).forEach(function (sp) { f.push(F({ p: "vorlage", rule: "minimal", spans: [sp], title: L.minimal.t, weight: 4, why: L.minimal.w, suggestion: L.minimal.s(sp.text) })); }); })();
+  /* V */`,
+  ],
+  [
+    "D10b: German message",
+    'vmiss: { t: "Nutzen fehlt"',
+    'minimal: { t: "Mehr als Rolle, Wunsch und Nutzen", w: "Klammern, Notizen und Lösungsdetails machen die Story länger, aber nicht klarer. Sie gehören in die Beschreibung oder in die Akzeptanzkriterien.", s: function (w) { return "Verschiebe „" + w + "“ in die Beschreibung oder in die Akzeptanzkriterien."; } }, vmiss: { t: "Nutzen fehlt"',
+  ],
+  [
+    "D10c: English message",
+    'vmiss: { t: "Benefit missing"',
+    'minimal: { t: "More than role, want and benefit", w: "Brackets, notes and solution details make the story longer, not clearer. They belong in the description or the acceptance criteria.", s: function (w) { return "Move “" + w + "” to the description or the acceptance criteria."; } }, vmiss: { t: "Benefit missing"',
+  ],
 ];
 
 const original = slice('var LB = "', "/* ===== UI-Hilfen");

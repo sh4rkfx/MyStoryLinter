@@ -6,6 +6,7 @@ import { maskPrefix, parseCriteria, parseStory, ticketType } from "./parse";
 import { trimSpan } from "./util";
 import type { Draft, RuleContext } from "./rules/context";
 import { template } from "./rules/template";
+import { minimal } from "./rules/minimal";
 import { valuable } from "./rules/valuable";
 import { independent } from "./rules/independent";
 import { negotiable } from "./rules/negotiable";
@@ -41,7 +42,7 @@ export function analyze(story: string, criteria: string, opts?: AnalyzeOptions):
   const ctx: RuleContext = { story: s, criteria: c, lang, L, parsed: p, crit, whole: trimSpan(s, 0, s.length) };
   /* Order matters: ids carry the position and sorting is stable. */
   const drafts: Draft[] = [
-    ...template(ctx), ...valuable(ctx), ...independent(ctx), ...negotiable(ctx), ...estimable(ctx), ...small(ctx),
+    ...template(ctx), ...minimal(ctx), ...valuable(ctx), ...independent(ctx), ...negotiable(ctx), ...estimable(ctx), ...small(ctx),
     ...testable(ctx), ...gwd(ctx), ...iso(ctx),
     ...language(L, s, "story"), ...language(L, c, "criteria"),
   ];
