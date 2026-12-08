@@ -162,3 +162,46 @@ describe("D8 – no negation finding in a condition or precondition (#23)", () =
     expect(en.map((f) => f.spans[0].text)).toEqual(["not"]);
   });
 });
+
+describe("D9 – German pronoun rule only for real ambiguity (#24)", () => {
+  const two = "Gegeben eine Rechnung und ein Kunde, wenn ich exportiere, dann sehe ich die Datei.";
+
+  it.each([
+    "Es gibt eine Übersicht aller offenen Posten.",
+    "Es geht um die Mahnstufe 2.",
+    "Es handelt sich um Sammelrechnungen.",
+    "Es soll möglich sein, Rechnungen zu exportieren.",
+    "Es ist wichtig, dass der Export 3 Spalten hat.",
+  ])("expletive „es“ → nothing: %s", (sentence) => {
+    expect(ofRule(GOOD_DE, sentence, "pron")).toEqual([]);
+    expect(ofRule(GOOD_DE, two + " " + sentence, "pron")).toEqual([]);
+  });
+
+  it("„Es“/„Dies“ after a sentence with two or more nouns → finding", () => {
+    for (const w of ["Es", "Dies"]) {
+      const f = ofRule(GOOD_DE, `${two} ${w} wird gespeichert.`, "pron");
+      expect(f, w).toHaveLength(1);
+      expect(f[0].kind).toBe("hinweis");
+      expect(f[0].title).toBe("Unklares Pronomen");
+      expect(f[0].spans[0].text).toBe(w);
+    }
+  });
+
+  it("„Es“ with at most one noun before, or at the start → question „Unklares Pronomen?“", () => {
+    for (const crit of ["Die Rechnung wird erstellt. Es wird gespeichert.", "Es wird gespeichert."]) {
+      const f = ofRule(GOOD_DE, crit, "pron");
+      expect(f, crit).toHaveLength(1);
+      expect(f[0].kind).toBe("frage");
+      expect(f[0].title).toBe("Unklares Pronomen?");
+    }
+  });
+
+  it("English unchanged: „It“/„This“ at the start of a sentence stays a finding", () => {
+    for (const crit of ["This is shown with 3 rows", "The invoice is created. It is stored."]) {
+      const f = ofRule(GOOD_EN, crit, "pron");
+      expect(f, crit).toHaveLength(1);
+      expect(f[0].kind).toBe("hinweis");
+      expect(f[0].title).toBe("Unclear pronoun");
+    }
+  });
+});
