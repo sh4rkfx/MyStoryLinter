@@ -153,4 +153,12 @@ Deviations from the original brief:
   Wunsch?“ / “Several things in the want?” (weight 3) appears instead. Basis: AQUSA's atomic rule had 51 % precision
   and improved by requiring a verb on both sides (Lucassen et al., REJ 2016). Known limit: word lists only, no
   part-of-speech tagger. Applied to the oracle as `D4a`–`D4e` ([#18](https://github.com/sh4rkfx/MyStoryLinter/issues/18)).
-- The prototype contains 45 generic roles and 50 want formulas (the brief mentions 40 and 43). The prototype wins.
+- **D5** – template variants: the prototype misses „I would like to be able to“, „I'd love to“, the „we … to be able
+  to“ forms, „soll ich“/„sollte ich“/„sollen wir“/„sollten wir“ and „, um sie ab**zu**legen“ (zu inside a separable verb
+  after a known prefix, only after a comma). It also takes a want formula from the benefit clause („I'd love to export
+  invoices so that I **can** file them“ → want „file them“). LintMyStory adds these 12 want formulas, accepts the
+  infixed „zu“ and skips a want formula that follows the benefit keyword without a comma or sentence end in between.
+  Basis: template deviations caused most false positives of AQUSA's well-formed rule (Lucassen et al., REJ 2016).
+  Applied to the oracle as `D5a`–`D5e` ([#20](https://github.com/sh4rkfx/MyStoryLinter/issues/20)).
+- The prototype contains 45 generic roles and 50 want formulas (the brief mentions 40 and 43). The prototype wins; D5 adds
+  12 want formulas (62 in total).

@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.6.7] – 2026-12-08
+
+Story: [#20 Story template: recognise common want and benefit variants](https://github.com/sh4rkfx/MyStoryLinter/issues/20)
+
+### Fixed
+- The want formulas „I would like to be able to“, „I'd like to be able to“, „I would love to“, „I'd love to“, „we want/need/would like to be able to“, „soll ich“, „sollte ich“, „sollen wir“ and „sollten wir“ are recognised.
+- „…, um sie abzulegen“ counts as benefit („zu“ inside a separable verb); „um 8 Uhr“ still does not.
+- A want formula in the benefit clause („so that I can …“) is no longer taken as the want.
+- Documented deviation **D5** (README); the oracle applies it, and six corpus cases cover it.
+
 ## [0.6.6] – 2026-12-08
 
 Story: [#18 „Zu groß“: count and/or only when they join activities](https://github.com/sh4rkfx/MyStoryLinter/issues/18)
