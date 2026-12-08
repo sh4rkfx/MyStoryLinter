@@ -17,8 +17,8 @@ export interface PrincipleInfo {
 export const URL = {
   tpl: "https://learn.mountaingoatsoftware.com/blog/why-the-three-part-user-story-template-works-so-well",
   ccc: "https://ronjeffries.com/xprog/articles/expcardconversationconfirmation",
-  // TODO: verify – INVEST link not checked against the original (see brief, section 8).
-  invest: "https://xp123.com/?p=67",
+  // Verified 2026-12-08 (#16): the old post-ID link redirects (301) here; the page declares this URL canonical.
+  invest: "https://xp123.com/invest-in-good-stories-and-smart-tasks/",
   smells: "https://arxiv.org/abs/1611.08847",
   bdd: "https://dannorth.net/introducing-bdd/",
   spidr: "https://mountaingoatsoftware.com/blog/five-simple-but-powerful-ways-to-split-user-stories",
