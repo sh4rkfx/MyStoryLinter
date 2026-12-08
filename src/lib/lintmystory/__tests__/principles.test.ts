@@ -67,3 +67,11 @@ describe("principles – checks match the rules (#30)", () => {
     expect(en).toContain("negations (not in a condition)");
   });
 });
+
+describe("principles – G/W/D card lists the Prio-3 checks (#31, #32)", () => {
+  const checks = (lang: "de" | "en", code: string) => PRINCIPLES[lang].find((p) => p.code === code)!.checks.join(" | ");
+  it("order Given → When → Then (#31)", () => {
+    expect(checks("de", "G/W/D")).toContain("Reihenfolge Gegeben → Wenn → Dann");
+    expect(checks("en", "G/W/T")).toContain("order Given → When → Then");
+  });
+});

@@ -104,4 +104,7 @@ export const CORPUS: { story: string; crit: string }[] = [
   // D13 (#29): duplicated acceptance criterion
   { story: "Als Sachbearbeiterin möchte ich Rechnungen exportieren, damit ich sie ablege.", crit: "Die Datei enthält 3 Zeilen.\nDer Export dauert höchstens 2 Sekunden.\n- die datei enthält  3 Zeilen\nDie Datei enthält 3 Zeilen" },
   { story: "As a clerk, I want to export invoices, so that I can file them.", crit: "The file has 3 rows.\nThe file has 4 rows.\nThe file has 3 rows!" },
+  // D14 (#31): Given → When → Then out of order
+  { story: "Als Sachbearbeiterin möchte ich Rechnungen exportieren, damit ich sie ablege.", crit: "Wenn ich exportiere, dann sehe ich 3 Zeilen, gegeben 3 Rechnungen.\nGegeben 3 Rechnungen, wenn ich exportiere, dann sehe ich 3 Zeilen gegebenenfalls sortiert." },
+  { story: "As a clerk, I want to export invoices, so that I can file them.", crit: "When I export, given 3 invoices, then I see 3 rows.\nGiven 3 invoices, when I export, then I see 3 rows whenever I reload." },
 ];

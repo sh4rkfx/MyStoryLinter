@@ -214,6 +214,23 @@ function smells(L, text, field) {`,
     'vmiss: { t: "Benefit missing"',
     'dupcrit: { t: "Criterion duplicated", w: "The same criterion appears more than once. That lengthens the list without testing anything more.", s: function (w) { return "Delete the repetition of “" + w + "”."; } }, vmiss: { t: "Benefit missing"',
   ],
+  [
+    "D14a: rule „gwdorder“ – Given → When → Then out of order (whole words)",
+    "    crit.forEach(function (k) {\n      var cj = all(k.text, wre(W.singConj));",
+    `    crit.forEach(function (k) { function kw(w) { return new RegExp("(?<![\\\\p{L}])(?:" + w + ")(?![\\\\p{L}])", "iu").exec(k.text); } var g = kw("gegeben|angenommen|given"), w = kw("wenn|sobald|when"), t = kw("dann|then"); if (g && w && t && !(g.index < w.index && w.index < t.index)) f.push(F({ p: "gwd", rule: "gwdorder", field: "criteria", spans: [k], title: L.gwdorder.t, weight: 5, why: L.gwdorder.w, suggestion: L.gwdorder.s })); });
+    crit.forEach(function (k) {
+      var cj = all(k.text, wre(W.singConj));`,
+  ],
+  [
+    "D14b: German message",
+    'vmiss: { t: "Nutzen fehlt"',
+    'gwdorder: { t: "Reihenfolge Gegeben → Wenn → Dann", w: "Das Kriterium nennt alle drei Teile, aber nicht in dieser Reihenfolge. Leser erwarten erst die Ausgangslage, dann den Auslöser, zuletzt das Ergebnis.", s: "Stelle das Kriterium um: „Gegeben [Ausgangslage], wenn [Auslöser], dann [Ergebnis].“" }, vmiss: { t: "Nutzen fehlt"',
+  ],
+  [
+    "D14c: English message",
+    'vmiss: { t: "Benefit missing"',
+    'gwdorder: { t: "Order Given → When → Then", w: "The criterion names all three parts, but not in this order. Readers expect the starting point first, then the trigger, then the result.", s: "Reorder the criterion: “Given [starting point], when [trigger], then [result].”" }, vmiss: { t: "Benefit missing"',
+  ],
 ];
 
 const original = slice('var LB = "', "/* ===== UI-Hilfen");

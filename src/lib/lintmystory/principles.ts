@@ -1,5 +1,5 @@
 /* Contents of „Die Prinzipien“ / „The principles“. Copied verbatim from the prototype (`PRINCIPLES`, `URL`), except the
-   INVEST link (#16) and the `checks` lists, which follow the deviations D4, D6–D8 and D10–D13 (#30). */
+   INVEST link (#16) and the `checks` lists, which follow the deviations D4, D6–D8 and D10–D14 (#30, #31). */
 import type { Lang } from "./types";
 
 export interface PrincipleInfo {
@@ -78,7 +78,7 @@ export const PRINCIPLES: Record<Lang, PrincipleInfo[]> = {
       source: "ISO/IEC/IEEE 29148:2018, Abschnitt 5.2.7; Femmer, Méndez Fernández, Wagner, Eder, „Rapid quality assurance with Requirements Smells“, Journal of Systems and Software 123, 2017" },
     { code: "G/W/D", name: "Gegeben / Wenn / Dann", url: URL.bdd,
       text: "Jedes Kriterium beschreibt ein Szenario: Gegeben eine Ausgangslage, wenn ein Ereignis eintritt, dann ein beobachtbares Ergebnis. So wird es direkt zum Testfall und ist für Fachseite und Entwicklung gleich lesbar. Die Ausgangslage soll genau den nötigen Kontext nennen, nicht mehr.",
-      checks: ["alle drei Teile vorhanden", "Ergebnis beobachtbar"],
+      checks: ["alle drei Teile vorhanden", "Reihenfolge Gegeben → Wenn → Dann", "Ergebnis beobachtbar"],
       human: ["Sind auch Fehlerfälle und Grenzwerte abgedeckt?"],
       source: "Chris Matts und Dan North, 2004; beschrieben in Dan North, „Introducing BDD“, Better Software, März 2006" },
     { code: "SPIDR", name: "Stories schneiden", url: URL.spidr,
@@ -136,7 +136,7 @@ export const PRINCIPLES: Record<Lang, PrincipleInfo[]> = {
       source: "ISO/IEC/IEEE 29148:2018, section 5.2.7; Femmer, Méndez Fernández, Wagner, Eder, “Rapid quality assurance with Requirements Smells”, Journal of Systems and Software 123, 2017" },
     { code: "G/W/T", name: "Given / When / Then", url: URL.bdd,
       text: "Each criterion describes a scenario: given a starting point, when an event occurs, then an observable result. This turns it directly into a test case that business and development read the same way. The given part should state exactly the context needed, no more.",
-      checks: ["all three parts present", "result observable"],
+      checks: ["all three parts present", "order Given → When → Then", "result observable"],
       human: ["Are error cases and boundary values covered too?"],
       source: "Chris Matts and Dan North, 2004; described in Dan North, “Introducing BDD”, Better Software, March 2006" },
     { code: "SPIDR", name: "Splitting stories", url: URL.spidr,

@@ -11,6 +11,7 @@ export const en: Messages = {
   minimal: { t: "More than role, want and benefit", w: "Brackets, notes and solution details make the story longer, not clearer. They belong in the description or the acceptance criteria.", s: function (w) { return "Move “" + w + "” to the description or the acceptance criteria."; } },
   twice: { t: "Two stories in one text", w: "The text contains the template more than once. Each story should be estimated, prioritised and delivered on its own.", s: function (w) { return "Split the text into two stories – starting at “" + w + "”."; } },
   dupcrit: { t: "Criterion duplicated", w: "The same criterion appears more than once. That lengthens the list without testing anything more.", s: function (w) { return "Delete the repetition of “" + w + "”."; } },
+  gwdorder: { t: "Order Given → When → Then", w: "The criterion names all three parts, but not in this order. Readers expect the starting point first, then the trigger, then the result.", s: "Reorder the criterion: “Given [starting point], when [trigger], then [result].”" },
   vmiss: { t: "Benefit missing", w: "Without a benefit you cannot prioritise or negotiate how much solution is enough.", s: "Add “so that [concrete outcome for the role]”." },
   vempty: { t: "Benefit is empty", w: function (b) { return (b ? "“" + b + "”" : "The part after “so that”") + " describes no value. Without a real benefit there is no yardstick for priority and scope."; },
     s: "Describe what the role can achieve afterwards, e.g. “so that I can answer customer queries on the same day”." },
