@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.7.0] – 2026-12-08
+
+Story: [#26 New rule: brackets and notes in the story (minimal)](https://github.com/sh4rkfx/MyStoryLinter/issues/26)
+
+### Added
+- Rule „Mehr als Rolle, Wunsch und Nutzen“ / “More than role, want and benefit”: brackets, notes after „;“ and asides after a spaced dash in the story are pointed out, with the suggestion to move them to the description or the acceptance criteria.
+- Documented deviation **D10** (README); the oracle applies it, and three corpus cases cover it.
+
 ## [0.6.11] – 2026-12-08
 
 Story: [#24 Language: German pronoun rule only for real ambiguity](https://github.com/sh4rkfx/MyStoryLinter/issues/24)
