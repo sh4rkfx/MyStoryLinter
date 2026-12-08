@@ -198,6 +198,22 @@ function smells(L, text, field) {`,
     'var refRe = new RegExp(wre(W.refs).source + "|(?:story|ticket|issue)\\\\s*#?\\\\d+|#\\\\d+", "giu");',
     "var refRe = new RegExp(wre(W.refs).source + \"|(?:story|ticket|issue)\\\\s*#?\\\\d+|#\\\\d+|\" + \"(?<![\\\\p{L}])(?:siehe|vgl\\\\.|wie in|wie bei|see|cf\\\\.|as in)\\\\s+(?:[A-Z][A-Z0-9]{1,9}-\\\\d+|\\\\d{4,}(?!\\\\d|[.,]\\\\d)(?!\\\\s*(?:%|\u20ac|\\\\$|mb|gb|kb|ms|sekunden?|minuten?|stunden?|tagen?|zeilen|eintr\u00e4ge|seconds?|minutes?|hours?|days?|rows|entries)(?![\\\\p{L}])))\", \"giu\");",
   ],
+  [
+    "D13a: rule „dupcrit“ – a criterion equal to an earlier one",
+    "    var notG = crit.filter(function (k) { return !isGwd(k.text); });",
+    `    var seenC = {}; crit.forEach(function (k) { var key = k.text.toLowerCase().replace(/\\s+/gu, " ").replace(/[\\s.;,!?:]+$/u, "").trim(); if (seenC[key]) f.push(F({ p: "T", rule: "dupcrit", field: "criteria", spans: [k], title: L.dupcrit.t, weight: 4, why: L.dupcrit.w, suggestion: L.dupcrit.s(k.text) })); seenC[key] = true; });
+    var notG = crit.filter(function (k) { return !isGwd(k.text); });`,
+  ],
+  [
+    "D13b: German message",
+    'vmiss: { t: "Nutzen fehlt"',
+    'dupcrit: { t: "Kriterium doppelt", w: "Dasselbe Kriterium steht mehrfach da. Das verlängert die Liste, ohne mehr zu prüfen.", s: function (w) { return "Streiche die Wiederholung von „" + w + "“."; } }, vmiss: { t: "Nutzen fehlt"',
+  ],
+  [
+    "D13c: English message",
+    'vmiss: { t: "Benefit missing"',
+    'dupcrit: { t: "Criterion duplicated", w: "The same criterion appears more than once. That lengthens the list without testing anything more.", s: function (w) { return "Delete the repetition of “" + w + "”."; } }, vmiss: { t: "Benefit missing"',
+  ],
 ];
 
 const original = slice('var LB = "', "/* ===== UI-Hilfen");

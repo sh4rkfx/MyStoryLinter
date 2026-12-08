@@ -13,6 +13,7 @@ export interface Messages {
   role: { t: string; w: Fn1; s: string };
   minimal: WithArg;
   twice: WithArg;
+  dupcrit: WithArg;
   vmiss: Plain;
   vempty: { t: string; w: (b: string | null | undefined) => string; s: string };
   vq: WithArg;
