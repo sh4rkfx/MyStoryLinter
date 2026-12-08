@@ -193,6 +193,11 @@ function smells(L, text, field) {`,
     'vmiss: { t: "Benefit missing"',
     'twice: { t: "Two stories in one text", w: "The text contains the template more than once. Each story should be estimated, prioritised and delivered on its own.", s: function (w) { return "Split the text into two stories – starting at “" + w + "”."; } }, vmiss: { t: "Benefit missing"',
   ],
+  [
+    "D12: Jira key or ≥ 4-digit number after a reference word („siehe 98059“)",
+    'var refRe = new RegExp(wre(W.refs).source + "|(?:story|ticket|issue)\\\\s*#?\\\\d+|#\\\\d+", "giu");',
+    "var refRe = new RegExp(wre(W.refs).source + \"|(?:story|ticket|issue)\\\\s*#?\\\\d+|#\\\\d+|\" + \"(?<![\\\\p{L}])(?:siehe|vgl\\\\.|wie in|wie bei|see|cf\\\\.|as in)\\\\s+(?:[A-Z][A-Z0-9]{1,9}-\\\\d+|\\\\d{4,}(?!\\\\d|[.,]\\\\d)(?!\\\\s*(?:%|\u20ac|\\\\$|mb|gb|kb|ms|sekunden?|minuten?|stunden?|tagen?|zeilen|eintr\u00e4ge|seconds?|minutes?|hours?|days?|rows|entries)(?![\\\\p{L}])))\", \"giu\");",
+  ],
 ];
 
 const original = slice('var LB = "', "/* ===== UI-Hilfen");
