@@ -143,4 +143,14 @@ Deviations from the original brief:
   misses the role and reports an incomplete template. LintMyStory replaces such a prefix by spaces before checking, so
   positions stay valid. Basis: AQUSA's well-formed rule lost 56 of 60 false positives to such prefixes (Lucassen et al.,
   REJ 2016). Applied to the oracle as `D3` ([#17](https://github.com/sh4rkfx/MyStoryLinter/issues/17)).
+- **D4** – „Zu groß“ because of „und/oder“: the prototype counts every „und“, „oder“, „sowie“, „/“ and „&“ in the want,
+  so „Preise in Euro und Dollar und Franken sehen“ or „Q&A-Einträge und FAQ/Hilfe-Seiten“ are reported as too big.
+  LintMyStory still needs ≥ 2 of them, but at least one must join two activities (DE: infinitive before the conjunction
+  and at the end of the following part; EN: the following part has ≥ 2 words and does not start with an article,
+  determiner, number, format or channel). „/“ and „&“ inside a word (R&D, km/h, FAQ/Hilfe) do not count unless both
+  neighbours are German infinitives („anlegen/bearbeiten/löschen“); in English they never count, because there is no
+  English verb list. If only terms are joined and nothing else makes the story too big, a question „Mehrere Dinge im
+  Wunsch?“ / “Several things in the want?” (weight 3) appears instead. Basis: AQUSA's atomic rule had 51 % precision
+  and improved by requiring a verb on both sides (Lucassen et al., REJ 2016). Known limit: word lists only, no
+  part-of-speech tagger. Applied to the oracle as `D4a`–`D4e` ([#18](https://github.com/sh4rkfx/MyStoryLinter/issues/18)).
 - The prototype contains 45 generic roles and 50 want formulas (the brief mentions 40 and 43). The prototype wins.
