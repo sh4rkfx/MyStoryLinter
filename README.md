@@ -188,5 +188,9 @@ Deviations from the original brief:
   story. Not reported: brackets inside a word („Sachbearbeiter(in)“), hyphens in words, the criteria field. Basis: such
   additions are frequent, and 70 % of AQUSA's minimal findings were relevant (Lucassen et al., REJ 2016). Not in the
   prototype; added to the oracle as `D10a`–`D10c` ([#26](https://github.com/sh4rkfx/MyStoryLinter/issues/26)).
+- **D11** – new rule „Zwei Stories in einem Text“ (QUS „atomic“, principle S): two or more want formulas in the story;
+  after the benefit keyword a formula only counts in a new sentence, so „damit …, und so kann ich …“ stays one story.
+  The second formula is marked. Not in the prototype; added to the oracle as `D11a`–`D11c`
+  ([#27](https://github.com/sh4rkfx/MyStoryLinter/issues/27)).
 - The prototype contains 45 generic roles and 50 want formulas (the brief mentions 40 and 43). The prototype wins; D5 adds
   12 want formulas (62 in total).
