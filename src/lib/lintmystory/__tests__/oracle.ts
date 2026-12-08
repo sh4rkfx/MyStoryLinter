@@ -140,6 +140,11 @@ function smells(L, text, field) {`,
     'if (rule === "comp" && /\\s(als|than)\\s/iu.test(text.slice(m.end, m.end + 30))) return;',
     'if (rule === "comp" && /\\s(als|than)\\s/iu.test(text.slice(m.end, m.end + 30))) return; if (rule === "comp" && (numberInClause(text, m.start, m.end) || inCondition(text, m.start, m.end))) return;',
   ],
+  [
+    "D8: no negation finding inside a condition (uses the D7a helpers)",
+    "if (rule === \"comp\" && (numberInClause(text, m.start, m.end) || inCondition(text, m.start, m.end))) return;",
+    "if (rule === \"comp\" && (numberInClause(text, m.start, m.end) || inCondition(text, m.start, m.end))) return; if (rule === \"neg\" && inCondition(text, m.start, m.end)) return;",
+  ],
 ];
 
 const original = slice('var LB = "', "/* ===== UI-Hilfen");

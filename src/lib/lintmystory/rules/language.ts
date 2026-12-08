@@ -16,6 +16,8 @@ export function language(L: Messages, text: string, field: Field): Draft[] {
       if (rule === "comp" && /\s(als|than)\s/iu.test(text.slice(m.end, m.end + 30))) return;
       /* D7 (#22): a comparison with a number in its clause, or inside a condition, has its reference (Femmer et al. 2017). */
       if (rule === "comp" && (numberInClause(text, m.start, m.end) || inCondition(text, m.start, m.end))) return;
+      /* D8 (#23): a precondition or trigger may be negative; only the result should be positive (Smella: 33 % relevant). */
+      if (rule === "neg" && inCondition(text, m.start, m.end)) return;
       out.push(draft({ principle: "sprache", rule, kind, field, spans: [m], title: L[rule].t, weight, why: L[rule].w, suggestion: sug(m.text) }));
     });
   };
