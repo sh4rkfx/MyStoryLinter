@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { LintMyStory } from "@/components/lintmystory/LintMyStory";
-import { SITE_URL } from "../site";
+import { BASE_PATH, SITE_URL, TOOL_PATH } from "../site";
 
 const TITLE = "LintMyStory – die zweite Meinung zu deiner User Story";
 const DESCRIPTION =
   "Die zweite Meinung zu deiner User Story: prüft Story und Akzeptanzkriterien gegen INVEST, ISO 29148 und Gegeben/Wenn/Dann. Regelbasiert, nachvollziehbar, privat – läuft nur in deinem Browser.";
-const IMAGE = "/og/lintmystory-de.png";
+// Metadata URLs do not get the basePath on their own.
+const IMAGE = `${BASE_PATH}/og/lintmystory-de.png`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -14,10 +15,10 @@ export const metadata: Metadata = {
   // NOINDEX=1 at build time, e.g. for the website's test environment.
   ...(process.env.NOINDEX === "1" ? { robots: { index: false, follow: false } } : {}),
   // No hreflang: there is no English route yet (open question, brief section 8).
-  alternates: { canonical: "/lintmystory/" },
+  alternates: { canonical: TOOL_PATH },
   openGraph: {
     type: "website",
-    url: "/lintmystory/",
+    url: TOOL_PATH,
     locale: "de_DE",
     title: TITLE,
     description: DESCRIPTION,

@@ -28,7 +28,7 @@ npm run dev        # http://localhost:3000/lintmystory/
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript |
 | `npm run build` | Static export to `out/` |
-| `npm run build:embed` | Static export for the website: assets under `/lintmystory/_next/`; `NOINDEX=1` adds `noindex, nofollow` |
+| `npm run build:pages` | Static export for GitHub Pages (https://sh4rkfx.github.io/MyStoryLinter/): everything under `/MyStoryLinter/`, the start page is the tool |
 | `npm run test:scripts` | Unit tests for the release planning (`scripts/release.mjs`) |
 | `npm run test:build` | Builds both exports and checks them (leaves the standalone build in `out/`) |
 | `npm run e2e` | Playwright tests against `out/` (run `npm run build` first) |
@@ -75,10 +75,7 @@ docs/reference/           the prototype – binding source for rules, word lists
 
 ## Embedding in johannesvollmer.de
 
-The website does not copy the tool's code. Its deploy workflow clones a **tagged release** of this repository, runs
-`npm run build:embed` and copies `out/lintmystory/` (the page) and `out/_next/` (as `/lintmystory/_next/`) plus
-`out/og/` into its own upload. To ship a new version: raise `version` in `package.json` (and the CHANGELOG), merge – the workflow `release`
-tags `v<version>` and publishes a GitHub release – then raise the pinned tag in the website repository.
+**Publishing (#34).** LintMyStory runs on GitHub Pages at https://sh4rkfx.github.io/MyStoryLinter/. `.github/workflows/pages.yml` runs lint, type check and tests on every push to `main`, then `npm run build:pages` and deploys `out/`. One-time setup: *Settings › Pages › Source* „GitHub Actions“. The website links there and forwards `johannesvollmer.de/lintmystory/` to it.
 
 Every push and pull request runs the workflow `ci` (lint, typecheck, unit tests, both builds, E2E). It checks the
 code out with plain `git fetch`, because `actions/checkout` cannot fetch repositories with SHA-256 object IDs.
