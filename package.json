@@ -1,13 +1,13 @@
 {
   "name": "lintmystory",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "private": true,
   "description": "LintMyStory – a second opinion on your user story. Rule-based, deterministic, runs entirely in the browser.",
   "license": "UNLICENSED",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:embed": "ASSET_PREFIX=/lintmystory NOINDEX=${NOINDEX:-0} next build",
+    "build:pages": "PAGES=1 next build",
     "start": "npx http-server out -p 3000 -s",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",

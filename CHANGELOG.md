@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [0.13.0] – 2026-12-09
+
+Story: [#34 LintMyStory on GitHub Pages](https://github.com/sh4rkfx/MyStoryLinter/issues/34)
+
+### Added
+- `npm run build:pages`: static export for https://sh4rkfx.github.io/MyStoryLinter/. Every URL carries the path `/MyStoryLinter`; the start page is the tool itself. Canonical and Open Graph URLs point to the Pages address.
+- Workflow `pages.yml` publishes the export on every push to `main`, after lint, type check and tests.
+
+### Removed
+- `npm run build:embed`. The website no longer embeds LintMyStory; it links to GitHub Pages and forwards `johannesvollmer.de/lintmystory/` there.
+
 ## [0.12.0] – 2026-12-08
 
 Story: [#32 G/W/D: question for more than one trigger per criterion](https://github.com/sh4rkfx/MyStoryLinter/issues/32)
